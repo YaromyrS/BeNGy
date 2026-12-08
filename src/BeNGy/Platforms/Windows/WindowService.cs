@@ -212,7 +212,13 @@ public class WindowService : IWindowService
     private Microsoft.UI.Xaml.Input.PointerEventHandler? _onMoved;
     private Microsoft.UI.Xaml.Input.PointerEventHandler? _onEnded;
 
-    // Top-level subclass, for WM_DPICHANGED only.
+    // Set by HideWindow, cleared by ShowWindow: while set, nothing else may
+    // show the window. App hides it on Window.Created to start in the tray,
+    // and MAUI calls Window.Activate() right after raising Created, which
+    // showed it again (MAUI 8 ApplicationExtensions.CreatePlatformWindow).
+    private bool _holdHidden;
+
+    // Top-level subclass: WM_DPICHANGED, and keeping a hidden window hidden.
     private void SubclassWindow(IntPtr hwnd)
     {
         _wndProc = WndProc;
@@ -224,6 +230,19 @@ public class WindowService : IWindowService
 
     private IntPtr WndProc(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam)
     {
+        // ShowWindow (which Activate uses) and SetWindowPos show a window
+        // through a position change carrying SWP_SHOWWINDOW; dropping the flag
+        // keeps the window hidden and lets the rest of the change through.
+        if (msg == NativeMethods.WM_WINDOWPOSCHANGING && _holdHidden)
+        {
+            var pos = System.Runtime.InteropServices.Marshal.PtrToStructure<NativeMethods.WINDOWPOS>(lParam);
+            if ((pos.flags & NativeMethods.SWP_SHOWWINDOW) != 0)
+            {
+                pos.flags &= ~NativeMethods.SWP_SHOWWINDOW;
+                System.Runtime.InteropServices.Marshal.StructureToPtr(pos, lParam, false);
+            }
+        }
+
         var result = NativeMethods.CallWindowProc(_oldWndProc, hwnd, msg, wParam, lParam);
 
         // Moved to a monitor with a different scale (or the scale changed):
@@ -362,15 +381,19 @@ public class WindowService : IWindowService
     {
         if (_nativeWindow == null || _appWindow == null) return;
 
-        // The real window state, not IsVisible: the window can be hidden without
-        // going through HideWindow (and IsVisible starts out true).
-        var wasHidden = !_appWindow.IsVisible;
+        var hwnd = WindowNative.GetWindowHandle(_nativeWindow);
 
+        // The real window state, not IsVisible: the window can be hidden without
+        // going through HideWindow (and IsVisible starts out true). Asked of
+        // Windows rather than AppWindow, which may have counted the Activate
+        // that _holdHidden kept from showing the window.
+        var wasHidden = !NativeMethods.IsWindowVisible(hwnd);
+
+        _holdHidden = false;
         AttachDragHandlers();   // no-op once attached; covers Content set after Initialize
         _appWindow.Show();
 
         // Restore from minimized state (taskbar) before activating
-        var hwnd = WindowNative.GetWindowHandle(_nativeWindow);
         NativeMethods.ShowWindow(hwnd, NativeMethods.SW_RESTORE);
 
         _nativeWindow.Activate();
@@ -387,6 +410,7 @@ public class WindowService : IWindowService
     {
         if (_appWindow == null) return;
 
+        _holdHidden = true;
         _appWindow.Hide();
         IsVisible = false;
     }

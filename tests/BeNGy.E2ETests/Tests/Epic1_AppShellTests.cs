@@ -81,6 +81,27 @@ public class Epic1_AppShellTests
         }
     }
 
+    [Fact]
+    public void AppLaunch_StartMinimizedDefault_StaysInTray() // FR23 (Story 6.6)
+    {
+        // "Start minimized" is on by default and no test turns it off. App hides
+        // the window on Window.Created and MAUI activates (shows) it right after,
+        // which made every launch open the palette, including at sign-in.
+        var app = _fixture.LaunchApp(summon: false);
+        try
+        {
+            // LaunchApp returns once the window exists; MAUI's show came 0.4-0.8 s
+            // after that, so 3 s covers it.
+            Thread.Sleep(3000);
+            Assert.False(app.HasExited, "The app should keep running in the tray.");
+            Assert.False(_fixture.HasVisibleMainWindow(), "A fresh launch should stay hidden in the tray.");
+        }
+        finally
+        {
+            _fixture.EnsureRunning();
+        }
+    }
+
     // Tray tests find the icon through AppTestFixture.FindTrayIcon, which opens
     // Windows 11's "Show Hidden Icons" flyout when the icon is not promoted to
     // the taskbar (the default for a new icon, and why these tests used to fail).

@@ -131,11 +131,11 @@ public class AppTestFixture : IDisposable
     /// Finds the app's top-level window by walking the desktop's windows, which -- unlike
     /// Process.MainWindowHandle -- also finds it while it is hidden.
     /// </summary>
-    private IntPtr FindTopLevelWindowHandle()
-    {
-        if (_app is null || _app.HasExited) return IntPtr.Zero;
+    private IntPtr FindTopLevelWindowHandle() =>
+        _app is null || _app.HasExited ? IntPtr.Zero : FindTopLevelWindowHandle((uint)_app.ProcessId);
 
-        var targetPid = (uint)_app.ProcessId;
+    private static IntPtr FindTopLevelWindowHandle(uint targetPid)
+    {
         var found = IntPtr.Zero;
 
         EnumWindows((handle, _) =>
@@ -159,33 +159,29 @@ public class AppTestFixture : IDisposable
     /// For MAUI single-file apps, the initial process may exit and spawn a child,
     /// so we attach to whatever BeNGy process is running after launch.
     /// </summary>
-    public Application LaunchApp()
+    /// <param name="summon">
+    /// Show the window once the app is up. With the default "Start minimized"
+    /// setting a fresh launch stays in the tray; pass false to test exactly that.
+    /// </param>
+    public Application LaunchApp(bool summon = true)
     {
         KillExistingInstances();
 
         // Wait for the mutex to be fully released after killing
         Thread.Sleep(2000);
 
-        // Launch the process directly via Process.Start for more control
-        var process = Process.Start(new ProcessStartInfo
-        {
-            FileName = ExePath,
-            WorkingDirectory = Path.GetDirectoryName(ExePath)!,
-            UseShellExecute = false
-        });
+        StartExe().Dispose();   // releases the handle only; the app keeps running
 
-        if (process == null)
-            throw new InvalidOperationException($"Failed to start process: {ExePath}");
-
-        // Wait for a BeNGy process with a main window handle to appear.
-        // The initial process may die (single-file extraction) and a child takes over.
+        // Wait for a BeNGy process whose main window exists. Looked up by window
+        // class, not Process.MainWindowHandle: that one only sees visible windows,
+        // and the app starts hidden in the tray.
         var attachResult = Retry.WhileNull(
             () =>
             {
                 var procs = Process.GetProcessesByName("BeNGy");
                 var candidate = procs.FirstOrDefault(p =>
                 {
-                    try { return !p.HasExited && p.MainWindowHandle != IntPtr.Zero; }
+                    try { return !p.HasExited && FindTopLevelWindowHandle((uint)p.Id) != IntPtr.Zero; }
                     catch { return false; }
                 });
                 foreach (var p in procs.Where(p => p != candidate)) p.Dispose();
@@ -198,8 +194,33 @@ public class AppTestFixture : IDisposable
             throw new TimeoutException("No BeNGy process with a main window appeared within 15s.");
 
         _app = Application.Attach(attachResult.Result);
+        if (summon)
+            SummonBySecondLaunch();
         return _app;
     }
+
+    /// <summary>
+    /// Shows the running instance's window the way a second launch does: the new
+    /// process hands over to the running one and exits. No synthesized input, so
+    /// unlike the hotkey it cannot be swallowed.
+    /// </summary>
+    private void SummonBySecondLaunch()
+    {
+        using var second = StartExe();
+        second.WaitForExit((int)TimeSpan.FromSeconds(15).TotalMilliseconds);
+
+        var shown = Retry.WhileFalse(HasVisibleMainWindow, TimeSpan.FromSeconds(10), TimeSpan.FromMilliseconds(250));
+        if (!shown.Result)
+            throw new TimeoutException("A second launch did not show the BeNGy window within 10s.");
+    }
+
+    private Process StartExe() =>
+        Process.Start(new ProcessStartInfo
+        {
+            FileName = ExePath,
+            WorkingDirectory = Path.GetDirectoryName(ExePath)!,
+            UseShellExecute = false
+        }) ?? throw new InvalidOperationException($"Failed to start process: {ExePath}");
 
     /// <summary>
     /// Closes / kills the application process.

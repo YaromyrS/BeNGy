@@ -2,6 +2,12 @@
 
 All notable changes to BeNGy will be documented in this file.
 
+## [1.1.1] - Unreleased
+
+### Fixed
+
+- **"Start minimized" works**: BeNGy starts in the tray as the setting says, instead of opening the palette on every launch. This includes signing in to Windows with "Start with Windows" on.
+
 ## [1.1.0] - 2026-11-11
 
 ### Added

@@ -8,8 +8,9 @@
     this also proves the builds are self-contained. Networking is off. For
     each artifact it checks: silent install exit code, install location,
     Start menu shortcut, Apps & features entry, the app starting (main window
-    created, still alive 5 s later), single instance (a second launch hands
-    over and exits), and silent uninstall removing files and shortcut.
+    created, still alive 5 s later, hidden in the tray), single instance (a
+    second launch hands over and exits), and silent uninstall removing files
+    and shortcut.
     A screenshot of the summoned palette is saved per artifact.
 
     Results: artifacts\sandbox-test-<version>\results.txt (+ logs, PNGs).
@@ -67,6 +68,7 @@ Add-Type @"
 using System; using System.Runtime.InteropServices; using System.Text;
 public static class G {
     [DllImport("user32.dll")] public static extern bool SetProcessDpiAwarenessContext(IntPtr v);
+    [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
     public delegate bool EnumProc(IntPtr h, IntPtr l);
     [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb, IntPtr l);
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
@@ -97,8 +99,9 @@ function Test-Launch([string]$exe, [string]$label) {
     Check "$label - app starts (main window created)" ($hwnd -ne [IntPtr]::Zero) ('{0:N1} s' -f $sw.Elapsed.TotalSeconds)
     Start-Sleep -Seconds 5
     Check "$label - still running 5 s later" (-not $p.HasExited) $(if ($p.HasExited) { "exit code $($p.ExitCode)" } else { '' })
-    # Starts minimized to the tray by default; a second launch summons the
-    # running instance and must exit itself.
+    # "Start minimized" is on by default.
+    Check "$label - starts in the tray (window hidden)" ($hwnd -ne [IntPtr]::Zero -and -not [G]::IsWindowVisible($hwnd))
+    # A second launch summons the running instance and must exit itself.
     $second = Start-Process $exe -PassThru
     $exited = $second.WaitForExit(15000)
     Check "$label - second launch hands over and exits" $exited $(if ($exited) { "exit code $($second.ExitCode)" } else { 'still running' })
