@@ -17,7 +17,9 @@ non-zero fourth part.
 
 1. Bump `ApplicationDisplayVersion`, update `CHANGELOG.md`, merge to `main`, tag `vX.Y.Z`.
 2. Build: `powershell -File tools\packaging\build-release.ps1`.
-3. `gh release create vX.Y.Z artifacts\X.Y.Z\BeNGy-Setup-x64.exe artifacts\X.Y.Z\BeNGy-x64.msi artifacts\X.Y.Z\BeNGy-x64-portable.zip artifacts\X.Y.Z\SHA256SUMS.txt --notes-file <notes>`
+3. Test: `powershell -File tools\packaging\test-installers-sandbox.ps1` installs,
+   runs and uninstalls all three in Windows Sandbox.
+4. `gh release create vX.Y.Z artifacts\X.Y.Z\BeNGy-Setup-x64.exe artifacts\X.Y.Z\BeNGy-x64.msi artifacts\X.Y.Z\BeNGy-x64-portable.zip artifacts\X.Y.Z\SHA256SUMS.txt --notes-file <notes>`
 
 The website links to `releases/latest/download/<file name>`, so keep the file
 names exactly as the script produces them.
@@ -40,15 +42,19 @@ files build reputation. A code-signing certificate removes that.
    - `Package/Identity/Publisher`: replaces `CN=User Name`
    - `PublisherDisplayName`: replaces `User Name`
 4. **Build.** Run `powershell -File tools\packaging\build-release.ps1 -Msix`. The
-   `.msix` is unsigned on purpose: the Store signs it. To install it locally for
-   testing, sign a copy with a self-signed certificate that you trust on the
-   test machine.
+   `.msix` is unsigned on purpose: the Store signs it.
 5. **Test the packaged build** before submitting:
+   - Run `powershell -File tools\packaging\test-msix-sandbox.ps1`. It signs a
+     copy with a throwaway certificate and, in Windows Sandbox, installs it with
+     the Windows App Runtime framework, then checks the Start menu entry, the
+     start in the tray, the tray icon, single instance, the global hotkey, the
+     Start with Windows switch driving the `StartupTask`, settings persisting,
+     and a clean uninstall.
    - Start with Windows uses the manifest's `StartupTask` (`BeNGyStartup`), not
      the registry. A user can turn it off in Task Manager > Startup apps, and the
      app can't turn it back on: the Settings toggle then reverts to Off.
-   - A startup-task launch starts minimized to the tray.
-   - Check the tray icon, the global hotkey, and single instance.
+   - Not covered by the script: a sign-in actually launching the startup task
+     (it starts minimized to the tray).
    - Settings start fresh: packaged MAUI Preferences live in the package's own
      storage, not where the unpackaged app keeps them.
    - Run the Windows App Certification Kit (WACK) on the package.

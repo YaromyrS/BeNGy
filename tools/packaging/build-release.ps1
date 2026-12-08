@@ -53,11 +53,29 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
     $publish.TrimEnd('\'), (Join-Path $out 'BeNGy-x64-portable.zip'),
     [IO.Compression.CompressionLevel]::Optimal, $false)
 
+# --no-incremental on both WiX builds: their up-to-date check covers the .wxs
+# sources only, not the version or the published files, so a plain build
+# re-copied the previous release's MSI and Setup.exe from installer\obj (the
+# first 1.1.1 build shipped 1.1.0 byte for byte). Assert-Version backs it up.
+function Assert-Version([string]$file, [string]$actual) {
+    if ($actual -ne $version) { throw "$file is version '$actual', expected $version" }
+}
+
 Invoke-Step 'MSI' {
-    dotnet build (Join-Path $repo 'installer\BeNGy.Msi.wixproj') -c Release `
+    dotnet build (Join-Path $repo 'installer\BeNGy.Msi.wixproj') -c Release --no-incremental `
         "-p:PublishDir=$publish" "-p:Version=$version" "-p:OutputPath=$out\msi\" -v minimal
 }
 Copy-Item (Join-Path $out 'msi\BeNGy-x64.msi') $out
+$installer = New-Object -ComObject WindowsInstaller.Installer
+# A plain string: COM late binding rejects Join-Path's PSObject-wrapped one.
+$db = $installer.GetType().InvokeMember('OpenDatabase', 'InvokeMethod', $null, $installer, @("$out\BeNGy-x64.msi", 0))
+$view = $db.GetType().InvokeMember('OpenView', 'InvokeMethod', $null, $db, @("SELECT Value FROM Property WHERE Property='ProductVersion'"))
+[void]$view.GetType().InvokeMember('Execute', 'InvokeMethod', $null, $view, $null)
+$record = $view.GetType().InvokeMember('Fetch', 'InvokeMethod', $null, $view, $null)
+$msiVersion = $record.GetType().InvokeMember('StringData', 'GetProperty', $null, $record, 1)
+[void]$view.GetType().InvokeMember('Close', 'InvokeMethod', $null, $view, $null)
+$view, $db, $installer | ForEach-Object { [void][Runtime.InteropServices.Marshal]::ReleaseComObject($_) }
+Assert-Version 'BeNGy-x64.msi' $msiVersion
 
 # The bundle needs a real .ico; MAUI generated this one from appicon.svg
 # during the Release publish above.
@@ -65,20 +83,31 @@ $icon = Join-Path $repo "src\BeNGy\obj\Release\$tfm\win-x64\resizetizer\r\appico
 if (-not (Test-Path $icon)) { throw "App icon not generated: $icon" }
 
 Invoke-Step 'Setup.exe' {
-    dotnet build (Join-Path $repo 'installer\BeNGy.Setup.wixproj') -c Release `
+    dotnet build (Join-Path $repo 'installer\BeNGy.Setup.wixproj') -c Release --no-incremental `
         "-p:MsiPath=$out\BeNGy-x64.msi" "-p:IconFile=$icon" "-p:Version=$version" `
         "-p:OutputPath=$out\setup\" -v minimal
 }
 Copy-Item (Join-Path $out 'setup\BeNGy-Setup-x64.exe') $out
+Assert-Version 'BeNGy-Setup-x64.exe' (Get-Item (Join-Path $out 'BeNGy-Setup-x64.exe')).VersionInfo.ProductVersion
 
 if ($Msix) {
+    # MAUI's resizetizer caches the manifest it generates here and does not
+    # regenerate it for a new ApplicationDisplayVersion: the 1.1.1 build came
+    # out as a 1.1.0.0 package. Drop the cache so the version is current.
+    Remove-Item (Join-Path $repo "src\BeNGy\obj\Release\$tfm\win-x64\resizetizer\m") `
+        -Recurse -Force -ErrorAction SilentlyContinue
     Invoke-Step 'MSIX (Store upload, unsigned)' {
         dotnet publish $project -c Release -f $tfm -p:RuntimeIdentifierOverride=win-x64 `
             -p:WindowsPackageType=MSIX -p:AppxPackageSigningEnabled=false `
             "-p:AppxPackageDir=$out\msix\" -v minimal
     }
-    Get-ChildItem (Join-Path $out 'msix') -Recurse -Filter 'BeNGy_*_x64.msix' |
-        Select-Object -First 1 | Copy-Item -Destination $out
+    # ApplicationVersion (0) is the fourth part of the package version.
+    $package = Get-ChildItem (Join-Path $out 'msix') -Recurse -Filter "BeNGy_$version.0_x64.msix" | Select-Object -First 1
+    if (-not $package) {
+        $found = (Get-ChildItem (Join-Path $out 'msix') -Recurse -Filter 'BeNGy_*_x64.msix').Name -join ', '
+        throw "Expected BeNGy_$version.0_x64.msix, the build produced: $found"
+    }
+    Copy-Item $package.FullName $out
 }
 
 Write-Host '== Checksums'
