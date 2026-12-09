@@ -2,7 +2,7 @@
 
 All notable changes to BeNGy will be documented in this file.
 
-## [1.1.2] - Unreleased
+## [1.1.2] - 2026-12-09
 
 ### Changed
 
