@@ -20,7 +20,9 @@
 	</Properties>
 
 	<Dependencies>
-		<TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.17763.0" MaxVersionTested="10.0.19041.0" />
+		<!-- Desktop only: a WinUI 3 full-trust app runs nowhere else, and with
+		     Windows.Universal here Partner Center offered the package to Mobile,
+		     Team and Mixed Reality as well. -->
 		<TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.19041.0" />
 	</Dependencies>
 
