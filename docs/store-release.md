@@ -35,21 +35,26 @@ files build reputation. A code-signing certificate removes that.
    entry points still show the old paid flow.
 2. **Reserve the name.** In Partner Center, create a new **MSIX or PWA app**
    and reserve "BeNGy".
-3. **Identity.** Go to Product management > Product identity and copy three values into
-   `src\BeNGy\Platforms\Windows\Package.appxmanifest`:
-   - `Package/Identity/Name`: replaces the placeholder (MAUI otherwise uses
-     `ApplicationIdGuid`)
-   - `Package/Identity/Publisher`: replaces `CN=User Name`
-   - `PublisherDisplayName`: replaces `User Name`
+3. **Identity.** Product management > Product identity gives three values, set in
+   `src\BeNGy\Platforms\Windows\Package.appxmanifest` (done for BeNGy):
+   - `Package/Identity/Name`: `YaromyrS.BeNGy`
+   - `Package/Identity/Publisher`: `CN=B19AFDA4-3343-4E3D-9111-C47676CDB174`
+   - `PublisherDisplayName`: `YaromyrS`
+
+   The MAUI build also names the unpackaged app's settings folder after these
+   (`%LocalAppData%\<PublisherDisplayName>\<Name>`), so changing them moved
+   it: `Helpers\LegacySettingsMigration.cs` copies 1.1.1's settings over.
+   Changing them again needs the same.
 4. **Build.** Run `powershell -File tools\packaging\build-release.ps1 -Msix`. The
    `.msix` is unsigned on purpose: the Store signs it.
 5. **Test the packaged build** before submitting:
    - Run `powershell -File tools\packaging\test-msix-sandbox.ps1`. It signs a
      copy with a throwaway certificate and, in Windows Sandbox, installs it with
      the Windows App Runtime framework, then checks the Start menu entry, the
-     start in the tray, the tray icon, single instance, the global hotkey, the
-     Start with Windows switch driving the `StartupTask`, settings persisting,
-     and a clean uninstall.
+     first launch opening the palette, the next one starting in the tray
+     (without taking the keyboard focus), the tray icon, single instance, the
+     global hotkey, the Start with Windows switch driving the `StartupTask`,
+     settings persisting, and a clean uninstall.
    - Start with Windows uses the manifest's `StartupTask` (`BeNGyStartup`), not
      the registry. A user can turn it off in Task Manager > Startup apps, and the
      app can't turn it back on: the Settings toggle then reverts to Off.
@@ -57,7 +62,11 @@ files build reputation. A code-signing certificate removes that.
      (it starts minimized to the tray).
    - Settings start fresh: packaged MAUI Preferences live in the package's own
      storage, not where the unpackaged app keeps them.
-   - Run the Windows App Certification Kit (WACK) on the package.
+   - Then run `powershell -File tools\packaging\test-wack-sandbox.ps1`: the
+     Windows App Certification Kit on the same signed copy, also in the
+     sandbox. Its help lists the results that are expected there (the WinRT
+     metadata tests can't run in the sandbox, and three more are not about
+     BeNGy); the exit code counts anything else.
 6. **Submission.**
    - Pricing: Free.
    - Category: Developer tools.
