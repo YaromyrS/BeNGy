@@ -170,26 +170,23 @@ public partial class App : Application
 	}
 
 	/// <summary>
-	/// Story 6.6: Decides whether to start minimized based on preferences and command line.
+	/// Story 6.6: Decides whether to start minimized (see LaunchPolicy).
 	/// </summary>
 	private bool ShouldStartMinimized()
 	{
-		// Command line flag takes precedence (for "Start with Windows" registry entry)
-		var args = Environment.GetCommandLineArgs();
-		if (args.Contains("--minimized"))
-			return true;
+		// "Start with Windows": the Run key passes --minimized.
+		var autoStart = Environment.GetCommandLineArgs().Contains("--minimized");
 
 #if WINDOWS
 		// Store (MSIX) builds start with Windows through a StartupTask, which
 		// passes no arguments: recognise the activation itself.
-		if (Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().GetActivatedEventArgs().Kind
-			== Microsoft.Windows.AppLifecycle.ExtendedActivationKind.StartupTask)
-			return true;
+		autoStart |= Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().GetActivatedEventArgs().Kind
+			== Microsoft.Windows.AppLifecycle.ExtendedActivationKind.StartupTask;
 #endif
 
-		// Otherwise use setting (default: true)
-		return _preferences?.Get(PreferenceKeys.StartMinimized, PreferenceKeys.StartMinimizedDefault)
-			   ?? PreferenceKeys.StartMinimizedDefault;
+		return _preferences is null
+			? PreferenceKeys.StartMinimizedDefault
+			: LaunchPolicy.StartsHidden(autoStart, _preferences);
 	}
 
 	/// <summary>

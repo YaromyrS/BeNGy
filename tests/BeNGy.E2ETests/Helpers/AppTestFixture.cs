@@ -82,6 +82,14 @@ public class AppTestFixture : IDisposable
     }
 
     /// <summary>
+    /// The unpackaged app's MAUI Preferences. The folder names are the
+    /// PublisherDisplayName and Identity Name in Package.appxmanifest.
+    /// </summary>
+    private static string SettingsFile => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "YaromyrS", "YaromyrS.BeNGy", "Settings", "preferences.dat");
+
+    /// <summary>
     /// True when the app's main window is currently shown (hidden to the tray is the
     /// state this whole class has to cope with).
     /// </summary>
@@ -161,14 +169,21 @@ public class AppTestFixture : IDisposable
     /// </summary>
     /// <param name="summon">
     /// Show the window once the app is up. With the default "Start minimized"
-    /// setting a fresh launch stays in the tray; pass false to test exactly that.
+    /// setting a launch stays in the tray (all but the first one); pass false to
+    /// test exactly that.
     /// </param>
-    public Application LaunchApp(bool summon = true)
+    /// <param name="freshSettings">
+    /// Delete the saved settings first, which makes this launch a first launch.
+    /// </param>
+    public Application LaunchApp(bool summon = true, bool freshSettings = false)
     {
         KillExistingInstances();
 
         // Wait for the mutex to be fully released after killing
         Thread.Sleep(2000);
+
+        if (freshSettings)
+            File.Delete(SettingsFile);
 
         StartExe().Dispose();   // releases the handle only; the app keeps running
 

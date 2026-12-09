@@ -15,7 +15,8 @@
     on; the offline sandbox gets the copy MSBuild left next to the package.
 
     In the sandbox it checks: install, Start menu entry, launch through the
-    package (not the exe), starting in the tray without taking the keyboard
+    package (not the exe), the first launch opening the palette with the
+    keyboard focus, the next one starting in the tray without taking the
     focus, the tray icon, single instance, the global hotkey, "Start with
     Windows" switching the manifest's StartupTask on and off, a setting
     surviving a restart, and a clean uninstall. Not covered: an actual
@@ -208,15 +209,30 @@ $entry = Get-StartApps | Where-Object { $_.AppID -eq $aumid }
 Check 'Start menu entry' ($null -ne $entry) $(if ($entry) { "'$($entry.Name)'" } else { '' })
 
 # -- Launch through the package ------------------------------------------------------
-# A packaged launch may take the foreground (a direct exe launch from this script
-# may not). MAUI's Activate once made the HIDDEN window the foreground window,
-# so watch the foreground for the whole 5 s rather than look once at the end.
-$foregroundBefore = [G]::ForegroundInfo()
+# The first launch after installing opens the palette, so the Store's Launch
+# button shows something, and takes the keyboard focus.
 Start-Process "shell:AppsFolder\$aumid"
 $w = Wait-Window 60
 Check 'Starts from the Start menu entry (main window created)' ($null -ne $w) $(if ($w) { '{0:N1} s' -f $w.Seconds } else { '' })
 if (-not $w) { Save-Screen 'launch-failed.png'; Finish }
 Check 'Runs from the package (WindowsApps)' ($w.Process.Path -like '*\WindowsApps\*') $w.Process.Path
+Check 'First launch opens the palette' (Wait-Visible $w.Hwnd $true 10)
+$sw = [Diagnostics.Stopwatch]::StartNew()
+while ($sw.Elapsed.TotalSeconds -lt 5 -and [G]::ForegroundPid() -ne $w.Process.Id) { Start-Sleep -Milliseconds 100 }
+Check 'First launch: the palette has the keyboard focus' ([G]::ForegroundPid() -eq $w.Process.Id) "foreground: $([G]::ForegroundInfo())"
+Save-Screen 'first-launch.png'
+Start-Sleep -Seconds 2   # lets it record the first launch
+Stop-Process -Id $w.Process.Id -Force; Start-Sleep -Seconds 3
+
+# Every later launch follows "Start minimized" (on by default): the tray.
+# A packaged launch may take the foreground (a direct exe launch from this
+# script may not). MAUI's Activate once made the HIDDEN window the foreground
+# window, so watch the foreground for the whole 5 s rather than look once.
+$foregroundBefore = [G]::ForegroundInfo()
+Start-Process "shell:AppsFolder\$aumid"
+$w = Wait-Window 60
+Check 'Next launch: main window created' ($null -ne $w) $(if ($w) { '{0:N1} s' -f $w.Seconds } else { '' })
+if (-not $w) { Save-Screen 'relaunch-failed.png'; Finish }
 $tookFocus = $null
 $sw = [Diagnostics.Stopwatch]::StartNew()
 while ($sw.Elapsed.TotalSeconds -lt 5) {
@@ -224,7 +240,7 @@ while ($sw.Elapsed.TotalSeconds -lt 5) {
     Start-Sleep -Milliseconds 100
 }
 Check 'Still running 5 s later' (-not $w.Process.HasExited)
-Check 'Starts in the tray (window hidden)' (-not [G]::IsWindowVisible($w.Hwnd))
+Check 'Next launch starts in the tray (window hidden)' (-not [G]::IsWindowVisible($w.Hwnd))
 Check 'Hidden start leaves keyboard focus alone' ($null -eq $tookFocus) $(if ($tookFocus) { "app took the foreground at $tookFocus (before: $foregroundBefore)" } else { "foreground: $([G]::ForegroundInfo())" })
 $icons = @(Get-ChildItem 'HKCU:\Control Panel\NotifyIconSettings' -ErrorAction SilentlyContinue |
     Get-ItemProperty | Where-Object { $_.ExecutablePath -match 'BeNGy' })

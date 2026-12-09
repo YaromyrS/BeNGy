@@ -49,4 +49,7 @@ public static class PreferenceKeys
 
     public const string StartMinimized = "start_minimized";
     public const bool StartMinimizedDefault = true;
+
+    /// <summary>Set by the first launch, which opens the palette (LaunchPolicy).</summary>
+    public const string FirstLaunchDone = "first_launch_done";
 }

@@ -8,9 +8,9 @@
     this also proves the builds are self-contained. Networking is off. For
     each artifact it checks: silent install exit code, install location,
     Start menu shortcut, Apps & features entry, the app starting (main window
-    created, still alive 5 s later, hidden in the tray), single instance (a
-    second launch hands over and exits), and silent uninstall removing files
-    and shortcut.
+    created, still alive 5 s later; the first launch opens the palette, the
+    next one stays in the tray), single instance (a second launch hands over
+    and exits), and silent uninstall removing files and shortcut.
     A screenshot of the summoned palette is saved per artifact.
 
     Results: artifacts\sandbox-test-<version>\results.txt (+ logs, PNGs).
@@ -90,17 +90,30 @@ function Save-Screen([string]$path) {
 }
 Add-Type -AssemblyName System.Windows.Forms
 
-function Test-Launch([string]$exe, [string]$label) {
+function Start-App([string]$exe) {
     $p = Start-Process $exe -PassThru
     $sw = [Diagnostics.Stopwatch]::StartNew(); $hwnd = [IntPtr]::Zero
     while ($sw.Elapsed.TotalSeconds -lt 60 -and $hwnd -eq [IntPtr]::Zero -and -not $p.HasExited) {
         Start-Sleep -Milliseconds 500; $hwnd = [G]::FindTop($p.Id)
     }
-    Check "$label - app starts (main window created)" ($hwnd -ne [IntPtr]::Zero) ('{0:N1} s' -f $sw.Elapsed.TotalSeconds)
+    [pscustomobject]@{ Process = $p; Hwnd = $hwnd; Seconds = $sw.Elapsed.TotalSeconds }
+}
+
+function Test-Launch([string]$exe, [string]$label) {
+    # Each artifact as on a new machine: the installs share one settings file,
+    # and an uninstall leaves it behind.
+    Remove-Item "$env:LOCALAPPDATA\YaromyrS" -Recurse -Force -ErrorAction SilentlyContinue
+    $a = Start-App $exe; $p = $a.Process; $hwnd = $a.Hwnd
+    Check "$label - app starts (main window created)" ($hwnd -ne [IntPtr]::Zero) ('{0:N1} s' -f $a.Seconds)
     Start-Sleep -Seconds 5
     Check "$label - still running 5 s later" (-not $p.HasExited) $(if ($p.HasExited) { "exit code $($p.ExitCode)" } else { '' })
-    # "Start minimized" is on by default.
-    Check "$label - starts in the tray (window hidden)" ($hwnd -ne [IntPtr]::Zero -and -not [G]::IsWindowVisible($hwnd))
+    Check "$label - first launch opens the palette" ($hwnd -ne [IntPtr]::Zero -and [G]::IsWindowVisible($hwnd))
+    # Every later launch follows "Start minimized", which is on by default.
+    if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(10000) | Out-Null }
+    Start-Sleep -Seconds 2
+    $a = Start-App $exe; $p = $a.Process; $hwnd = $a.Hwnd
+    Start-Sleep -Seconds 5
+    Check "$label - next launch starts in the tray (window hidden)" ($hwnd -ne [IntPtr]::Zero -and -not $p.HasExited -and -not [G]::IsWindowVisible($hwnd))
     # A second launch summons the running instance and must exit itself.
     $second = Start-Process $exe -PassThru
     $exited = $second.WaitForExit(15000)

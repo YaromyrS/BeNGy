@@ -87,6 +87,10 @@ public class Epic1_AppShellTests
         // "Start minimized" is on by default and no test turns it off. App hides
         // the window on Window.Created and MAUI activates (shows) it right after,
         // which made every launch open the palette, including at sign-in.
+        // The very first launch opens the palette on purpose (see the next test):
+        // have that one behind us. The wait lets it record itself.
+        _fixture.LaunchApp(summon: false);
+        Thread.Sleep(3000);
         var app = _fixture.LaunchApp(summon: false);
         try
         {
@@ -95,6 +99,24 @@ public class Epic1_AppShellTests
             Thread.Sleep(3000);
             Assert.False(app.HasExited, "The app should keep running in the tray.");
             Assert.False(_fixture.HasVisibleMainWindow(), "A fresh launch should stay hidden in the tray.");
+        }
+        finally
+        {
+            _fixture.EnsureRunning();
+        }
+    }
+
+    [Fact]
+    public void AppLaunch_FirstLaunch_OpensPalette()
+    {
+        // With "Start minimized" on, the Store's Launch button used to show
+        // nothing but a tray icon. The first launch after installing (no saved
+        // settings) opens the palette.
+        _fixture.LaunchApp(summon: false, freshSettings: true);
+        try
+        {
+            var shown = Retry.WhileFalse(_fixture.HasVisibleMainWindow, TimeSpan.FromSeconds(5), TimeSpan.FromMilliseconds(100));
+            Assert.True(shown.Result, "The first launch should open the palette.");
         }
         finally
         {

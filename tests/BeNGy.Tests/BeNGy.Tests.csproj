@@ -38,6 +38,7 @@
     <Compile Include="..\..\src\BeNGy\Helpers\SingleInstanceManager.cs" Link="Shared\SingleInstanceManager.cs" />
     <Compile Include="..\..\src\BeNGy\Helpers\StringTransformers.cs" Link="Shared\StringTransformers.cs" />
     <Compile Include="..\..\src\BeNGy\Helpers\PaletteDrag.cs" Link="Shared\PaletteDrag.cs" />
+    <Compile Include="..\..\src\BeNGy\Helpers\LaunchPolicy.cs" Link="Shared\LaunchPolicy.cs" />
     <Compile Include="..\..\src\BeNGy\Helpers\LegacySettingsMigration.cs" Link="Shared\LegacySettingsMigration.cs" />
     <Compile Include="..\..\src\BeNGy\ViewModels\BaseViewModel.cs" Link="Shared\BaseViewModel.cs" />
     <Compile Include="..\..\src\BeNGy\ViewModels\MainViewModel.cs" Link="Shared\MainViewModel.cs" />
