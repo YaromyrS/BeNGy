@@ -2,6 +2,17 @@
 
 All notable changes to BeNGy will be documented in this file.
 
+## [1.1.2] - Unreleased
+
+### Changed
+
+- **The first launch opens the palette**: Right after installing, launching BeNGy (for example with the Microsoft Store's Launch button) showed nothing but a tray icon. The first launch now opens the palette. Later launches follow "Start minimized to tray" as before, and "Start with Windows" always starts in the tray.
+
+### Fixed
+
+- **Starting in the tray leaves the keyboard focus alone**: Launched from Start (seen with the Microsoft Store build), BeNGy's hidden window could take the focus, so the next keys you typed went nowhere.
+- **Updating keeps your settings**: This version stores its settings in a new place. Your settings from 1.1.1 or earlier are copied there the first time it starts.
+
 ## [1.1.1] - 2026-12-09
 
 ### Fixed
