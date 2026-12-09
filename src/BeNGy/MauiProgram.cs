@@ -3,6 +3,7 @@ using BeNGy.Services;
 using BeNGy.Services.Interfaces;
 using CommunityToolkit.Maui;
 using Microsoft.Extensions.Logging;
+using Microsoft.Maui.LifecycleEvents;
 
 namespace BeNGy;
 
@@ -58,6 +59,13 @@ public static class MauiProgram
 #endif
 
 #if WINDOWS
+		// Starting in the tray, WindowService keeps the launch Activate() from
+		// taking the foreground; MAUI raises OnLaunched right after it.
+		builder.ConfigureLifecycleEvents(events => events.AddWindows(windows =>
+			windows.OnLaunched((_, _) =>
+				(IPlatformApplication.Current?.Services.GetService<IWindowService>()
+					as BeNGy.Platforms.Windows.WindowService)?.EndLaunchActivation())));
+
 		BeNGy.Platforms.Windows.FluentHandlers.Register();
 		builder.ConfigureMauiHandlers(handlers =>
 			handlers.AddHandler<NavigationPage, BeNGy.Platforms.Windows.PaletteNavigationHandler>());

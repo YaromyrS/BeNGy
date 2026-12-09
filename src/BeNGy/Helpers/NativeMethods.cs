@@ -24,6 +24,13 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool IsWindowVisible(IntPtr hWnd);
 
+    internal const uint LSFW_LOCK = 1;
+    internal const uint LSFW_UNLOCK = 2;
+
+    [DllImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    internal static extern bool LockSetForegroundWindow(uint uLockCode);
+
     internal const uint WM_WINDOWPOSCHANGING = 0x0046;
     internal const uint SWP_SHOWWINDOW = 0x0040;
 

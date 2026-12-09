@@ -1,4 +1,5 @@
 using BeNGy.Services.Interfaces;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using WinRT.Interop;
 using Windows.Graphics;
@@ -64,6 +65,9 @@ public class WindowService : IWindowService
     public void Initialize(Microsoft.UI.Xaml.Window nativeWindow)
     {
         _nativeWindow = nativeWindow;
+        // Runs from Window.Created, before MAUI's Activate; EndLaunchActivation
+        // runs after it.
+        _launchActivatePending = true;
         var hwnd = WindowNative.GetWindowHandle(nativeWindow);
         _hwnd = hwnd;   // needed by Scale, the drag and the WndProc subclass
         var windowId = Microsoft.UI.Win32Interop.GetWindowIdFromWindow(hwnd);
@@ -217,6 +221,37 @@ public class WindowService : IWindowService
     // and MAUI calls Window.Activate() right after raising Created, which
     // showed it again (MAUI 8 ApplicationExtensions.CreatePlatformWindow).
     private bool _holdHidden;
+
+    // From Initialize until MAUI's Activate has run. That Activate also calls
+    // SetForegroundWindow: when Windows let the launch take the foreground (the
+    // Store build launched from Start does), a launch that starts in the tray
+    // made the hidden window the foreground window, and keystrokes went nowhere.
+    // HideWindow locks SetForegroundWindow (system-wide) for that moment.
+    private bool _launchActivatePending;
+
+    // Set while this process holds that lock. Released by EndLaunchActivation,
+    // right after Activate. Not by the dispatcher: a High priority item ran
+    // before HideWindow (something during startup pumps the queue), a Low one
+    // ran up to ~1.5 s late, and a palette summoned in that time showed
+    // without the keyboard focus. ShowWindow releases it first too.
+    private bool _foregroundLocked;
+
+    private void ReleaseForegroundLock()
+    {
+        if (!_foregroundLocked) return;
+        _foregroundLocked = false;
+        NativeMethods.LockSetForegroundWindow(NativeMethods.LSFW_UNLOCK);
+    }
+
+    /// <summary>
+    /// Called from MAUI's WindowsLifecycle.OnLaunched, which MAUI 8 raises right
+    /// after CreatePlatformWindow and so after the launch Activate.
+    /// </summary>
+    public void EndLaunchActivation()
+    {
+        _launchActivatePending = false;
+        ReleaseForegroundLock();
+    }
 
     // Top-level subclass: WM_DPICHANGED, and keeping a hidden window hidden.
     private void SubclassWindow(IntPtr hwnd)
@@ -390,6 +425,7 @@ public class WindowService : IWindowService
         var wasHidden = !NativeMethods.IsWindowVisible(hwnd);
 
         _holdHidden = false;
+        ReleaseForegroundLock();   // else the SetForegroundWindow below fails
         AttachDragHandlers();   // no-op once attached; covers Content set after Initialize
         _appWindow.Show();
 
@@ -411,6 +447,19 @@ public class WindowService : IWindowService
         if (_appWindow == null) return;
 
         _holdHidden = true;
+        if (_launchActivatePending)
+        {
+            // Starting in the tray: keep MAUI's Activate from taking the
+            // foreground (see _launchActivatePending). Fails, harmlessly, when
+            // Windows gave this launch no right to the foreground anyway.
+            _launchActivatePending = false;
+            if (NativeMethods.LockSetForegroundWindow(NativeMethods.LSFW_LOCK))
+            {
+                _foregroundLocked = true;
+                // Backstop in case OnLaunched ever stops following Activate.
+                _nativeWindow?.DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, ReleaseForegroundLock);
+            }
+        }
         _appWindow.Hide();
         IsVisible = false;
     }

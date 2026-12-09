@@ -15,10 +15,11 @@
     on; the offline sandbox gets the copy MSBuild left next to the package.
 
     In the sandbox it checks: install, Start menu entry, launch through the
-    package (not the exe), starting in the tray, the tray icon, single
-    instance, the global hotkey, "Start with Windows" switching the manifest's
-    StartupTask on and off, a setting surviving a restart, and a clean
-    uninstall. Not covered: an actual sign-in launching the startup task.
+    package (not the exe), starting in the tray without taking the keyboard
+    focus, the tray icon, single instance, the global hotkey, "Start with
+    Windows" switching the manifest's StartupTask on and off, a setting
+    surviving a restart, and a clean uninstall. Not covered: an actual
+    sign-in launching the startup task.
 
     Results: artifacts\sandbox-msix-<version>\results.txt (+ transcript, PNGs).
 
@@ -121,6 +122,9 @@ public static class G {
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
     public static int ForegroundPid() { uint p; GetWindowThreadProcessId(GetForegroundWindow(), out p); return (int)p; }
+    public static string ForegroundInfo() { IntPtr h = GetForegroundWindow(); uint p; GetWindowThreadProcessId(h, out p);
+        var sb = new StringBuilder(128); GetClassName(h, sb, 128);
+        return String.Format("pid {0} {1} {2}", p, sb, IsWindowVisible(h) ? "visible" : "hidden"); }
     public delegate bool EnumProc(IntPtr h, IntPtr l);
     [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb, IntPtr l);
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
@@ -204,15 +208,24 @@ $entry = Get-StartApps | Where-Object { $_.AppID -eq $aumid }
 Check 'Start menu entry' ($null -ne $entry) $(if ($entry) { "'$($entry.Name)'" } else { '' })
 
 # -- Launch through the package ------------------------------------------------------
+# A packaged launch may take the foreground (a direct exe launch from this script
+# may not). MAUI's Activate once made the HIDDEN window the foreground window,
+# so watch the foreground for the whole 5 s rather than look once at the end.
+$foregroundBefore = [G]::ForegroundInfo()
 Start-Process "shell:AppsFolder\$aumid"
 $w = Wait-Window 60
 Check 'Starts from the Start menu entry (main window created)' ($null -ne $w) $(if ($w) { '{0:N1} s' -f $w.Seconds } else { '' })
 if (-not $w) { Save-Screen 'launch-failed.png'; Finish }
 Check 'Runs from the package (WindowsApps)' ($w.Process.Path -like '*\WindowsApps\*') $w.Process.Path
-Start-Sleep -Seconds 5
+$tookFocus = $null
+$sw = [Diagnostics.Stopwatch]::StartNew()
+while ($sw.Elapsed.TotalSeconds -lt 5) {
+    if (-not $tookFocus -and [G]::ForegroundPid() -eq $w.Process.Id) { $tookFocus = '{0:N1} s: {1}' -f $sw.Elapsed.TotalSeconds, [G]::ForegroundInfo() }
+    Start-Sleep -Milliseconds 100
+}
 Check 'Still running 5 s later' (-not $w.Process.HasExited)
 Check 'Starts in the tray (window hidden)' (-not [G]::IsWindowVisible($w.Hwnd))
-Check 'Hidden start leaves keyboard focus alone' ([G]::ForegroundPid() -ne $w.Process.Id)
+Check 'Hidden start leaves keyboard focus alone' ($null -eq $tookFocus) $(if ($tookFocus) { "app took the foreground at $tookFocus (before: $foregroundBefore)" } else { "foreground: $([G]::ForegroundInfo())" })
 $icons = @(Get-ChildItem 'HKCU:\Control Panel\NotifyIconSettings' -ErrorAction SilentlyContinue |
     Get-ItemProperty | Where-Object { $_.ExecutablePath -match 'BeNGy' })
 Check 'Tray icon registered' ($icons.Count -ge 1) (($icons | ForEach-Object { $_.ExecutablePath }) -join '; ')
