@@ -23,6 +23,27 @@ public static class MauiProgram
 			return null!; // Unreachable
 		}
 
+#if WINDOWS
+		// Before anything reads Preferences. Unpackaged only: the Store build
+		// keeps them in its package's own storage.
+		if (AppInfo.Current.PackagingModel == AppPackagingModel.Unpackaged)
+		{
+			try
+			{
+				// MAUI's own path for unpackaged Preferences (UnpackagedPreferencesImplementation).
+				LegacySettingsMigration.CopyIfMissing(
+					LegacySettingsMigration.LegacyPreferencesPath,
+					Path.Combine(FileSystem.AppDataDirectory, "..", "Settings", "preferences.dat"));
+			}
+			catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+			{
+				// Settings start fresh, as they would have without the copy;
+				// not worth refusing to start over.
+				System.Diagnostics.Debug.WriteLine($"Could not carry over 1.1.1 settings: {ex}");
+			}
+		}
+#endif
+
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()

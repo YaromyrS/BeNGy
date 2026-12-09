@@ -7,15 +7,15 @@
 	IgnorableNamespaces="uap uap5 rescap">
 
 	<!-- Used only for MSIX (Microsoft Store) builds; the installer, MSI and zip
-	     are unpackaged. Before the first Store upload, replace Name, Publisher
-	     and PublisherDisplayName with the values from Partner Center >
-	     Product management > Product identity (see docs/store-release.md).
+	     are unpackaged. Name, Publisher and PublisherDisplayName are the Store's
+	     values from Partner Center > Product management > Product identity: the
+	     Store rejects a package whose values differ.
 	     Version is generated from ApplicationDisplayVersion/ApplicationVersion. -->
-	<Identity Name="maui-package-name-placeholder" Publisher="CN=User Name" Version="0.0.0.0" />
+	<Identity Name="YaromyrS.BeNGy" Publisher="CN=B19AFDA4-3343-4E3D-9111-C47676CDB174" Version="0.0.0.0" />
 
 	<Properties>
 		<DisplayName>$placeholder$</DisplayName>
-		<PublisherDisplayName>User Name</PublisherDisplayName>
+		<PublisherDisplayName>YaromyrS</PublisherDisplayName>
 		<Logo>$placeholder$.png</Logo>
 	</Properties>
 
