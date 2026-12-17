@@ -29,6 +29,10 @@ files build reputation. A code-signing certificate removes that.
 
 ## Microsoft Store (first submission)
 
+BeNGy has been live since 1.1.2 (published 2026-12-10): Store ID `9P6D3V6FRLRB`,
+[apps.microsoft.com/detail/9p6d3v6frlrb](https://apps.microsoft.com/detail/9p6d3v6frlrb).
+The steps below are how it got there.
+
 1. **Account.** Register as an individual developer at
    [storedeveloper.microsoft.com](https://storedeveloper.microsoft.com). It's free
    (identity check with an ID photo and a selfie). Start from that URL: other
