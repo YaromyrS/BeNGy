@@ -36,11 +36,11 @@ jobs:
         run: dotnet test -c Release
 
       # Each .NET for macOS release needs one Xcode version. The newest
-      # (27.x) needs Xcode 27, which this image doesn't have, so pin the
-      # workload set whose macOS SDK is 26.5 and select Xcode 26.5. Move both
-      # on together once the image has a newer Xcode.
+      # (27.x) needs Xcode 27, which this image doesn't have, so pin workload
+      # set 10.0.401 (.NET for macOS 26.5.10318), which needs Xcode 26.6.
+      # Move both on together once the image has a newer Xcode.
       - name: Xcode
-        run: sudo xcode-select -s /Applications/Xcode_26.5.app
+        run: sudo xcode-select -s /Applications/Xcode_26.6.app
 
       - name: macOS workload
         working-directory: src/BeNGy.Mac

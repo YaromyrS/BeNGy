@@ -33,7 +33,7 @@ open bin/Release/net10.0-macos/BeNGy.app
 ```
 
 The macOS workload has to match your Xcode: the newest one needs the newest
-Xcode. With Xcode 26.5 and a .NET 10.0.4xx SDK, install the workload that
+Xcode. With Xcode 26.6 and a .NET 10.0.4xx SDK, install the workload that
 goes with it: `dotnet workload install macos --version 10.0.401` (the CI
 does this).
 
