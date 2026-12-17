@@ -69,6 +69,10 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.*" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<ProjectReference Include="..\BeNGy.Core\BeNGy.Core.csproj" />
+	</ItemGroup>
+
 </Project>
 
 

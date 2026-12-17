@@ -331,7 +331,14 @@ public class WindowService : IWindowService
         // and the pen tip report as the left button too.
         var point = e.GetCurrentPoint(_dragRoot);
         if (!point.Properties.IsLeftButtonPressed) return;
-        if (!PaletteDrag.IsInZone(point.Position.X, point.Position.Y, PaletteWidth, _dragLeftExclusion, _dragRightExclusion))
+        // Right-to-left languages mirror the header, buttons included. The
+        // position is in the root's own space, which mirrors only if the root
+        // itself is right to left.
+        var (left, right) = (_dragLeftExclusion, _dragRightExclusion);
+        if (AppLanguages.IsRightToLeft
+            && (_dragRoot as Microsoft.UI.Xaml.FrameworkElement)?.FlowDirection != Microsoft.UI.Xaml.FlowDirection.RightToLeft)
+            (left, right) = (right, left);
+        if (!PaletteDrag.IsInZone(point.Position.X, point.Position.Y, PaletteWidth, left, right))
             return;
 
         // Physical screen pixels from here on: the cursor delta is immune to

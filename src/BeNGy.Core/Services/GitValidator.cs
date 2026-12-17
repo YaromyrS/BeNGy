@@ -1,4 +1,5 @@
 using BeNGy.Models;
+using BeNGy.Resources;
 using BeNGy.Services.Interfaces;
 
 namespace BeNGy.Services;
@@ -12,7 +13,7 @@ public class GitValidator : IGitValidator
     {
         if (string.IsNullOrWhiteSpace(branchName))
         {
-            return ValidationResult.Invalid("Branch name cannot be empty");
+            return ValidationResult.Invalid(Strings.Validation_Empty);
         }
 
         var errors = new List<string>();
@@ -29,14 +30,15 @@ public class GitValidator : IGitValidator
 
         if (invalidCharsFound.Count > 0)
         {
-            var charList = string.Join(", ", invalidCharsFound.Select(c => c == ' ' ? "space" : $"'{c}'"));
-            errors.Add($"Invalid characters: {charList}");
+            var charList = string.Join(Strings.Validation_ListSeparator,
+                invalidCharsFound.Select(c => c == ' ' ? Strings.Validation_Space : $"'{c}'"));
+            errors.Add(string.Format(Strings.Validation_InvalidChars, charList));
         }
 
         // Check for consecutive dots
         if (branchName.Contains(".."))
         {
-            errors.Add("Cannot contain consecutive dots (..)");
+            errors.Add(Strings.Validation_ConsecutiveDots);
         }
 
         // Check for @{ sequence (reflog syntax).
@@ -44,7 +46,7 @@ public class GitValidator : IGitValidator
         // We add '@' to InvalidCharacters as a visual indicator — only the @{ *sequence* is invalid.
         if (branchName.Contains("@{"))
         {
-            errors.Add("Cannot contain @{ sequence");
+            errors.Add(Strings.Validation_ReflogSequence);
             if (!invalidCharsFound.Contains('@'))
             {
                 invalidCharsFound.Add('@');
@@ -54,25 +56,25 @@ public class GitValidator : IGitValidator
         // Check for leading/trailing dots
         if (branchName.StartsWith('.') || branchName.EndsWith('.'))
         {
-            errors.Add("Cannot start or end with a dot");
+            errors.Add(Strings.Validation_DotEdge);
         }
 
         // Check for leading/trailing slashes
         if (branchName.StartsWith('/') || branchName.EndsWith('/'))
         {
-            errors.Add("Cannot start or end with a slash");
+            errors.Add(Strings.Validation_SlashEdge);
         }
 
         // Check for consecutive slashes
         if (branchName.Contains("//"))
         {
-            errors.Add("Cannot contain consecutive slashes");
+            errors.Add(Strings.Validation_ConsecutiveSlashes);
         }
 
         // Check for .lock suffix
         if (branchName.EndsWith(".lock"))
         {
-            errors.Add("Cannot end with .lock");
+            errors.Add(Strings.Validation_LockSuffix);
         }
 
         if (errors.Count > 0)

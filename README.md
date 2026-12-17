@@ -17,6 +17,7 @@ A lightweight Windows desktop utility that helps developers generate consistentl
 - **Single Instance** -- Enforces only one running instance; re-activation signals the existing window
 - **Theme Support** -- Follows Windows light/dark theme preference automatically, with real-time switching
 - **Persistent Settings** -- User preferences saved across sessions
+- **Ten Languages** -- English, Chinese (Simplified), Hindi, Spanish, Arabic (right to left), French, Bengali, Portuguese, Ukrainian and Indonesian; follows Windows, or pick one in Settings
 
 ## Prerequisites
 
@@ -149,13 +150,8 @@ Settings afterwards.
 BeNGy.sln                          Solution file
 global.json                        Pins .NET SDK 8.0
 src/
-  BeNGy/
-    BeNGy.csproj                   Main app - .NET MAUI (Windows)
-    MauiProgram.cs                 App bootstrap, DI registration
-    App.xaml.cs                    Application lifecycle
-    Views/
-      MainPage.xaml(.cs)           Branch name generator UI
-      SettingsPage.xaml(.cs)       User settings UI
+  BeNGy.Core/
+    BeNGy.Core.csproj              Logic for every platform - plain net8.0, no UI
     ViewModels/
       BaseViewModel.cs             Shared ViewModel base
       MainViewModel.cs             Branch generation logic + UI state
@@ -168,14 +164,31 @@ src/
     Services/
       BranchNameGenerator.cs       Builds branch names from structured input
       GitValidator.cs              Validates branch names against Git rules
-      ClipboardService.cs          Clipboard access
-      PreferencesService.cs        Persistent user preferences
-      ThemeService.cs              Windows theme detection
-      Interfaces/                  Service abstractions (ITrayService, etc.)
+      PrefixCatalog.cs             The user's list of branch prefixes
+      Interfaces/                  What each platform implements (ITrayService, etc.)
     Helpers/
+      AppLanguages.cs              The interface languages and switching between them
       StringTransformers.cs        kebab-case, snake_case, PascalCase transforms
       SingleInstanceManager.cs     Mutex-based single instance enforcement
       HotkeyFormattingHelper.cs    Hotkey display formatting
+      LaunchPolicy.cs              Tray or palette on start
+      PaletteDrag.cs               Window drag arithmetic
+    Resources/
+      Strings.resx                 English texts (with notes for translators)
+      Strings.<language>.resx      The nine translations
+  BeNGy/
+    BeNGy.csproj                   The Windows app - .NET MAUI (WinUI 3)
+    MauiProgram.cs                 App bootstrap, DI registration
+    App.xaml.cs                    Application lifecycle
+    Views/
+      MainPage.xaml(.cs)           Branch name generator UI
+      SettingsPage.xaml(.cs)       User settings UI
+    Services/
+      ClipboardService.cs          Clipboard access
+      PreferencesService.cs        Persistent user preferences
+      ThemeService.cs              Windows theme detection
+    Helpers/
+      LegacySettingsMigration.cs   Settings from 1.1.1 and earlier
       NativeMethods.cs             P/Invoke declarations
       *Converter.cs                XAML value converters
     Platforms/
@@ -198,9 +211,10 @@ tests/
       HiddenWindowRecoveryTests.cs Harness regression: hidden window must not hang
       LayoutFitTests.cs            Geometry: controls must fit the fixed window
   BeNGy.Tests/
-    BeNGy.Tests.csproj             xUnit + NSubstitute
+    BeNGy.Tests.csproj             xUnit + NSubstitute, over BeNGy.Core
     BranchNameGeneratorTests.cs    Branch generation unit tests
     GitValidatorTests.cs           Git validation unit tests
+    LocalizationTests.cs           Every translation complete, placeholders intact
     MainViewModelTests.cs          ViewModel unit tests
     SettingsViewModelTests.cs      Settings VM tests
     StringTransformersTests.cs     String transform tests

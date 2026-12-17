@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
 			 xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-			 xmlns:vm="clr-namespace:BeNGy.ViewModels"
+			 xmlns:vm="clr-namespace:BeNGy.ViewModels;assembly=BeNGy.Core"
+			 xmlns:res="clr-namespace:BeNGy.Resources;assembly=BeNGy.Core"
 			 xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
 			 x:Class="BeNGy.Views.MainPage"
 			 x:DataType="vm:MainViewModel"
@@ -24,13 +25,13 @@
 					Style="{StaticResource GlyphButton}"
 					Text="&#xE713;"
 					Clicked="OnSettingsClicked"
-					SemanticProperties.Description="Settings" />
+					SemanticProperties.Description="{x:Static res:Strings.Common_Settings}" />
 				<Button Grid.Column="2"
 					AutomationId="CloseButton"
 					Style="{StaticResource CloseGlyphButton}"
 					Text="&#xE8BB;"
 					Command="{Binding DismissCommand}"
-					SemanticProperties.Description="Close to tray" />
+					SemanticProperties.Description="{x:Static res:Strings.Common_CloseToTray}" />
 			</Grid>
 
 			<!-- Input row: prefix + ticket side by side -->
@@ -38,13 +39,14 @@
 				<Picker
 					x:Name="PrefixPicker"
 					AutomationId="PrefixPicker"
-					SemanticProperties.Description="Branch prefix"
+					SemanticProperties.Description="{x:Static res:Strings.Palette_PrefixPicker}"
 					ItemsSource="{Binding PrefixOptions}"
 					SelectedItem="{Binding Prefix}" />
 				<Entry Grid.Column="1"
 					x:Name="TicketEntry"
 					AutomationId="TicketEntry"
-					SemanticProperties.Description="Ticket number"
+					SemanticProperties.Description="{x:Static res:Strings.Palette_TicketNumber}"
+					FlowDirection="LeftToRight"
 					Text="{Binding TicketNumber}"
 					Placeholder="EXP-123"
 					Keyboard="Plain"
@@ -54,9 +56,9 @@
 			<Entry
 				x:Name="TitleEntry"
 				AutomationId="TitleEntry"
-				SemanticProperties.Description="Branch title"
+				SemanticProperties.Description="{x:Static res:Strings.Palette_BranchTitle}"
 				Text="{Binding Title}"
-				Placeholder="Ticket Title"
+				Placeholder="{x:Static res:Strings.Palette_TitlePlaceholder}"
 				Keyboard="Plain"
 				ReturnType="Done"
 				ReturnCommand="{Binding CopyCommand}" />
@@ -70,8 +72,9 @@
 					<Label
 						x:Name="PreviewLabel"
 						AutomationId="PreviewLabel"
-						SemanticProperties.Hint="Generated branch name preview. Click to copy."
+						SemanticProperties.Hint="{x:Static res:Strings.Palette_PreviewHint}"
 						Style="{StaticResource MonoText}"
+						FlowDirection="LeftToRight"
 						Text="{Binding GeneratedBranchName}"
 						TextColor="{AppThemeBinding Light={StaticResource TextPrimary}, Dark={StaticResource TextPrimaryDark}}"
 						LineBreakMode="TailTruncation"
@@ -88,7 +91,7 @@
 					<Button Grid.Column="2"
 						x:Name="CopyButton"
 						AutomationId="CopyButton"
-						SemanticProperties.Description="Copy branch name to clipboard"
+						SemanticProperties.Description="{x:Static res:Strings.Palette_CopyToClipboard}"
 						Style="{StaticResource CardGlyphButton}"
 						WidthRequest="32"
 						HeightRequest="32"

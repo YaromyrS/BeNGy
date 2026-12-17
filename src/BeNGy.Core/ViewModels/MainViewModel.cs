@@ -1,4 +1,5 @@
 ﻿using BeNGy.Models;
+using BeNGy.Resources;
 using BeNGy.Services.Interfaces;
 
 namespace BeNGy.ViewModels;
@@ -96,7 +97,7 @@ public partial class MainViewModel : BaseViewModel
     private bool _copySuccess;
 
     [ObservableProperty]
-    private string _copyButtonText = "Copy";
+    private string _copyButtonText = Strings.Copy_Copy;
 
     /// <summary>
     /// Copies the generated branch name to the clipboard, shows brief feedback,
@@ -114,7 +115,7 @@ public partial class MainViewModel : BaseViewModel
         {
             // Visual feedback
             CopySuccess = true;
-            CopyButtonText = "Copied! ✓";
+            CopyButtonText = Strings.Copy_Copied;
 
             // Story 6.7: Read configurable delay from preferences
             var delayMs = _preferences?.Get(PreferenceKeys.AutoCloseDelayMs, PreferenceKeys.AutoCloseDelayMsDefault)
@@ -131,7 +132,7 @@ public partial class MainViewModel : BaseViewModel
 
             // Reset button state for next summon
             CopySuccess = false;
-            CopyButtonText = "Copy";
+            CopyButtonText = Strings.Copy_Copy;
         }
         else
         {
@@ -156,10 +157,10 @@ public partial class MainViewModel : BaseViewModel
         }
 
         CopySuccess = true;
-        CopyButtonText = "Copied! ✓";
+        CopyButtonText = Strings.Copy_Copied;
         await Task.Delay(CopiedFeedbackMs);
         CopySuccess = false;
-        CopyButtonText = "Copy";
+        CopyButtonText = Strings.Copy_Copy;
     }
 
     internal const int CopiedFeedbackMs = 1200;
@@ -167,9 +168,9 @@ public partial class MainViewModel : BaseViewModel
     private async Task ShowCopyFailedAsync()
     {
         // Copy failed — stay open, show feedback
-        CopyButtonText = "Copy failed – try again";
+        CopyButtonText = Strings.Copy_Failed;
         await Task.Delay(2000);
-        CopyButtonText = "Copy";
+        CopyButtonText = Strings.Copy_Copy;
     }
 
     private bool CanCopy() => IsValid && !string.IsNullOrEmpty(GeneratedBranchName);

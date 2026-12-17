@@ -47,6 +47,9 @@ public static class MauiProgram
 		}
 #endif
 
+		// Before any view reads its strings.
+		AppLanguages.Apply(Preferences.Default.Get(PreferenceKeys.Language, PreferenceKeys.LanguageDefault));
+
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()

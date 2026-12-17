@@ -4,6 +4,10 @@ All notable changes to BeNGy will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Ten interface languages**: English, Chinese (Simplified), Hindi, Spanish, Arabic, French, Bengali, Portuguese, Ukrainian and Indonesian. BeNGy uses the language of Windows. To choose another one, go to Settings > Appearance > Language and restart BeNGy. In Arabic the window is laid out right to left. Branch names stay as they are in every language.
+
 ### Fixed
 
 - **No palette at sign-in with both versions installed**: With the Microsoft Store version and the installer version both set to "Start with Windows", the palette opened every time you signed in. The second copy to start now closes without opening it.

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Tutup ke baki sistem</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Prefiks branch</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Nomor tiket</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Judul branch</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Judul tiket</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Pratinjau nama branch yang dibuat. Klik untuk menyalin.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Salin nama branch ke papan klip</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Tersalin! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Gagal menyalin – coba lagi</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Pembuatan branch</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Prefiks default</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Prefiks</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Hapus prefiks</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Tambah prefiks</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Format judul</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Pemisah prefiks / tiket</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Pemisah tiket / judul</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Pintasan global</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Pintasan untuk membuka</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Ubah pintasan</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Ubah</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Tekan pintasan baru. Esc atau pintasan saat ini membatalkan.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Untuk membuka BeNGy dari aplikasi mana pun, tambahkan pintasan keyboard yang menjalankan {0} di pengaturan sistem.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Tampilan</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Terang</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Gelap</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Default sistem</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Mulai ulang BeNGy untuk mengganti bahasa.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Memulai</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Mulai bersama Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Mulai dalam keadaan diminimalkan ke baki</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Mulai saat masuk</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Perilaku</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Jeda tutup otomatis</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Instan</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Cepat</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Lambat</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Sangat lambat</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Jendela langsung ditutup</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Jendela ditutup setelah {0} ms</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Pintasan global sedang tidak tersedia. Mungkin sedang dipakai aplikasi lain.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Pintasan harus menyertakan minimal satu tombol pengubah (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Gagal mendaftarkan pintasan.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Pintasan ini sudah didaftarkan oleh aplikasi lain</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Gagal mendaftarkan pintasan (kode galat: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Jendela belum siap, jadi pintasan belum dapat didaftarkan</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Pintasan tidak tersedia</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} dipakai oleh aplikasi lain. Anda bisa membuka BeNGy dari menu baki sistem.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Buka</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Nama branch tidak boleh kosong</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Karakter tidak valid: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>spasi</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Tidak boleh berisi titik berurutan (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Tidak boleh berisi urutan @{</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Tidak boleh diawali atau diakhiri titik</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Tidak boleh diawali atau diakhiri garis miring</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Tidak boleh berisi garis miring berurutan</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Tidak boleh diakhiri .lock</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

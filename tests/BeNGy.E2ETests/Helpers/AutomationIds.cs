@@ -27,6 +27,8 @@ public static class AutomationIds
     public const string PrefixSeparatorPicker = "PrefixSeparatorPicker";
     public const string TicketSeparatorPicker = "TicketSeparatorPicker";
     public const string ThemePicker = "ThemePicker";
+    public const string LanguagePicker = "LanguagePicker";
+    public const string LanguageRestartNote = "LanguageRestartNote";
     public const string StartWithWindowsSwitch = "StartWithWindowsSwitch";
     public const string StartMinimizedSwitch = "StartMinimizedSwitch";
     public const string AutoCloseDelayPicker = "AutoCloseDelayPicker";

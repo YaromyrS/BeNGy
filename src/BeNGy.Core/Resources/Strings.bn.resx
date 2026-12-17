@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>ট্রেতে ছোট করুন</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>সেটিংস</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>ব্রাঞ্চ প্রিফিক্স</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>টিকিট নম্বর</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>ব্রাঞ্চের শিরোনাম</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>টিকিটের শিরোনাম</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>তৈরি করা ব্রাঞ্চ নামের প্রিভিউ। কপি করতে ক্লিক করুন।</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>ব্রাঞ্চের নাম ক্লিপবোর্ডে কপি করুন</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>কপি করুন</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>কপি হয়েছে! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>কপি করা যায়নি – আবার চেষ্টা করুন</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>সম্পন্ন</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>ব্রাঞ্চ তৈরি</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>ডিফল্ট প্রিফিক্স</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>প্রিফিক্স</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>প্রিফিক্স মুছুন</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>প্রিফিক্স যোগ করুন</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>শিরোনামের ফরম্যাট</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>প্রিফিক্স / টিকিট বিভাজক</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>টিকিট / শিরোনাম বিভাজক</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>গ্লোবাল হটকি</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>খোলার হটকি</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>হটকি পরিবর্তন করুন</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>পরিবর্তন</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>বাতিল</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>নতুন শর্টকাট চাপুন। Esc বা বর্তমান শর্টকাট চাপলে বাতিল হবে।</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>যেকোনো অ্যাপ থেকে BeNGy খুলতে, সিস্টেম সেটিংসে একটি কীবোর্ড শর্টকাট যোগ করুন যা {0} চালায়।</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>চেহারা</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>থিম</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>লাইট</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>ডার্ক</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>সিস্টেম</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>ভাষা</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>সিস্টেম ডিফল্ট</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>ভাষা বদলাতে BeNGy আবার চালু করুন।</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>স্টার্টআপ</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Windows-এর সাথে চালু করুন</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>ট্রেতে ছোট অবস্থায় চালু করুন</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>সাইন ইন করলে চালু করুন</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>আচরণ</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>স্বয়ংক্রিয়ভাবে বন্ধের বিলম্ব</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>তাৎক্ষণিক</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>দ্রুত</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>সাধারণ</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>ধীর</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>খুব ধীর</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>উইন্ডো সঙ্গে সঙ্গে বন্ধ হয়</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>উইন্ডো {0} ms পরে বন্ধ হয়</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>গ্লোবাল হটকি এখন পাওয়া যাচ্ছে না। হয়তো অন্য কোনো অ্যাপ এটি ব্যবহার করছে।</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>হটকিতে অন্তত একটি মডিফায়ার (Ctrl, Alt, Shift) থাকতে হবে।</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>হটকি রেজিস্টার করা যায়নি।</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>এই হটকি অন্য একটি অ্যাপ আগেই রেজিস্টার করেছে</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>হটকি রেজিস্টার করা যায়নি (ত্রুটি কোড: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>উইন্ডো এখনো প্রস্তুত নয়, তাই হটকি এখন রেজিস্টার করা যাচ্ছে না</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>হটকি পাওয়া যাচ্ছে না</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} অন্য একটি অ্যাপ ব্যবহার করছে। আপনি সিস্টেম ট্রে মেনু থেকে BeNGy খুলতে পারেন।</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>খুলুন</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>সেটিংস</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>প্রস্থান</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>ব্রাঞ্চের নাম খালি রাখা যাবে না</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>অবৈধ অক্ষর: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>স্পেস</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>পরপর দুটি বিন্দু (..) থাকতে পারবে না</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>@{ ক্রম থাকতে পারবে না</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>বিন্দু দিয়ে শুরু বা শেষ হতে পারবে না</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>স্ল্যাশ দিয়ে শুরু বা শেষ হতে পারবে না</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>পরপর স্ল্যাশ থাকতে পারবে না</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>.lock দিয়ে শেষ হতে পারবে না</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

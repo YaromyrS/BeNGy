@@ -43,6 +43,10 @@ public static class PreferenceKeys
     public const string Theme = "theme";
     public const string ThemeDefault = "system"; // "light", "dark", "system"
 
+    /// <summary>Interface language: a culture name from AppLanguages, or empty for the system's.</summary>
+    public const string Language = "language";
+    public const string LanguageDefault = "";
+
     // ── Startup ───────────────────────────────────────────────────
     public const string StartWithWindows = "start_with_windows";
     public const bool StartWithWindowsDefault = false;

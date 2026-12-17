@@ -55,7 +55,11 @@ public partial class App : Application
 				services?.GetService<IWindowService>()!);
 
 		var mainPage = new MainPage(viewModel, _windowService);
-		var nav = new NavigationPage(mainPage);
+		var nav = new NavigationPage(mainPage)
+		{
+			// Arabic mirrors the layout; the pages inherit it.
+			FlowDirection = AppLanguages.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight
+		};
 		// MainPage.OnAppearing picks the right compact surface (plain or
 		// expanded-for-InfoBar) when Settings pops, so no hook is needed here.
 		_mainWindow = new Window(nav) { Title = "BeNGy" };
@@ -144,8 +148,8 @@ public partial class App : Application
 			_logger?.LogWarning("Failed to register hotkey: {Error}", result.ErrorMessage);
 
 			_trayService?.ShowBalloon(
-				"Hotkey Unavailable",
-				$"{FormatHotkey(modifiers, key)} is used by another app. You can open BeNGy from the system tray menu.");
+				BeNGy.Resources.Strings.Hotkey_UnavailableTitle,
+				string.Format(BeNGy.Resources.Strings.Hotkey_UnavailableBody, FormatHotkey(modifiers, key)));
 		}
 	}
 

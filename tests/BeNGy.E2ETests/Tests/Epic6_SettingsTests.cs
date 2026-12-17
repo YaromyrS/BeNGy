@@ -442,6 +442,42 @@ public class Epic6_SettingsTests
     }
 
     [Fact]
+    public void LanguagePicker_Ukrainian_AppliesAfterRestart() // interface languages
+    {
+        _fixture.EnsureRunning();
+        var settingsWindow = NavigateToSettings();
+        var picker = _fixture.WaitForElement(settingsWindow, AutomationIds.LanguagePicker);
+        Assert.Null(_fixture.FindByAutomationId(settingsWindow, AutomationIds.LanguageRestartNote));
+        try
+        {
+            _fixture.SelectComboItem(picker, "Українська");
+            Assert.Equal("Українська", picker.AsComboBox().SelectedItem?.Text);
+            Assert.NotNull(_fixture.WaitForElementInRawView(settingsWindow, AutomationIds.LanguageRestartNote, TimeSpan.FromSeconds(3)));
+
+            ResetApp();
+            settingsWindow = NavigateToSettings();
+            Assert.NotNull(_fixture.WaitForElementByName(settingsWindow, "Налаштування", TimeSpan.FromSeconds(3)));
+            Assert.Null(_fixture.FindByName(settingsWindow, "Settings"));
+        }
+        finally
+        {
+            // Back to the system language (English in the sandbox): every later
+            // test looks for English texts. The first item is the system default.
+            try
+            {
+                var window = NavigateToSettings();
+                _fixture.WaitForElement(window, AutomationIds.LanguagePicker).AsComboBox().Select(0);
+                Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
+                ResetApp();
+            }
+            catch (Exception ex)
+            {
+                _output.WriteLine($"Could not restore the language: {ex.Message}");
+            }
+        }
+    }
+
+    [Fact]
     public void ThemePicker_HasLightDarkSystemOptions() // FR24
     {
         _fixture.EnsureRunning();

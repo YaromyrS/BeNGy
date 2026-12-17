@@ -35,10 +35,10 @@ public class TrayService : ITrayService
                 {
                     // Bold "default action" styling is not available on a Win32
                     // menu; Open stays first, which is the convention that matters.
-                    new PopupMenuItem("Open", (_, _) => Raise(OpenRequested)),
-                    new PopupMenuItem("Settings", (_, _) => Raise(SettingsRequested)),
+                    new PopupMenuItem(BeNGy.Resources.Strings.Tray_Open, (_, _) => Raise(OpenRequested)),
+                    new PopupMenuItem(BeNGy.Resources.Strings.Tray_Settings, (_, _) => Raise(SettingsRequested)),
                     new PopupMenuSeparator(),
-                    new PopupMenuItem("Exit", (_, _) => Raise(ExitRequested)),
+                    new PopupMenuItem(BeNGy.Resources.Strings.Tray_Exit, (_, _) => Raise(ExitRequested)),
                 },
             },
         };

@@ -344,6 +344,38 @@ public class AppTestFixture : IDisposable
     }
 
     /// <summary>
+    /// Waits for an element by AutomationId, walking the raw view instead of
+    /// FindFirstDescendant. Once a WinUI ComboBox's drop-down has been open,
+    /// FindFirstDescendant stops returning the page's labels: in Settings
+    /// (2026-12-17) it found neither LanguageRestartNote nor the "Theme" label,
+    /// while both were on screen and in the raw view. Use this only for that case.
+    /// </summary>
+    public AutomationElement WaitForElementInRawView(AutomationElement parent, string automationId, TimeSpan? timeout = null)
+    {
+        var effectiveTimeout = timeout ?? DefaultTimeout;
+        var walker = Automation.TreeWalkerFactory.GetRawViewWalker();
+
+        AutomationElement? Find()
+        {
+            var pending = new Stack<AutomationElement>();
+            pending.Push(parent);
+            while (pending.Count > 0)
+            {
+                var element = pending.Pop();
+                if (element.Properties.AutomationId.ValueOrDefault == automationId)
+                    return element;
+                for (var child = walker.GetFirstChild(element); child is not null; child = walker.GetNextSibling(child))
+                    pending.Push(child);
+            }
+            return null;
+        }
+
+        return Retry.WhileNull(Find, effectiveTimeout, TimeSpan.FromMilliseconds(250)).Result
+               ?? throw new TimeoutException(
+                   $"Element '{automationId}' did not appear in the raw view within {effectiveTimeout.TotalSeconds}s.");
+    }
+
+    /// <summary>
     /// Clears the input field and sets text. Uses ValuePattern if available,
     /// falls back to keyboard simulation.
     /// </summary>

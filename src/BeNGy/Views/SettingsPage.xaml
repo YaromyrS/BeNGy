@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:BeNGy.ViewModels"
+             xmlns:vm="clr-namespace:BeNGy.ViewModels;assembly=BeNGy.Core"
+             xmlns:res="clr-namespace:BeNGy.Resources;assembly=BeNGy.Core"
              x:Class="BeNGy.Views.SettingsPage"
              x:DataType="vm:SettingsViewModel"
-             Title="Settings"
+             Title="{x:Static res:Strings.Common_Settings}"
              BackgroundColor="Transparent"
              NavigationPage.HasNavigationBar="False"
              NavigationPage.HasBackButton="False">
@@ -34,25 +35,25 @@
                         Text="&#xE76B;"
                         FontSize="12"
                         Clicked="OnDoneClicked"
-                        SemanticProperties.Description="Done" />
-                    <Label Grid.Column="1" Text="Settings" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                        SemanticProperties.Description="{x:Static res:Strings.Settings_Done}" />
+                    <Label Grid.Column="1" Text="{x:Static res:Strings.Common_Settings}" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" VerticalTextAlignment="Center" />
                     <Button Grid.Column="2"
                         AutomationId="SettingsCloseButton"
                         Style="{StaticResource CloseGlyphButton}"
                         Text="&#xE8BB;"
                         Clicked="OnCloseClicked"
-                        SemanticProperties.Description="Close to tray" />
+                        SemanticProperties.Description="{x:Static res:Strings.Common_CloseToTray}" />
                 </Grid>
 
                 <VerticalStackLayout Spacing="4" IsEnabled="{Binding IsCapturingHotkey, Converter={StaticResource InvertedBoolConverter}}">
-                    <Label Text="BRANCH GENERATION" Style="{StaticResource SectionHeader}" />
+                    <Label Text="{x:Static res:Strings.Settings_SectionBranchGeneration}" Style="{StaticResource SectionHeader}" />
                     <Border Style="{StaticResource SettingsCard}">
                         <VerticalStackLayout>
                             <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
                                 <Label Text="&#xE8AC;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                                <Label Grid.Column="1" Text="Default prefix" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_DefaultPrefix}" VerticalOptions="Center" VerticalTextAlignment="Center" />
                                 <Picker Grid.Column="2" AutomationId="DefaultPrefixPicker"
-                                    SemanticProperties.Description="Default prefix"
+                                    SemanticProperties.Description="{x:Static res:Strings.Settings_DefaultPrefix}"
                                     ItemsSource="{Binding AvailablePrefixes}" SelectedItem="{Binding DefaultPrefix}"
                                     VerticalOptions="Center" />
                             </Grid>
@@ -63,7 +64,7 @@
                                     <TapGestureRecognizer Command="{Binding TogglePrefixListCommand}" />
                                 </Grid.GestureRecognizers>
                                 <Label Text="&#xE8FD;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                                <Label Grid.Column="1" Text="Prefixes" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_Prefixes}" VerticalOptions="Center" VerticalTextAlignment="Center" />
                                 <Label Grid.Column="2"
                                     AutomationId="PrefixExpanderChevron"
                                     Text="{Binding PrefixChevron}"
@@ -83,7 +84,7 @@
                                                     Text="&#xE74D;"
                                                     Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SettingsViewModel}}, Path=RemovePrefixCommand}"
                                                     CommandParameter="{Binding .}"
-                                                    SemanticProperties.Description="Delete prefix" />
+                                                    SemanticProperties.Description="{x:Static res:Strings.Settings_DeletePrefix}" />
                                             </Grid>
                                         </DataTemplate>
                                     </BindableLayout.ItemTemplate>
@@ -100,33 +101,33 @@
                                         Style="{StaticResource GlyphButton}"
                                         Text="&#xE710;"
                                         Command="{Binding AddPrefixCommand}"
-                                        SemanticProperties.Description="Add prefix" />
+                                        SemanticProperties.Description="{x:Static res:Strings.Settings_AddPrefix}" />
                                 </Grid>
                             </VerticalStackLayout>
                             <BoxView Style="{StaticResource SettingsRowSeparator}" />
                             <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
                                 <Label Text="&#xE8D2;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                                <Label Grid.Column="1" Text="Title format" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_TitleFormat}" VerticalOptions="Center" VerticalTextAlignment="Center" />
                                 <Picker Grid.Column="2" AutomationId="TitleFormatPicker"
-                                    SemanticProperties.Description="Title format"
+                                    SemanticProperties.Description="{x:Static res:Strings.Settings_TitleFormat}"
                                     ItemsSource="{Binding AvailableTitleFormats}" SelectedItem="{Binding SelectedTitleFormat}"
                                     VerticalOptions="Center" />
                             </Grid>
                             <BoxView Style="{StaticResource SettingsRowSeparator}" />
                             <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
                                 <Label Text="&#xE8A4;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                                <Label Grid.Column="1" Text="Prefix / ticket separator" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_PrefixTicketSeparator}" VerticalOptions="Center" VerticalTextAlignment="Center" />
                                 <Picker Grid.Column="2" AutomationId="PrefixSeparatorPicker"
-                                    SemanticProperties.Description="Prefix ticket separator"
+                                    SemanticProperties.Description="{x:Static res:Strings.Settings_PrefixTicketSeparator}"
                                     ItemsSource="{Binding AvailableSeparators}" SelectedItem="{Binding PrefixTicketSeparator}"
                                     VerticalOptions="Center" />
                             </Grid>
                             <BoxView Style="{StaticResource SettingsRowSeparator}" />
                             <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
                                 <Label Text="&#xE8A4;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                                <Label Grid.Column="1" Text="Ticket / title separator" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_TicketTitleSeparator}" VerticalOptions="Center" VerticalTextAlignment="Center" />
                                 <Picker Grid.Column="2" AutomationId="TicketSeparatorPicker"
-                                    SemanticProperties.Description="Ticket title separator"
+                                    SemanticProperties.Description="{x:Static res:Strings.Settings_TicketTitleSeparator}"
                                     ItemsSource="{Binding AvailableSeparators}" SelectedItem="{Binding TicketTitleSeparator}"
                                     VerticalOptions="Center" />
                             </Grid>
@@ -134,7 +135,7 @@
                     </Border>
                 </VerticalStackLayout>
 
-                <Label Text="GLOBAL HOTKEY" Style="{StaticResource SectionHeader}" />
+                <Label Text="{x:Static res:Strings.Settings_SectionGlobalHotkey}" Style="{StaticResource SectionHeader}" />
                 <Border Style="{StaticResource SettingsCard}">
                     <Border.Triggers>
                         <DataTrigger TargetType="Border" Binding="{Binding IsCapturingHotkey}" Value="True">
@@ -145,7 +146,7 @@
                     <VerticalStackLayout>
                         <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" HeightRequest="52">
                             <Label Text="&#xE765;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                            <Label Grid.Column="1" Text="Summon hotkey" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                            <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_SummonHotkey}" VerticalOptions="Center" VerticalTextAlignment="Center" />
                             <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
                                 <!-- One keycap per key, PowerToys-style: [Ctrl] [Shift] [B] -->
                                 <HorizontalStackLayout
@@ -162,12 +163,12 @@
                                 </HorizontalStackLayout>
                                 <Button Text="{Binding ChangeButtonText}"
                                     AutomationId="ChangeHotkeyButton"
-                                    SemanticProperties.Description="Change hotkey"
+                                    SemanticProperties.Description="{x:Static res:Strings.Settings_ChangeHotkey}"
                                     Command="{Binding ChangeHotkeyCommand}"
                                     FontSize="12" />
                             </HorizontalStackLayout>
                         </Grid>
-                        <Label Text="Press the new shortcut. Esc or the current shortcut cancels."
+                        <Label Text="{x:Static res:Strings.Settings_HotkeyCapturePrompt}"
                             AutomationId="HotkeyCapturePrompt"
                             Style="{StaticResource Caption}"
                             IsVisible="{Binding IsCapturingHotkey}"
@@ -181,46 +182,62 @@
                 </Border>
 
                 <VerticalStackLayout Spacing="4" IsEnabled="{Binding IsCapturingHotkey, Converter={StaticResource InvertedBoolConverter}}">
-                    <Label Text="APPEARANCE" Style="{StaticResource SectionHeader}" />
+                    <Label Text="{x:Static res:Strings.Settings_SectionAppearance}" Style="{StaticResource SectionHeader}" />
                     <Border Style="{StaticResource SettingsCard}">
-                        <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
-                            <Label Text="&#xE790;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                            <Label Grid.Column="1" Text="Theme" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                            <Picker Grid.Column="2" AutomationId="ThemePicker"
-                                SemanticProperties.Description="Theme"
-                                ItemsSource="{Binding AvailableThemes}" SelectedItem="{Binding SelectedThemeString}"
-                                VerticalOptions="Center" />
-                        </Grid>
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
+                                <Label Text="&#xE790;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_Theme}" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                                <Picker Grid.Column="2" AutomationId="ThemePicker"
+                                    SemanticProperties.Description="{x:Static res:Strings.Settings_Theme}"
+                                    ItemsSource="{Binding AvailableThemes}" SelectedItem="{Binding SelectedThemeString}"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                            <BoxView Style="{StaticResource SettingsRowSeparator}" />
+                            <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
+                                <Label Text="&#xE774;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_Language}" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                                <Picker Grid.Column="2" AutomationId="LanguagePicker"
+                                    SemanticProperties.Description="{x:Static res:Strings.Settings_Language}"
+                                    ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                            <Label Text="{x:Static res:Strings.Settings_LanguageRestart}"
+                                AutomationId="LanguageRestartNote"
+                                Style="{StaticResource Caption}"
+                                IsVisible="{Binding IsLanguageRestartNeeded}"
+                                Margin="0,0,0,8" />
+                        </VerticalStackLayout>
                     </Border>
 
-                    <Label Text="STARTUP" Style="{StaticResource SectionHeader}" />
+                    <Label Text="{x:Static res:Strings.Settings_SectionStartup}" Style="{StaticResource SectionHeader}" />
                     <Border Style="{StaticResource SettingsCard}">
                         <VerticalStackLayout>
                             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" HeightRequest="52">
                                 <Label Text="&#xE7E8;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                                <Label Grid.Column="1" Text="Start with Windows" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_StartWithWindows}" VerticalOptions="Center" VerticalTextAlignment="Center" />
                                 <Switch Grid.Column="2" AutomationId="StartWithWindowsSwitch"
-                                    SemanticProperties.Description="Start with Windows"
+                                    SemanticProperties.Description="{x:Static res:Strings.Settings_StartWithWindows}"
                                     IsToggled="{Binding StartWithWindows}" VerticalOptions="Center" HorizontalOptions="End" />
                             </Grid>
                             <BoxView Style="{StaticResource SettingsRowSeparator}" />
                             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" HeightRequest="52">
                                 <Label Text="&#xE8A0;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                                <Label Grid.Column="1" Text="Start minimized to tray" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                                <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_StartMinimized}" VerticalOptions="Center" VerticalTextAlignment="Center" />
                                 <Switch Grid.Column="2" AutomationId="StartMinimizedSwitch"
-                                    SemanticProperties.Description="Start minimized to tray"
+                                    SemanticProperties.Description="{x:Static res:Strings.Settings_StartMinimized}"
                                     IsToggled="{Binding StartMinimized}" VerticalOptions="Center" HorizontalOptions="End" />
                             </Grid>
                         </VerticalStackLayout>
                     </Border>
 
-                    <Label Text="BEHAVIOR" Style="{StaticResource SectionHeader}" />
+                    <Label Text="{x:Static res:Strings.Settings_SectionBehavior}" Style="{StaticResource SectionHeader}" />
                     <Border Style="{StaticResource SettingsCard}">
                         <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
                             <Label Text="&#xE916;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                            <Label Grid.Column="1" Text="Auto-close delay" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                            <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_AutoCloseDelay}" VerticalOptions="Center" VerticalTextAlignment="Center" />
                             <Picker Grid.Column="2" AutomationId="AutoCloseDelayPicker"
-                                SemanticProperties.Description="Auto-close delay"
+                                SemanticProperties.Description="{x:Static res:Strings.Settings_AutoCloseDelay}"
                                 ItemsSource="{Binding DelayOptions}" SelectedItem="{Binding SelectedDelayOption}"
                                 VerticalOptions="Center" />
                         </Grid>

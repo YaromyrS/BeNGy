@@ -381,7 +381,9 @@
 		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextSecondary}, Dark={StaticResource TextSecondaryDark}}" />
 	</Style>
 
+	<!-- The strings are in sentence case; scripts without capitals are unaffected. -->
 	<Style x:Key="SectionHeader" TargetType="Label">
+		<Setter Property="TextTransform" Value="Uppercase" />
 		<Setter Property="FontSize" Value="12" />
 		<Setter Property="FontAttributes" Value="Bold" />
 		<Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextSecondary}, Dark={StaticResource TextSecondaryDark}}" />

@@ -1,3 +1,5 @@
+using BeNGy.Resources;
+
 namespace BeNGy.Models;
 
 public class ValidationResult
@@ -28,7 +30,7 @@ public class ValidationResult
         {
             IsValid = false,
             ValidationErrors = errorsList,
-            ErrorMessage = string.Join("; ", errorsList),
+            ErrorMessage = string.Join(Strings.Validation_ErrorSeparator, errorsList),
             InvalidCharacters = invalidChars?.Distinct().ToList() ?? new List<char>()
         };
     }

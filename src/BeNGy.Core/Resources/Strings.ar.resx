@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>تصغير إلى علبة النظام</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>بادئة الفرع</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>رقم التذكرة</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>عنوان الفرع</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>عنوان التذكرة</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>معاينة اسم الفرع الناتج. انقر للنسخ.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>نسخ اسم الفرع إلى الحافظة</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>تم النسخ! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>تعذّر النسخ – حاول مرة أخرى</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>تم</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>إنشاء الفروع</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>البادئة الافتراضية</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>البادئات</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>حذف البادئة</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>إضافة بادئة</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>تنسيق العنوان</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>الفاصل بين البادئة والتذكرة</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>الفاصل بين التذكرة والعنوان</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>الاختصار العام</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>اختصار الفتح</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>تغيير الاختصار</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>تغيير</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>اضغط الاختصار الجديد. للإلغاء اضغط Esc أو الاختصار الحالي.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>لفتح BeNGy من أي تطبيق، أضف في إعدادات النظام اختصار لوحة مفاتيح يشغّل ⁦{0}⁩.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>السمة</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>فاتح</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>داكن</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>حسب النظام</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>لغة النظام</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>أعد تشغيل BeNGy لتغيير اللغة.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>بدء التشغيل</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>التشغيل مع Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>التشغيل مصغّرًا في علبة النظام</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>البدء عند تسجيل الدخول</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>السلوك</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>مهلة الإغلاق التلقائي</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ملّي ثانية)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>فوري</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>سريع</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>عادي</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>بطيء</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>بطيء جدًا</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>تُغلق النافذة فورًا</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>تُغلق النافذة بعد {0} ملّي ثانية</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>الاختصار العام غير متاح حاليًا. ربما يستخدمه تطبيق آخر.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>يجب أن يتضمن الاختصار مفتاح تعديل واحدًا على الأقل (Ctrl أو Alt أو Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>تعذّر تسجيل الاختصار.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>سجّل تطبيق آخر هذا الاختصار بالفعل</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>تعذّر تسجيل الاختصار (رمز الخطأ: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>النافذة ليست جاهزة بعد، لذا لا يمكن تسجيل الاختصار الآن</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>الاختصار غير متاح</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>يستخدم تطبيق آخر {0}. يمكنك فتح BeNGy من قائمة علبة النظام.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>لا يمكن أن يكون اسم الفرع فارغًا</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>أحرف غير صالحة: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>مسافة</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>لا يمكن أن يحتوي على نقطتين متتاليتين ⁦(..)⁩</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>لا يمكن أن يحتوي على التسلسل ⁦@{⁩</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>لا يمكن أن يبدأ بنقطة أو ينتهي بها</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>لا يمكن أن يبدأ بشرطة مائلة أو ينتهي بها</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>لا يمكن أن يحتوي على شرطتين مائلتين متتاليتين</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>لا يمكن أن ينتهي بـ ⁦.lock⁩</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>؛ </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>، </value>
+  </data>
+</root>

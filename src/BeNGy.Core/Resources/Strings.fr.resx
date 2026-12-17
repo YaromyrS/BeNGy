@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Réduire dans la zone de notification</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Préfixe de branche</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Numéro de ticket</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Titre de la branche</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Titre du ticket</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Aperçu du nom de branche généré. Cliquez pour le copier.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Copier le nom de branche dans le presse-papiers</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Copié ! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Échec de la copie – réessayez</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Génération de branches</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Préfixe par défaut</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Préfixes</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Supprimer le préfixe</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Ajouter un préfixe</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Format du titre</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Séparateur préfixe / ticket</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Séparateur ticket / titre</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Raccourci global</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Raccourci d’ouverture</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Modifier le raccourci</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Appuyez sur le nouveau raccourci. Échap ou le raccourci actuel annule.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Pour ouvrir BeNGy depuis n’importe quelle application, ajoutez dans les paramètres du système un raccourci clavier qui exécute {0}.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Apparence</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Thème</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Clair</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Sombre</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Système</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Langue du système</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Redémarrez BeNGy pour changer de langue.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Démarrage</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Lancer au démarrage de Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Démarrer réduit dans la zone de notification</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Lancer à l’ouverture de session</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Comportement</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Délai de fermeture automatique</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Immédiat</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Rapide</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Lent</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Très lent</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>La fenêtre se ferme immédiatement</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>La fenêtre se ferme après {0} ms</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Le raccourci global est indisponible pour le moment. Une autre application l’utilise peut-être.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Le raccourci doit comporter au moins un modificateur (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Impossible d’enregistrer le raccourci.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Ce raccourci est déjà utilisé par une autre application</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Impossible d’enregistrer le raccourci (code d’erreur : {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>La fenêtre n’est pas encore prête, le raccourci ne peut pas encore être enregistré</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Raccourci indisponible</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} est utilisé par une autre application. Vous pouvez ouvrir BeNGy depuis le menu de la zone de notification.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Quitter</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Le nom de branche ne peut pas être vide</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Caractères non valides : {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>espace</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Ne peut pas contenir de points consécutifs (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Ne peut pas contenir la séquence @{</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Ne peut ni commencer ni finir par un point</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Ne peut ni commencer ni finir par une barre oblique</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Ne peut pas contenir de barres obliques consécutives</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Ne peut pas se terminer par .lock</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value> ; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

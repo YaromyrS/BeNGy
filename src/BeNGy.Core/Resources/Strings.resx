@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Close to tray</value>
+    <comment>Accessible name of the X button: hides the palette to the notification area.</comment>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Accessible name of the gear button; Settings page title.</comment>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Branch prefix</value>
+    <comment>Accessible name of the prefix drop-down (feature, bugfix...).</comment>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Ticket number</value>
+    <comment>Accessible name of the ticket field (e.g. PROJ-123).</comment>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Branch title</value>
+    <comment>Accessible name of the title field.</comment>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Ticket Title</value>
+    <comment>Placeholder in the empty title field.</comment>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Generated branch name preview. Click to copy.</value>
+    <comment>Screen reader hint for the branch name preview.</comment>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Copy branch name to clipboard</value>
+    <comment>Accessible name of the copy button.</comment>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Copy</value>
+    <comment>Copy button text.</comment>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Copied! ✓</value>
+    <comment>Shown briefly after a successful copy.</comment>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Copy failed – try again</value>
+    <comment>Shown when the clipboard refused the text.</comment>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Done</value>
+    <comment>Accessible name of the back button on the Settings page.</comment>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Branch generation</value>
+    <comment>Section header (shown in capitals where the script has them).</comment>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Default prefix</value>
+    <comment>Prefix preselected in the palette.</comment>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Prefixes</value>
+    <comment>Expandable list of branch prefixes.</comment>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Delete prefix</value>
+    <comment>Accessible name of the delete button next to a prefix.</comment>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Add prefix</value>
+    <comment>Accessible name of the + button.</comment>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Title format</value>
+    <comment>kebab-case, snake_case or PascalCase.</comment>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Prefix / ticket separator</value>
+    <comment>Character between the prefix and the ticket number.</comment>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Ticket / title separator</value>
+    <comment>Character between the ticket number and the title.</comment>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Global hotkey</value>
+    <comment>Section header.</comment>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Summon hotkey</value>
+    <comment>The key combination that opens BeNGy from any app.</comment>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Change hotkey</value>
+    <comment>Accessible name of the Change button.</comment>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Change</value>
+    <comment>Button that starts recording a new hotkey.</comment>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+    <comment>Same button while recording.</comment>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Press the new shortcut. Esc or the current shortcut cancels.</value>
+    <comment>Shown while recording a hotkey.</comment>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>To open BeNGy from any app, add a keyboard shortcut that runs {0} in your system settings.</value>
+    <comment>Linux: apps cannot set global shortcuts there. {0} = the command, bengy.</comment>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Appearance</value>
+    <comment>Section header.</comment>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Light</value>
+    <comment>Theme option.</comment>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dark</value>
+    <comment>Theme option.</comment>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>System</value>
+    <comment>Theme option: follow the system theme.</comment>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Language</value>
+    <comment>Interface language.</comment>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>System default</value>
+    <comment>Language option: use the system language.</comment>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Restart BeNGy to switch the language.</value>
+    <comment>Shown after choosing another language.</comment>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Startup</value>
+    <comment>Section header.</comment>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Start with Windows</value>
+    <comment>Switch: start BeNGy when you sign in to Windows.</comment>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Start minimized to tray</value>
+    <comment>Switch: start hidden in the notification area.</comment>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Start when you sign in</value>
+    <comment>Switch on macOS and Linux: start BeNGy in the background when you sign in.</comment>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Behavior</value>
+    <comment>Section header.</comment>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Auto-close delay</value>
+    <comment>How long the palette stays open after copying.</comment>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1}ms)</value>
+    <comment>{0} = speed name (Fast...), {1} = milliseconds.</comment>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Instant</value>
+    <comment>Auto-close speed.</comment>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Fast</value>
+    <comment>Auto-close speed.</comment>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normal</value>
+    <comment>Auto-close speed.</comment>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Slow</value>
+    <comment>Auto-close speed.</comment>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Very Slow</value>
+    <comment>Auto-close speed.</comment>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Window closes instantly</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Window closes after {0}ms</value>
+    <comment>{0} = milliseconds.</comment>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Global hotkey is currently unavailable. It may be in use by another application.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Hotkey must include at least one modifier (Ctrl, Alt, Shift).</value>
+    <comment>Keep the key names as on the keyboard.</comment>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Failed to register hotkey.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Hotkey is already registered by another application</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Failed to register hotkey (error code: {0})</value>
+    <comment>{0} = Windows error code.</comment>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Window handle not available — hotkey cannot be registered yet</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Hotkey Unavailable</value>
+    <comment>Notification title.</comment>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} is used by another app. You can open BeNGy from the system tray menu.</value>
+    <comment>{0} = the shortcut, e.g. Ctrl+Shift+B.</comment>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Open</value>
+    <comment>Tray menu.</comment>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Settings</value>
+    <comment>Tray menu.</comment>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Exit</value>
+    <comment>Tray menu.</comment>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Branch name cannot be empty</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Invalid characters: {0}</value>
+    <comment>{0} = list of characters.</comment>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>space</value>
+    <comment>Names the space character in the list of invalid characters.</comment>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Cannot contain consecutive dots (..)</value>
+    <comment>Git branch name rule.</comment>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Cannot contain @{ sequence</value>
+    <comment>Git branch name rule. Keep @{ as is.</comment>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Cannot start or end with a dot</value>
+    <comment>Git branch name rule.</comment>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Cannot start or end with a slash</value>
+    <comment>Git branch name rule.</comment>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Cannot contain consecutive slashes</value>
+    <comment>Git branch name rule.</comment>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Cannot end with .lock</value>
+    <comment>Git branch name rule.</comment>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+    <comment>Between two validation messages.</comment>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+    <comment>Between two items in a list.</comment>
+  </data>
+</root>

@@ -35,7 +35,7 @@ public class HotkeyService : IHotkeyService
 
         if (_windowHandle == IntPtr.Zero)
         {
-            var msg = "Window handle not available — hotkey cannot be registered yet";
+            var msg = BeNGy.Resources.Strings.Hotkey_NotReady;
             _logger.LogWarning(msg);
             return HotkeyRegistrationResult.Failed(msg);
         }
@@ -59,8 +59,8 @@ public class HotkeyService : IHotkeyService
         var error = System.Runtime.InteropServices.Marshal.GetLastWin32Error();
         var message = error switch
         {
-            1409 => "Hotkey is already registered by another application",
-            _ => $"Failed to register hotkey (error code: {error})"
+            1409 => BeNGy.Resources.Strings.Hotkey_InUse,
+            _ => string.Format(BeNGy.Resources.Strings.Hotkey_RegisterFailedCode, error)
         };
 
         _logger.LogWarning("Hotkey registration failed: {Message}", message);

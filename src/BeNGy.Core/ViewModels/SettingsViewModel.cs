@@ -1,5 +1,7 @@
 ﻿using BeNGy.Helpers;
+using System.Globalization;
 using BeNGy.Models;
+using BeNGy.Resources;
 using BeNGy.Services.Interfaces;
 
 namespace BeNGy.ViewModels;
@@ -30,7 +32,7 @@ public partial class SettingsViewModel : BaseViewModel
         // Load saved values
         AvailablePrefixes = new ObservableCollection<string>(Services.PrefixCatalog.Load(_preferences));
         _defaultPrefix = _preferences.Get(PreferenceKeys.DefaultPrefix, PreferenceKeys.DefaultPrefixValue);
-        _selectedThemeString = _themeService.CurrentTheme.ToString();
+        _selectedThemeString = ThemeLabel(_themeService.CurrentTheme);
         _startWithWindows = _startupService?.IsStartWithWindows ?? false;
         _startMinimized = _preferences.Get(PreferenceKeys.StartMinimized, PreferenceKeys.StartMinimizedDefault);
 
@@ -49,6 +51,13 @@ public partial class SettingsViewModel : BaseViewModel
         _selectedTitleFormat = _preferences.Get(PreferenceKeys.TitleFormat, PreferenceKeys.TitleFormatDefault);
         _prefixTicketSeparator = _preferences.Get(PreferenceKeys.PrefixTicketSeparator, PreferenceKeys.PrefixTicketSeparatorDefault);
         _ticketTitleSeparator = _preferences.Get(PreferenceKeys.TicketTitleSeparator, PreferenceKeys.TicketTitleSeparatorDefault);
+
+        // Language: the saved choice, which may not be on screen yet.
+        var savedLanguage = _preferences.Get(PreferenceKeys.Language, PreferenceKeys.LanguageDefault);
+        Languages = new ObservableCollection<LanguageOption>(
+            AppLanguages.Translations.Prepend(new LanguageOption(string.Empty, Strings.Settings_LanguageSystem)));
+        _selectedLanguage = Languages.FirstOrDefault(l => l.Code == savedLanguage) ?? Languages[0];
+        _isLanguageRestartNeeded = _selectedLanguage.Code != AppLanguages.Active;
 
         UpdateDelayLabel();
     }
@@ -123,7 +132,7 @@ public partial class SettingsViewModel : BaseViewModel
     private bool _isCapturingHotkey;
 
     [ObservableProperty]
-    private string _changeButtonText = "Change";
+    private string _changeButtonText = Strings.Settings_Change;
 
     /// <summary>
     /// Re-reads state that can change outside the app (the Run key behind
@@ -137,7 +146,7 @@ public partial class SettingsViewModel : BaseViewModel
 
     private string RegistrationStatusMessage() =>
         _hotkeyService is { IsRegistered: false }
-            ? "Global hotkey is currently unavailable. It may be in use by another application."
+            ? Strings.Hotkey_Unavailable
             : string.Empty;
 
     /// <summary>
@@ -153,7 +162,7 @@ public partial class SettingsViewModel : BaseViewModel
         }
 
         IsCapturingHotkey = true;
-        ChangeButtonText = "Cancel";
+        ChangeButtonText = Strings.Settings_Cancel;
         HotkeyError = string.Empty;   // the view shows the capture prompt itself
 
         // The CURRENT hotkey never reaches the page's key handler: the global
@@ -177,7 +186,7 @@ public partial class SettingsViewModel : BaseViewModel
     private void EndHotkeyCapture()
     {
         IsCapturingHotkey = false;
-        ChangeButtonText = "Change";
+        ChangeButtonText = Strings.Settings_Change;
         if (_hotkeyService is not null)
             _hotkeyService.HotkeyPressed -= OnHotkeyPressedWhileCapturing;
     }
@@ -205,7 +214,7 @@ public partial class SettingsViewModel : BaseViewModel
         // Validation: Must have at least one modifier
         if (mods == HotkeyModifiers.None)
         {
-            HotkeyError = "Hotkey must include at least one modifier (Ctrl, Alt, Shift).";
+            HotkeyError = Strings.Hotkey_NeedsModifier;
             return;
         }
 
@@ -225,26 +234,56 @@ public partial class SettingsViewModel : BaseViewModel
         }
         else
         {
-            HotkeyError = result?.ErrorMessage ?? "Failed to register hotkey.";
+            HotkeyError = result?.ErrorMessage ?? Strings.Hotkey_RegisterFailed;
         }
     }
 
     // ── Story 6.4: Theme Selection ────────────────────────────────
 
-    public ObservableCollection<string> AvailableThemes { get; } = new()
+    private static readonly BeNGyTheme[] ThemeOrder = [BeNGyTheme.Light, BeNGyTheme.Dark, BeNGyTheme.System];
+
+    private static string ThemeLabel(BeNGyTheme theme) => theme switch
     {
-        "Light", "Dark", "System"
+        BeNGyTheme.Light => Strings.Theme_Light,
+        BeNGyTheme.Dark => Strings.Theme_Dark,
+        _ => Strings.Theme_System,
     };
+
+    /// <summary>Theme names in the interface language, in <see cref="ThemeOrder"/>.</summary>
+    public ObservableCollection<string> AvailableThemes { get; } = new(ThemeOrder.Select(ThemeLabel));
 
     [ObservableProperty]
     private string _selectedThemeString;
 
     partial void OnSelectedThemeStringChanged(string value)
     {
-        if (Enum.TryParse<BeNGyTheme>(value, true, out var theme))
+        var index = AvailableThemes.IndexOf(value);
+        if (index >= 0)
         {
-            _themeService.SetTheme(theme);
+            _themeService.SetTheme(ThemeOrder[index]);
         }
+    }
+
+    // ── Interface language ────────────────────────────────────────
+
+    /// <summary>"System default" first, then every translation under its own name.</summary>
+    public ObservableCollection<LanguageOption> Languages { get; }
+
+    [ObservableProperty]
+    private LanguageOption _selectedLanguage;
+
+    /// <summary>
+    /// True while the chosen language differs from the one on screen. The
+    /// settings page is built anew on every visit, so this compares with the
+    /// language applied at startup, not with the saved choice.
+    /// </summary>
+    [ObservableProperty]
+    private bool _isLanguageRestartNeeded;
+
+    partial void OnSelectedLanguageChanged(LanguageOption value)
+    {
+        _preferences.Set(PreferenceKeys.Language, value.Code);
+        IsLanguageRestartNeeded = value.Code != AppLanguages.Active;
     }
 
     // ── Formatting Options (FR19, FR20, FR21) ──────────────────────
@@ -301,12 +340,15 @@ public partial class SettingsViewModel : BaseViewModel
 
     public ObservableCollection<DelayOption> DelayOptions { get; } = new()
     {
-        new DelayOption(0, "Instant (0ms)"),
-        new DelayOption(200, "Fast (200ms)"),
-        new DelayOption(500, "Normal (500ms)"),
-        new DelayOption(1000, "Slow (1000ms)"),
-        new DelayOption(1500, "Very Slow (1500ms)")
+        Delay(0, Strings.Delay_Instant),
+        Delay(200, Strings.Delay_Fast),
+        Delay(500, Strings.Delay_Normal),
+        Delay(1000, Strings.Delay_Slow),
+        Delay(1500, Strings.Delay_VerySlow)
     };
+
+    private static DelayOption Delay(int ms, string speed) =>
+        new(ms, string.Format(CultureInfo.CurrentCulture, Strings.Delay_Option, speed, ms));
 
     [ObservableProperty]
     private DelayOption _selectedDelayOption;
@@ -323,7 +365,7 @@ public partial class SettingsViewModel : BaseViewModel
     private void UpdateDelayLabel()
     {
         AutoCloseDelayLabel = SelectedDelayOption.Value == 0
-            ? "Window closes instantly"
-            : $"Window closes after {SelectedDelayOption.Value}ms";
+            ? Strings.Delay_ClosesInstantly
+            : string.Format(CultureInfo.CurrentCulture, Strings.Delay_ClosesAfter, SelectedDelayOption.Value);
     }
 }

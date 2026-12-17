@@ -28,33 +28,13 @@
     <Compile Remove="ThemeServiceTests.cs" />
   </ItemGroup>
 
-  <!-- Include shared source directly since main project targets windows-only TFM -->
   <ItemGroup>
-    <Compile Include="..\..\src\BeNGy\Services\Interfaces\ITrayService.cs" Link="Shared\ITrayService.cs" />
-    <Compile Include="..\..\src\BeNGy\Services\Interfaces\IWindowService.cs" Link="Shared\IWindowService.cs" />
-    <Compile Include="..\..\src\BeNGy\Services\Interfaces\IBranchNameGenerator.cs" Link="Shared\IBranchNameGenerator.cs" />
-    <Compile Include="..\..\src\BeNGy\Services\BranchNameGenerator.cs" Link="Shared\BranchNameGenerator.cs" />
-    <Compile Include="..\..\src\BeNGy\Models\BranchInput.cs" Link="Shared\BranchInput.cs" />
-    <Compile Include="..\..\src\BeNGy\Helpers\SingleInstanceManager.cs" Link="Shared\SingleInstanceManager.cs" />
-    <Compile Include="..\..\src\BeNGy\Helpers\StringTransformers.cs" Link="Shared\StringTransformers.cs" />
-    <Compile Include="..\..\src\BeNGy\Helpers\PaletteDrag.cs" Link="Shared\PaletteDrag.cs" />
-    <Compile Include="..\..\src\BeNGy\Helpers\LaunchPolicy.cs" Link="Shared\LaunchPolicy.cs" />
+    <ProjectReference Include="..\..\src\BeNGy.Core\BeNGy.Core.csproj" />
+  </ItemGroup>
+
+  <!-- App-only source that is still unit-tested: the app project targets a Windows-only TFM -->
+  <ItemGroup>
     <Compile Include="..\..\src\BeNGy\Helpers\LegacySettingsMigration.cs" Link="Shared\LegacySettingsMigration.cs" />
-    <Compile Include="..\..\src\BeNGy\ViewModels\BaseViewModel.cs" Link="Shared\BaseViewModel.cs" />
-    <Compile Include="..\..\src\BeNGy\ViewModels\MainViewModel.cs" Link="Shared\MainViewModel.cs" />
-    <Compile Include="..\..\src\BeNGy\Models\ValidationResult.cs" Link="Shared\ValidationResult.cs" />
-    <Compile Include="..\..\src\BeNGy\Services\Interfaces\IGitValidator.cs" Link="Shared\IGitValidator.cs" />
-    <Compile Include="..\..\src\BeNGy\Services\GitValidator.cs" Link="Shared\GitValidator.cs" />
-    <Compile Include="..\..\src\BeNGy\Services\Interfaces\IClipboardService.cs" Link="Shared\IClipboardService.cs" />
-    <Compile Include="..\..\src\BeNGy\Services\Interfaces\IHotkeyService.cs" Link="Shared\IHotkeyService.cs" />
-    <Compile Include="..\..\src\BeNGy\Services\Interfaces\IPreferencesService.cs" Link="Shared\IPreferencesService.cs" />
-    <Compile Include="..\..\src\BeNGy\Services\Interfaces\IThemeService.cs" Link="Shared\IThemeService.cs" />
-    <Compile Include="..\..\src\BeNGy\Services\Interfaces\IStartupService.cs" Link="Shared\IStartupService.cs" />
-    <Compile Include="..\..\src\BeNGy\Models\PreferenceKeys.cs" Link="Shared\PreferenceKeys.cs" />
-    <Compile Include="..\..\src\BeNGy\Models\DelayOption.cs" Link="Shared\DelayOption.cs" />
-    <Compile Include="..\..\src\BeNGy\Helpers\HotkeyFormattingHelper.cs" Link="Shared\HotkeyFormattingHelper.cs" />
-    <Compile Include="..\..\src\BeNGy\ViewModels\SettingsViewModel.cs" Link="Shared\SettingsViewModel.cs" />
-    <Compile Include="..\..\src\BeNGy\Services\PrefixCatalog.cs" Link="Shared\PrefixCatalog.cs" />
   </ItemGroup>
 
 </Project>

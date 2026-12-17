@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>最小化到托盘</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>分支前缀</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>工单号</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>分支标题</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>工单标题</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>生成的分支名预览。点击即可复制。</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>将分支名复制到剪贴板</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>已复制！✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>复制失败，请重试</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>分支生成</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>默认前缀</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>前缀</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>删除前缀</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>添加前缀</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>标题格式</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>前缀与工单号分隔符</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>工单号与标题分隔符</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>全局快捷键</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>唤出快捷键</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>更改快捷键</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>更改</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>请按下新的快捷键。按 Esc 或当前快捷键可取消。</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>要在任意应用中打开 BeNGy，请在系统设置中添加一个运行 {0} 的键盘快捷键。</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>重启 BeNGy 后即可切换语言。</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>随 Windows 启动</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>启动时最小化到托盘</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>登录时启动</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>行为</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>自动关闭延迟</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0}（{1} 毫秒）</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>立即</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>快</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>慢</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>很慢</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>窗口立即关闭</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>窗口在 {0} 毫秒后关闭</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>全局快捷键当前不可用，可能已被其他应用占用。</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>快捷键必须至少包含一个修饰键（Ctrl、Alt、Shift）。</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>无法注册快捷键。</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>该快捷键已被其他应用注册</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>无法注册快捷键（错误代码：{0}）</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>窗口尚未就绪，暂时无法注册快捷键</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>快捷键不可用</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} 已被其他应用占用。你可以从系统托盘菜单打开 BeNGy。</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>分支名不能为空</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>无效字符：{0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>空格</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>不能包含连续的点 (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>不能包含 @{ 序列</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>不能以点开头或结尾</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>不能以斜杠开头或结尾</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>不能包含连续的斜杠</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>不能以 .lock 结尾</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>；</value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+</root>
