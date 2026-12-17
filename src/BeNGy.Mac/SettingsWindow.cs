@@ -66,6 +66,7 @@ internal sealed class SettingsWindow : NSWindow
         grid.ColumnSpacing = 16;
         grid.GetColumn(0).X = NSGridCellPlacement.Trailing;
         grid.TranslatesAutoresizingMaskIntoConstraints = false;
+        LayoutDirection.Apply(grid);
 
         var content = ContentView!;
         content.AddSubview(grid);

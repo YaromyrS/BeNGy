@@ -84,6 +84,7 @@ internal sealed class PalettePanel : NSPanel
         _stack.Spacing = 12;
         _stack.EdgeInsets = new NSEdgeInsets(36, 20, 20, 20); // the top clears the title bar
         _stack.TranslatesAutoresizingMaskIntoConstraints = false;
+        LayoutDirection.Apply(_stack, inputs, output, _prefix, _title, _copy, _warning);
 
         var content = ContentView!;
         content.AddSubview(_stack);
