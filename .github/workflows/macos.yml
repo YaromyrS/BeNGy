@@ -1,0 +1,56 @@
+name: macOS
+
+# BeNGy for macOS: key code tests, a universal build of src/BeNGy.Mac, and a
+# smoke test that starts the app in English, Ukrainian and Arabic and keeps
+# a screenshot of each.
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - src/BeNGy.Core/**
+      - src/BeNGy.Mac/**
+      - tests/BeNGy.Mac.Tests/**
+      - tools/mac/**
+      - .github/workflows/macos.yml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: src/BeNGy.Mac/global.json
+
+      - name: Key code tests
+        working-directory: tests/BeNGy.Mac.Tests
+        run: dotnet test -c Release
+
+      - name: macOS workload
+        working-directory: src/BeNGy.Mac
+        run: dotnet workload install macos
+
+      - name: Build
+        working-directory: src/BeNGy.Mac
+        run: dotnet build -c Release
+
+      - name: Smoke test
+        env:
+          OUT: ${{ github.workspace }}/artifacts/mac-smoke
+        run: bash tools/mac/smoke.sh en uk ar
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mac-smoke
+          path: artifacts/mac-smoke
+          if-no-files-found: ignore

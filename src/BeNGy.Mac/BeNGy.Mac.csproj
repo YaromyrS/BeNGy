@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- BeNGy for macOS: AppKit through .NET for macOS, over BeNGy.Core. A menu
+       bar app (LSUIElement) for macOS 13 or later, Apple silicon and Intel.
+       Builds on a Mac only: dotnet workload install macos, then dotnet build
+       from this folder (its global.json selects the .NET 10 SDK). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-macos</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>BeNGy.Mac</RootNamespace>
+    <AssemblyName>BeNGy</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <SupportedOSPlatformVersion>13.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifiers>osx-arm64;osx-x64</RuntimeIdentifiers>
+
+    <ApplicationId>io.github.yaromyrs.BeNGy</ApplicationId>
+    <ApplicationTitle>BeNGy</ApplicationTitle>
+    <ApplicationDisplayVersion>1.1.2</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BeNGy.Core\BeNGy.Core.csproj" />
+  </ItemGroup>
+
+</Project>
