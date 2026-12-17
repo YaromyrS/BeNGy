@@ -20,6 +20,15 @@
     <ApplicationVersion>1</ApplicationVersion>
   </PropertyGroup>
 
+  <!-- Without a signing identity (a build from source, CI) the bundle is
+       signed ad hoc, and Release asks Apple's timestamp server anyway: that
+       fails offline or with a skewed clock ("timestamps differ by 182
+       seconds" on GitHub's macOS runner). A Developer ID build for
+       notarization sets CodesignKey and keeps the timestamp. -->
+  <PropertyGroup Condition="'$(CodesignKey)' == ''">
+    <CodesignExtraArgs>--timestamp=none</CodesignExtraArgs>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\BeNGy.Core\BeNGy.Core.csproj" />
   </ItemGroup>
