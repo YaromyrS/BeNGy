@@ -6,6 +6,8 @@ A lightweight Windows desktop utility that helps developers generate consistentl
 
 **Download:** get it from the [Microsoft Store](https://apps.microsoft.com/detail/9p6d3v6frlrb), from [getbengy.vercel.app](https://getbengy.vercel.app), or grab `BeNGy-Setup-x64.exe`, the MSI, or the portable zip from [the latest release](https://github.com/YaromyrS/BeNGy/releases/latest). It runs on Windows 10 (version 2004 or later) and Windows 11, x64, and needs nothing else installed.
 
+**macOS and Linux:** previews you build from source; see [docs/macos-and-linux.md](docs/macos-and-linux.md).
+
 ## Features
 
 - **Global Hotkey** -- Summon BeNGy from anywhere with Ctrl+Shift+B
@@ -165,6 +167,7 @@ src/
       BranchNameGenerator.cs       Builds branch names from structured input
       GitValidator.cs              Validates branch names against Git rules
       PrefixCatalog.cs             The user's list of branch prefixes
+      JsonPreferencesService.cs    Settings in a JSON file (macOS and Linux)
       Interfaces/                  What each platform implements (ITrayService, etc.)
     Helpers/
       AppLanguages.cs              The interface languages and switching between them
@@ -199,6 +202,8 @@ src/
         StartupService.cs          Windows startup integration
         App.xaml.cs                WinUI app entry point
     Resources/                     Icons, splash screen, fonts, images
+  BeNGy.Linux/                     Preview: GTK 4 / libadwaita app (GirCore)
+  BeNGy.Mac/                       Preview: AppKit menu bar app (net10.0-macos)
 tests/
   BeNGy.E2ETests/
     BeNGy.E2ETests.csproj          UI end-to-end tests (FlaUI / UIA3)
@@ -220,6 +225,11 @@ tests/
     StringTransformersTests.cs     String transform tests
     SingleInstanceManagerTests.cs  Single instance tests
     WorkflowIntegrationTests.cs    End-to-end workflow tests
+  BeNGy.Linux.Tests/               Autostart entry and XDG paths
+  BeNGy.Mac.Tests/                 Hotkey key codes (net10.0; runs on Windows too)
+tools/
+  linux/                           Docker smoke test: the Linux app on a virtual screen
+  mac/                             Smoke test for the macOS build (CI)
 ```
 
 ## Key Dependencies
