@@ -1,0 +1,113 @@
+# Where BeNGy could run
+
+Every place a developer names a git branch is a place BeNGy could be. This is
+the long list, with what each one would take and what is already done.
+
+**Status:** Shipped · In progress · Candidate
+
+## How the code is split
+
+- **`src/BeNGy.Core`** (plain `net8.0`, no operating system in the target):
+  branch naming, git validation, settings keys, view models, and the
+  translated strings in ten languages. Every .NET front end references it.
+- **Front ends** are native to their platform and stay thin: windows, tray or
+  menu bar, global hotkey, start at sign-in, clipboard.
+- Front ends that can't run .NET (JavaScript/TypeScript, Kotlin) need a port of
+  the naming and validation rules, about 200 lines. Shared test vectors (input,
+  expected branch name, expected validation errors) generated from the .NET
+  tests keep the ports in agreement.
+
+## Desktop operating systems
+
+| Platform | What it takes | Status |
+|---|---|---|
+| Windows 10 2004+ / 11, x64 | WinUI 3 through .NET MAUI (`src/BeNGy`) | Shipped |
+| Windows 11 on Arm (Snapdragon X, Surface Pro, Copilot+ PCs) | A native `win-arm64` build next to x64; the project already lists the runtime. Today the x64 build runs under emulation | Candidate, small |
+| Windows Server, Azure Virtual Desktop, Windows 365, Dev Box | Developers in cloud desktops: the same build, the MSI for admins | Works today, untested |
+| macOS 13+ (Apple Silicon and Intel) | AppKit through .NET for macOS (`net10.0-macos`): menu bar item (`NSStatusItem`), palette (`NSPanel`), global hotkey through Carbon `RegisterEventHotKey` (no Accessibility permission), start at login through `SMAppService`. Builds need a Mac, so CI runs on GitHub's macOS runners | In progress |
+| Linux (x64, ARM64) | GTK 4 + libadwaita through Gir.Core. Hotkey: the desktop's own custom shortcut running `bengy` (works on every desktop, X11 and Wayland); later the XDG GlobalShortcuts portal (KDE Plasma, GNOME 48+, Hyprland). Tray: StatusNotifierItem (KDE, Ubuntu's AppIndicator) | In progress |
+| ChromeOS | The Linux build in Crostini, or the web app | Candidate |
+
+## Stores and package managers
+
+| Where | Platform | Notes | Status |
+|---|---|---|---|
+| GitHub Releases | Windows | Setup.exe, MSI, portable zip | Shipped |
+| Microsoft Store | Windows | Store ID 9P6D3V6FRLRB | Shipped |
+| winget (`msstore` source) | Windows | Comes with the Store listing | Shipped |
+| winget (`winget-pkgs` manifest for the installer) | Windows | A pull request per release; can be automated | Candidate |
+| Scoop, Chocolatey | Windows | Manifest pointing at the portable zip / MSI | Candidate |
+| Homebrew cask | macOS | Wants a signed, notarized app | Candidate |
+| Mac App Store | macOS | Sandboxed: Carbon hotkeys and the clipboard are allowed; start at login through `SMAppService` | Candidate |
+| Direct download (DMG) | macOS | Notarization needs the Apple Developer Program ($99/year); without it Gatekeeper blocks the app | Candidate |
+| Flathub (Flatpak) | Linux | The broadest reach across distributions | Candidate |
+| Snap Store | Linux | Ubuntu | Candidate |
+| AppImage, .deb, .rpm | Linux | Direct downloads | Candidate |
+| AUR, Nixpkgs, Fedora COPR | Linux | Community packaging | Candidate |
+
+## Inside other programs (extensions)
+
+BeNGy can live inside tools developers already have open. Some of these are
+better than a standalone app: a browser extension can read the ticket number
+and title straight off the ticket page.
+
+### Browsers
+
+| Where | Idea | Status |
+|---|---|---|
+| Chrome Web Store, Edge Add-ons, Firefox Add-ons, Safari | A button on the ticket page of Jira, Linear, GitHub Issues, GitLab, Azure Boards, YouTrack, ClickUp, Asana, Trello, Shortcut and Notion. It reads the ticket key and title from the page and copies the branch name: nothing to type | Candidate, high value |
+
+### Editors and IDEs
+
+| Where | Idea | Status |
+|---|---|---|
+| VS Code Marketplace + Open VSX (VSCodium, Cursor, Windsurf, code-server, Gitpod, Theia) | "BeNGy: New branch" command: ticket and title in a quick input, then create and check out the branch through VS Code's Git API | Candidate, high value |
+| JetBrains Marketplace (IntelliJ IDEA, Rider, WebStorm, PyCharm, GoLand, PhpStorm, CLion, Android Studio) | The same inside the IDE's Git "New Branch" flow (Kotlin) | Candidate |
+| Visual Studio Marketplace (Visual Studio 2022 and later) | C#: can reference BeNGy.Core directly | Candidate |
+| Neovim, Vim, Emacs (Magit) | A small plugin or a call to the `bengy` CLI | Candidate, niche |
+
+### Git clients
+
+| Where | Idea | Status |
+|---|---|---|
+| Fork, Tower, Sourcetree, GitKraken, SmartGit, Sublime Merge, lazygit | Their custom commands or actions call the `bengy` CLI; documented recipes, no plugin needed | Candidate |
+| `git` itself | `git bengy PROJ-123 "Add user login"` as a git subcommand (the CLI on the PATH) | Candidate |
+| GitHub Desktop | No plugin API | Not possible |
+
+### Launchers and command palettes
+
+| Where | Platform | Notes | Status |
+|---|---|---|---|
+| PowerToys Command Palette (and the older PowerToys Run) | Windows | C# extensions: BeNGy.Core directly | Candidate |
+| Flow Launcher, Wox | Windows | C# plugins | Candidate |
+| Raycast | macOS (Windows in beta) | TypeScript extension, Raycast Store | Candidate |
+| Alfred | macOS | Workflow around the CLI | Candidate |
+| KRunner, Ulauncher, Albert, GNOME Shell search provider | Linux | Plugins around the CLI or Core | Candidate |
+
+### Issue trackers and team tools
+
+| Where | Idea | Status |
+|---|---|---|
+| Jira Cloud (Forge app) | "Copy branch name" in the issue panel, with the team's convention stored once for the whole site | Candidate |
+| Azure DevOps (Marketplace extension) | The same on the work item form | Candidate |
+| YouTrack, GitLab | Apps or the browser extension | Candidate |
+| Slack, Microsoft Teams | `/branch PROJ-123 Add user login` | Candidate, low |
+
+### Everywhere else
+
+| Where | Idea | Status |
+|---|---|---|
+| `bengy` command line tool (`dotnet tool`, Homebrew formula, npm) | Prints or creates the branch; the base for the git client recipes and scripts | Candidate |
+| Web app / PWA on getbengy.vercel.app | Works with nothing installed: ChromeOS, a locked-down work PC, an iPad | Candidate |
+| Phones | No git work happens there | Not planned |
+
+## Suggested order
+
+1. macOS and Linux apps (in progress).
+2. Windows on Arm: a second build of what exists.
+3. The `bengy` CLI: unlocks every git client, git itself and the launchers.
+4. VS Code extension, published to both the Marketplace and Open VSX.
+5. Browser extension that reads the ticket from the page.
+6. Raycast and PowerToys Command Palette.
+7. JetBrains plugin.
+8. Package managers: the winget installer manifest, Scoop, Homebrew, Flathub, AUR.
