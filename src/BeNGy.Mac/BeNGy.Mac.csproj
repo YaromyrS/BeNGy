@@ -20,14 +20,15 @@
     <ApplicationVersion>1</ApplicationVersion>
   </PropertyGroup>
 
-  <!-- Without a signing identity (a build from source, CI) the bundle is
-       signed ad hoc, and Release asks Apple's timestamp server anyway: that
-       fails offline or with a skewed clock ("timestamps differ by 182
-       seconds" on GitHub's macOS runner). A Developer ID build for
-       notarization sets CodesignKey and keeps the timestamp. -->
-  <PropertyGroup Condition="'$(CodesignKey)' == ''">
-    <CodesignExtraArgs>--timestamp=none</CodesignExtraArgs>
-  </PropertyGroup>
+  <!-- libclrgc.dylib (the runtime's standalone GC) comes signed by Microsoft
+       with a signing time and a timestamp 182 seconds apart, and codesign
+       refuses to replace such a signature ("timestamps differ by 182
+       seconds - check your system clock"). Keep Microsoft's signature, which
+       is valid as it is. A Developer ID build for notarization will have to
+       strip and re-sign it instead. -->
+  <ItemGroup>
+    <SkipCodesignItems Include="$(AssemblyName).app/Contents/MonoBundle/libclrgc.dylib" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\BeNGy.Core\BeNGy.Core.csproj" />
