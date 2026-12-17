@@ -93,6 +93,24 @@ public class SingleInstanceManagerTests : IDisposable
     }
 
     [Fact]
+    public async Task TryAcquire_WithoutSignal_LeavesFirstInstanceAlone()
+    {
+        // At sign-in a second copy must not open the running one's palette.
+        var activationFired = false;
+        var first = CreateManager();
+        first.TryAcquire();
+        first.ActivationRequested += (_, _) => activationFired = true;
+        await Task.Delay(200);
+
+        var second = CreateManager();
+        var result = second.TryAcquire(signalExisting: false);
+
+        await Task.Delay(1000);
+        Assert.False(result);
+        Assert.False(activationFired, "The first instance should not be activated");
+    }
+
+    [Fact]
     public void Dispose_CanBeCalledMultipleTimes()
     {
         var mgr = CreateManager();

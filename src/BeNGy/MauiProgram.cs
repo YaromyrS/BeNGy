@@ -16,9 +16,12 @@ public static class MauiProgram
 			"BeNGy_SingleInstance_20c5be2d",
 			"BeNGy_Activation_20c5be2d",
 			action => MainThread.BeginInvokeOnMainThread(action));
-		if (!singleInstance.TryAcquire())
+		// Started at sign-in while another copy runs (the Store and the installer
+		// version both set to start with Windows): leave that copy in the tray
+		// instead of opening its palette.
+		if (!singleInstance.TryAcquire(signalExisting: !App.IsAutoStartLaunch()))
 		{
-			// Another instance is already running — it has been signaled.
+			// Another instance is already running.
 			Environment.Exit(0);
 			return null!; // Unreachable
 		}

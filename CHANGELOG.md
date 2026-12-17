@@ -2,6 +2,12 @@
 
 All notable changes to BeNGy will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- **No palette at sign-in with both versions installed**: With the Microsoft Store version and the installer version both set to "Start with Windows", the palette opened every time you signed in. The second copy to start now closes without opening it.
+
 ## [1.1.2] - 2026-12-09
 
 ### Changed

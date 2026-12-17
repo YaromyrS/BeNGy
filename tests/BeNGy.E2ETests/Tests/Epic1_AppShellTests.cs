@@ -82,6 +82,37 @@ public class Epic1_AppShellTests
     }
 
     [Fact]
+    public void SingleInstance_SecondStartAtSignIn_LeavesWindowInTray()
+    {
+        // With both the Store and the installer version set to start with
+        // Windows, the second to start used to open the first one's palette at
+        // every sign-in. The Run key starts BeNGy with --minimized.
+        var app = _fixture.EnsureRunning();
+        var window = _fixture.GetMainWindow();
+        window.Focus();
+        Keyboard.TypeSimultaneously(VirtualKeyShort.ALT, VirtualKeyShort.F4);
+        Assert.True(_fixture.WaitForWindowClose(TimeSpan.FromSeconds(5)), "Window should have hidden.");
+
+        using var secondProcess = Process.Start(new ProcessStartInfo
+        {
+            FileName = _fixture.ExePath,
+            Arguments = "--minimized",
+            UseShellExecute = false
+        });
+        try
+        {
+            Assert.True(secondProcess!.WaitForExit(5000), "The second copy should exit.");
+            Thread.Sleep(2000);
+            Assert.False(app.HasExited, "The running copy should keep running.");
+            Assert.False(_fixture.HasVisibleMainWindow(), "The running copy should stay in the tray.");
+        }
+        finally
+        {
+            _fixture.EnsureRunning();
+        }
+    }
+
+    [Fact]
     public void AppLaunch_StartMinimizedDefault_StaysInTray() // FR23 (Story 6.6)
     {
         // "Start minimized" is on by default and no test turns it off. App hides

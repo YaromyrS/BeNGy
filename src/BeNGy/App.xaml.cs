@@ -174,7 +174,17 @@ public partial class App : Application
 	/// </summary>
 	private bool ShouldStartMinimized()
 	{
-		// "Start with Windows": the Run key passes --minimized.
+		return _preferences is null
+			? PreferenceKeys.StartMinimizedDefault
+			: LaunchPolicy.StartsHidden(IsAutoStartLaunch(), _preferences);
+	}
+
+	/// <summary>
+	/// True when Windows started BeNGy at sign-in ("Start with Windows").
+	/// </summary>
+	internal static bool IsAutoStartLaunch()
+	{
+		// The installer builds' Run key passes --minimized.
 		var autoStart = Environment.GetCommandLineArgs().Contains("--minimized");
 
 #if WINDOWS
@@ -184,9 +194,7 @@ public partial class App : Application
 			== Microsoft.Windows.AppLifecycle.ExtendedActivationKind.StartupTask;
 #endif
 
-		return _preferences is null
-			? PreferenceKeys.StartMinimizedDefault
-			: LaunchPolicy.StartsHidden(autoStart, _preferences);
+		return autoStart;
 	}
 
 	/// <summary>

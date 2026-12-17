@@ -55,7 +55,10 @@ public sealed class SingleInstanceManager : IDisposable
     /// Returns true if this is the first instance (caller should continue startup).
     /// Returns false if another instance owns the mutex (caller should exit).
     /// </summary>
-    public bool TryAcquire()
+    /// <param name="signalExisting">
+    /// Whether to ask the running instance to show its window when this one isn't first.
+    /// </param>
+    public bool TryAcquire(bool signalExisting = true)
     {
         _mutex = new Mutex(initiallyOwned: true, name: _mutexName, createdNew: out var createdNew);
         IsFirstInstance = createdNew;
@@ -66,8 +69,8 @@ public sealed class SingleInstanceManager : IDisposable
             return true;
         }
 
-        // Another instance is running — signal it and return false
-        SignalExistingInstance();
+        if (signalExisting)
+            SignalExistingInstance();
         return false;
     }
 
