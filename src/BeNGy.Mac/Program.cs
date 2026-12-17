@@ -8,12 +8,14 @@ using Foundation;
 var preferences = new JsonPreferencesService(MacPaths.SettingsFile);
 
 // Before any view reads its strings. AppKit takes the language from
-// AppleLanguages: its own texts, and right to left for Arabic.
+// AppleLanguages (its own texts, and right to left for Arabic) when it starts,
+// so set it before NSApplication.Init: set later, it applies from the next
+// launch only.
 var language = preferences.Get(PreferenceKeys.Language, PreferenceKeys.LanguageDefault);
 AppLanguages.Apply(language);
+SetAppleLanguages(language);
 
 NSApplication.Init();
-SetAppleLanguages(language);
 
 var appDelegate = new AppDelegate(preferences);
 NSApplication.SharedApplication.Delegate = appDelegate;
