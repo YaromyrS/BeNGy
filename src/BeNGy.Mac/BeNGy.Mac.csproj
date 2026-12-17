@@ -20,14 +20,16 @@
     <ApplicationVersion>1</ApplicationVersion>
   </PropertyGroup>
 
-  <!-- libclrgc.dylib (the runtime's standalone GC) comes signed by Microsoft
-       with a signing time and a timestamp 182 seconds apart, and codesign
-       refuses to replace such a signature ("timestamps differ by 182
-       seconds - check your system clock"). Keep Microsoft's signature, which
-       is valid as it is. A Developer ID build for notarization will have to
-       strip and re-sign it instead. -->
+  <!-- libclrgc.dylib (the runtime's standalone GC, from .NET 10.0.16) comes
+       signed by Microsoft, and codesign refuses to re-sign the universal
+       file: "timestamps differ by 182 seconds - check your system clock",
+       the same 182 seconds on every run, so it is the file, not the clock.
+       Keep Microsoft's signatures, which are valid as they are. A Developer
+       ID build for notarization will have to strip and re-sign it instead.
+       The path is relative to the .app (ComputeCodesignItems resolves it
+       against the bundle directory). -->
   <ItemGroup>
-    <SkipCodesignItems Include="$(AssemblyName).app/Contents/MonoBundle/libclrgc.dylib" />
+    <SkipCodesignItems Include="Contents/MonoBundle/libclrgc.dylib" />
   </ItemGroup>
 
   <ItemGroup>
