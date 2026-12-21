@@ -27,7 +27,7 @@ Prilagodite nazive dogovorima svojeg tima:
 • Format naslova: kebab-case, snake_case ili PascalCase.
 • Razdjelnici između prefiksa, tiketa i naslova: / _ - ili .
 
-BeNGy tiho čeka u području obavijesti i uvijek je pokrenuta samo jedna instanca. Uključite „Pokreni sa sustavom Windows” i bit će spreman čim se prijavite. Prati vašu svijetlu ili tamnu temu i boju isticanja sustava Windows, a u Postavkama možete snimiti drugi prečac.
+BeNGy tiho čeka u području obavijesti i uvijek je pokrenuta samo jedna instanca. Uključite „Pokreni sa sustavom Windows“ i bit će spreman čim se prijavite. Prati vašu svijetlu ili tamnu temu i boju isticanja sustava Windows, a u Postavkama možete snimiti drugi prečac.
 
 BeNGy je dostupan na 39 jezika. Koristi jezik sustava Windows, a u Postavkama možete odabrati drugi.
 
@@ -41,7 +41,7 @@ BeNGy je besplatan i otvorenog koda: https://github.com/YaromyrS/BeNGy
 ```text
 BeNGy sada govori 39 jezika. Koristi jezik sustava Windows. Da biste odabrali drugi, otvorite Postavke > Izgled > Jezik i ponovno pokrenite BeNGy; jezici vašeg sustava Windows nalaze se na vrhu popisa. Na arapskom, hebrejskom, perzijskom i urdskom prozor je složen zdesna nalijevo. Nazivi grana ostaju isti na svakom jeziku.
 
-Ispravljeno: ako su i verzija iz trgovine Microsoft Store i verzija iz instalacijskog programa imale uključeno „Pokreni sa sustavom Windows”, prozor BeNGy otvarao se pri svakoj prijavi. To se više ne događa.
+Ispravljeno: ako su i verzija iz trgovine Microsoft Store i verzija iz instalacijskog programa imale uključeno „Pokreni sa sustavom Windows“, prozor BeNGy otvarao se pri svakoj prijavi. To se više ne događa.
 ```
 
 ## Product features
