@@ -85,6 +85,24 @@ The steps below are how it got there.
      registration.
    - Package: upload the `.msix` (x64).
 
+## Microsoft Store update
+
+1. Build and test as above (`build-release.ps1 -Msix`, `test-msix-sandbox.ps1`,
+   `test-wack-sandbox.ps1`).
+2. In Partner Center, open BeNGy and start an **update** submission.
+3. **Packages:** upload the new `.msix`. Partner Center reads the listing
+   languages from the manifest's `<Resources>` (all 39 interface languages).
+4. **Store listings:** one per language. English is in
+   [store-listing.md](store-listing.md), the others in
+   [store-listing/](store-listing/). Each language needs its own screenshots:
+   [store-screenshots/](store-screenshots/) holds English, and one folder per
+   language holds the app in that language.
+5. Update "What's new in this version" in every language.
+6. Paste right-to-left texts (Arabic, Hebrew, Persian, Urdu) as they are: the
+   branch name in them sits between invisible direction marks (U+2066 and
+   U+2069) that keep it readable, and every paragraph starts with a word in
+   that script so Partner Center lays it out right to left.
+
 ### Notes
 
 - The tray icon's GUID includes the executable path. Windows ties a tray GUID
