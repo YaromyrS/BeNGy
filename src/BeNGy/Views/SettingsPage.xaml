@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:BeNGy.ViewModels;assembly=BeNGy.Core"
              xmlns:res="clr-namespace:BeNGy.Resources;assembly=BeNGy.Core"
+             xmlns:helpers="clr-namespace:BeNGy.Helpers"
              x:Class="BeNGy.Views.SettingsPage"
              x:DataType="vm:SettingsViewModel"
              Title="{x:Static res:Strings.Common_Settings}"
@@ -46,7 +47,7 @@
                 </Grid>
 
                 <VerticalStackLayout Spacing="4" IsEnabled="{Binding IsCapturingHotkey, Converter={StaticResource InvertedBoolConverter}}">
-                    <Label Text="{x:Static res:Strings.Settings_SectionBranchGeneration}" Style="{StaticResource SectionHeader}" />
+                    <Label Text="{helpers:SectionTitle Text={x:Static res:Strings.Settings_SectionBranchGeneration}}" Style="{StaticResource SectionHeader}" />
                     <Border Style="{StaticResource SettingsCard}">
                         <VerticalStackLayout>
                             <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
@@ -135,7 +136,7 @@
                     </Border>
                 </VerticalStackLayout>
 
-                <Label Text="{x:Static res:Strings.Settings_SectionGlobalHotkey}" Style="{StaticResource SectionHeader}" />
+                <Label Text="{helpers:SectionTitle Text={x:Static res:Strings.Settings_SectionGlobalHotkey}}" Style="{StaticResource SectionHeader}" />
                 <Border Style="{StaticResource SettingsCard}">
                     <Border.Triggers>
                         <DataTrigger TargetType="Border" Binding="{Binding IsCapturingHotkey}" Value="True">
@@ -182,7 +183,7 @@
                 </Border>
 
                 <VerticalStackLayout Spacing="4" IsEnabled="{Binding IsCapturingHotkey, Converter={StaticResource InvertedBoolConverter}}">
-                    <Label Text="{x:Static res:Strings.Settings_SectionAppearance}" Style="{StaticResource SectionHeader}" />
+                    <Label Text="{helpers:SectionTitle Text={x:Static res:Strings.Settings_SectionAppearance}}" Style="{StaticResource SectionHeader}" />
                     <Border Style="{StaticResource SettingsCard}">
                         <VerticalStackLayout>
                             <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
@@ -210,7 +211,7 @@
                         </VerticalStackLayout>
                     </Border>
 
-                    <Label Text="{x:Static res:Strings.Settings_SectionStartup}" Style="{StaticResource SectionHeader}" />
+                    <Label Text="{helpers:SectionTitle Text={x:Static res:Strings.Settings_SectionStartup}}" Style="{StaticResource SectionHeader}" />
                     <Border Style="{StaticResource SettingsCard}">
                         <VerticalStackLayout>
                             <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" HeightRequest="52">
@@ -231,7 +232,7 @@
                         </VerticalStackLayout>
                     </Border>
 
-                    <Label Text="{x:Static res:Strings.Settings_SectionBehavior}" Style="{StaticResource SectionHeader}" />
+                    <Label Text="{helpers:SectionTitle Text={x:Static res:Strings.Settings_SectionBehavior}}" Style="{StaticResource SectionHeader}" />
                     <Border Style="{StaticResource SettingsCard}">
                         <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
                             <Label Text="&#xE916;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
