@@ -27,7 +27,7 @@ Adatta i nomi alle convenzioni del tuo team:
 • Formato del titolo: kebab-case, snake_case o PascalCase.
 • Separatori tra prefisso, ticket e titolo: / _ - o .
 
-BeNGy attende in silenzio nell’area di notifica, con una sola istanza alla volta. Attiva «Avvia con Windows» per averlo pronto appena accedi. Segue il tema chiaro o scuro e il colore principale di Windows, e nelle Impostazioni puoi registrare un’altra scorciatoia.
+BeNGy attende in silenzio nell’area di notifica, con una sola istanza alla volta. Attiva “Avvia con Windows” per averlo pronto appena accedi. Segue il tema chiaro o scuro e il colore principale di Windows, e nelle Impostazioni puoi registrare un’altra scorciatoia.
 
 BeNGy è disponibile in 39 lingue. Usa la lingua di Windows, e nelle Impostazioni puoi sceglierne un’altra.
 
@@ -41,7 +41,7 @@ BeNGy è gratuito e open source: https://github.com/YaromyrS/BeNGy
 ```text
 BeNGy ora parla 39 lingue. Usa la lingua di Windows. Per sceglierne un’altra, apri Impostazioni > Aspetto > Lingua e riavvia BeNGy; le lingue del tuo Windows sono in cima all’elenco. In arabo, ebraico, persiano e urdu la finestra è disposta da destra a sinistra. I nomi dei branch restano uguali in ogni lingua.
 
-Corretto: con la versione del Microsoft Store e quella del programma di installazione entrambe impostate su «Avvia con Windows», la finestra di BeNGy si apriva a ogni accesso. Ora non succede più.
+Corretto: con la versione del Microsoft Store e quella del programma di installazione entrambe impostate su “Avvia con Windows”, la finestra di BeNGy si apriva a ogni accesso. Ora non succede più.
 ```
 
 ## Product features
