@@ -2,6 +2,12 @@
 
 All notable changes to BeNGy will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- **Settings keep their header in view**: The back and close buttons scrolled away with the settings. They now stay at the top of the window while the settings scroll under them.
+
 ## [1.1.3] - 2026-12-21
 
 ### Added

@@ -20,31 +20,36 @@
     <!-- Hotkey capture has no page-wide overlay (it greyed out the whole
          palette): the other sections disable themselves, the hotkey card gets
          an accent outline and a prompt, and leaving the page cancels capture. -->
-    <Grid>
-        <ScrollView Padding="20,14,20,20">
-            <VerticalStackLayout Spacing="4">
+    <Grid RowDefinitions="Auto,*">
 
-                <!-- Header: back chevron (same handler as Done) + title + close.
-                     Dragging: WindowService handles pointer presses in the header
-                     strip (outside the button columns) - no gestures here. -->
-                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="0,0,0,8">
-                    <!-- ChevronLeft at close-glyph scale: the 16px Back arrow (E72B)
-                         read as oversized next to the title. -->
-                    <Button
-                        AutomationId="DoneButton"
-                        Style="{StaticResource GlyphButton}"
-                        Text="&#xE76B;"
-                        FontSize="12"
-                        Clicked="OnDoneClicked"
-                        SemanticProperties.Description="{x:Static res:Strings.Settings_Done}" />
-                    <Label Grid.Column="1" Text="{x:Static res:Strings.Common_Settings}" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                    <Button Grid.Column="2"
-                        AutomationId="SettingsCloseButton"
-                        Style="{StaticResource CloseGlyphButton}"
-                        Text="&#xE8BB;"
-                        Clicked="OnCloseClicked"
-                        SemanticProperties.Description="{x:Static res:Strings.Common_CloseToTray}" />
-                </Grid>
+        <!-- Header: back chevron (same handler as Done) + title + close. Outside
+             the ScrollView so it stays put while the sections scroll under it;
+             that also keeps the sections out of the drag strip below.
+             Dragging: WindowService handles pointer presses in the top
+             PaletteDrag.CaptionHeight DIPs (outside the button columns) - no
+             gestures here. Bottom margin 12 = the old 8 plus the stack's
+             Spacing 4, so the unscrolled page looks as before. -->
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="20,14,20,12">
+            <!-- ChevronLeft at close-glyph scale: the 16px Back arrow (E72B)
+                 read as oversized next to the title. -->
+            <Button
+                AutomationId="DoneButton"
+                Style="{StaticResource GlyphButton}"
+                Text="&#xE76B;"
+                FontSize="12"
+                Clicked="OnDoneClicked"
+                SemanticProperties.Description="{x:Static res:Strings.Settings_Done}" />
+            <Label Grid.Column="1" Text="{x:Static res:Strings.Common_Settings}" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" VerticalTextAlignment="Center" />
+            <Button Grid.Column="2"
+                AutomationId="SettingsCloseButton"
+                Style="{StaticResource CloseGlyphButton}"
+                Text="&#xE8BB;"
+                Clicked="OnCloseClicked"
+                SemanticProperties.Description="{x:Static res:Strings.Common_CloseToTray}" />
+        </Grid>
+
+        <ScrollView Grid.Row="1" Padding="20,0,20,20">
+            <VerticalStackLayout Spacing="4">
 
                 <VerticalStackLayout Spacing="4" IsEnabled="{Binding IsCapturingHotkey, Converter={StaticResource InvertedBoolConverter}}">
                     <Label Text="{helpers:SectionTitle Text={x:Static res:Strings.Settings_SectionBranchGeneration}}" Style="{StaticResource SectionHeader}" />
