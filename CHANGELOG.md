@@ -8,6 +8,10 @@ All notable changes to BeNGy will be documented in this file.
 
 - **39 interface languages**: English, Chinese (Simplified and Traditional), Hindi, Spanish, Arabic, French, Bengali, Portuguese, Indonesian, Urdu, German, Japanese, Vietnamese, Turkish, Filipino, Korean, Persian, Malay, Italian, Thai, Polish, Ukrainian, Dutch, Romanian, Greek, Hungarian, Swedish, Czech, Hebrew, Catalan, Serbian (Latin), Bulgarian, Slovak, Danish, Finnish, Croatian, Norwegian Bokmål and Lithuanian. BeNGy uses the language of Windows. To choose another one, go to Settings > Appearance > Language and restart BeNGy; the list starts with your Windows languages, then the rest by number of speakers. In Arabic, Hebrew, Persian and Urdu the window is laid out right to left. Branch names stay as they are in every language.
 
+### Changed
+
+- **Auto-close delay**: The list shows the speed (Fast, Normal and so on), and the time in milliseconds is written under the setting's name, so the choice fits the list in every language.
+
 ### Fixed
 
 - **No palette at sign-in with both versions installed**: With the Microsoft Store version and the installer version both set to "Start with Windows", the palette opened every time you signed in. The second copy to start now closes without opening it.

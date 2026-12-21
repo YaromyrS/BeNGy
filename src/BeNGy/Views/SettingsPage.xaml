@@ -236,7 +236,10 @@
                     <Border Style="{StaticResource SettingsCard}">
                         <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
                             <Label Text="&#xE916;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                            <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_AutoCloseDelay}" VerticalOptions="Center" VerticalTextAlignment="Center" />
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="{x:Static res:Strings.Settings_AutoCloseDelay}" />
+                                <Label Text="{Binding AutoCloseDelayLabel}" Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
                             <Picker Grid.Column="2" AutomationId="AutoCloseDelayPicker"
                                 SemanticProperties.Description="{x:Static res:Strings.Settings_AutoCloseDelay}"
                                 ItemsSource="{Binding DelayOptions}" SelectedItem="{Binding SelectedDelayOption}"

@@ -429,6 +429,17 @@ public class SettingsViewModelTests
         Assert.Equal(5, vm.DelayOptions.Count);
     }
 
+    [Fact]
+    public void DelayOptions_PickerShowsTheSpeed_LabelAddsTheMilliseconds()
+    {
+        var vm = CreateVm();
+        var fast = vm.DelayOptions.First(d => d.Value == 200);
+
+        // Windows shows ToString in its fixed-width picker; macOS and Linux show Label.
+        Assert.Equal("Fast", fast.ToString());
+        Assert.Equal("Fast (200ms)", fast.Label);
+    }
+
     // ── MainViewModel Integration ─────────────────────────────────
 
     [Fact]

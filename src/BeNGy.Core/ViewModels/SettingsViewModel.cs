@@ -350,7 +350,7 @@ public partial class SettingsViewModel : BaseViewModel
     };
 
     private static DelayOption Delay(int ms, string speed) =>
-        new(ms, string.Format(CultureInfo.CurrentCulture, Strings.Delay_Option, speed, ms));
+        new(ms, string.Format(CultureInfo.CurrentCulture, Strings.Delay_Option, speed, ms), speed);
 
     [ObservableProperty]
     private DelayOption _selectedDelayOption;
