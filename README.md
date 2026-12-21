@@ -19,7 +19,7 @@ A lightweight Windows desktop utility that helps developers generate consistentl
 - **Single Instance** -- Enforces only one running instance; re-activation signals the existing window
 - **Theme Support** -- Follows Windows light/dark theme preference automatically, with real-time switching
 - **Persistent Settings** -- User preferences saved across sessions
-- **Ten Languages** -- English, Chinese (Simplified), Hindi, Spanish, Arabic (right to left), French, Bengali, Portuguese, Ukrainian and Indonesian; follows Windows, or pick one in Settings
+- **39 Languages** -- from English, Chinese, Hindi, Spanish and Arabic to Lithuanian, with Arabic, Hebrew, Persian and Urdu laid out right to left; follows Windows, or pick one in Settings, where your Windows languages come first
 
 ## Prerequisites
 
@@ -171,6 +171,7 @@ src/
       Interfaces/                  What each platform implements (ITrayService, etc.)
     Helpers/
       AppLanguages.cs              The interface languages and switching between them
+      DisplayText.cs               Capitals by the rules of each language (Turkish, Greek)
       StringTransformers.cs        kebab-case, snake_case, PascalCase transforms
       SingleInstanceManager.cs     Mutex-based single instance enforcement
       HotkeyFormattingHelper.cs    Hotkey display formatting
@@ -178,7 +179,7 @@ src/
       PaletteDrag.cs               Window drag arithmetic
     Resources/
       Strings.resx                 English texts (with notes for translators)
-      Strings.<language>.resx      The nine translations
+      Strings.<language>.resx      The 38 translations
   BeNGy/
     BeNGy.csproj                   The Windows app - .NET MAUI (WinUI 3)
     MauiProgram.cs                 App bootstrap, DI registration
@@ -194,6 +195,7 @@ src/
       LegacySettingsMigration.cs   Settings from 1.1.1 and earlier
       NativeMethods.cs             P/Invoke declarations
       *Converter.cs                XAML value converters
+      SectionTitleExtension.cs     Settings section titles in capitals
     Platforms/
       Windows/
         TrayService.cs             System tray icon (H.NotifyIcon.WinUI)
