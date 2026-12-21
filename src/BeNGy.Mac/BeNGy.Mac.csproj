@@ -16,7 +16,7 @@
 
     <ApplicationId>io.github.yaromyrs.BeNGy</ApplicationId>
     <ApplicationTitle>BeNGy</ApplicationTitle>
-    <ApplicationDisplayVersion>1.1.3</ApplicationDisplayVersion>
+    <ApplicationDisplayVersion>1.1.4</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
   </PropertyGroup>
 
