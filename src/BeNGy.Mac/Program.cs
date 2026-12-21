@@ -29,7 +29,7 @@ static string[] SystemAppleLanguages()
 {
     var global = NSUserDefaults.StandardUserDefaults.PersistentDomainForName(NSUserDefaults.GlobalDomain);
     return global?.ObjectForKey(new NSString("AppleLanguages")) is NSArray languages
-        ? languages.ToArray<NSString>().Select(l => l.ToString()).ToArray()
+        ? languages.ToArray<NSString>().OfType<NSString>().Select(l => l.ToString()).ToArray()
         : [];
 }
 
