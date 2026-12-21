@@ -46,6 +46,10 @@ Invoke-Step "Publish app $version (win-x64, self-contained, ReadyToRun)" {
     dotnet publish $project -c Release -f $tfm -r win-x64 --self-contained `
         -p:PublishReadyToRun=true -o $publish -v minimal
 }
+# The published app must carry the release version too (Explorer's
+# Properties, crash reports).
+$dllVersion = (Get-Item (Join-Path $publish 'BeNGy.dll')).VersionInfo.FileVersion
+if ($dllVersion -ne "$version.0") { throw "BeNGy.dll is file version '$dllVersion', expected $version.0" }
 
 Write-Host "== Portable zip"
 Add-Type -AssemblyName System.IO.Compression.FileSystem

@@ -24,10 +24,12 @@
 		<!-- Versions -->
 		<!-- MSIX package version = ApplicationDisplayVersion.ApplicationVersion;
 		     the Store rejects a non-zero fourth part, so ApplicationVersion is 0. -->
-		<ApplicationDisplayVersion>1.1.2</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>1.1.3</ApplicationDisplayVersion>
 		<ApplicationVersion>0</ApplicationVersion>
-		<Version>1.1.2</Version>
-		<FileVersion>1.1.2.0</FileVersion>
+		<!-- The assembly and file versions follow ApplicationDisplayVersion, so a
+		     release changes one number. -->
+		<Version>$(ApplicationDisplayVersion)</Version>
+		<FileVersion>$(ApplicationDisplayVersion).0</FileVersion>
 
 		<!-- Unpackaged by default (installer, MSI, zip). The Store build passes
 		     -p:WindowsPackageType=MSIX; see tools/packaging/build-release.ps1. -->
