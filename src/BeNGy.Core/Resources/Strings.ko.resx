@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>알림 영역으로 최소화</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>브랜치 접두사</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>티켓 번호</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>브랜치 제목</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>티켓 제목</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>생성된 브랜치 이름 미리 보기입니다. 클릭하면 복사됩니다.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>브랜치 이름을 클립보드에 복사</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>복사됨! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>복사하지 못했습니다 – 다시 시도하세요</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>브랜치 이름 생성</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>기본 접두사</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>접두사</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>접두사 삭제</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>접두사 추가</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>제목 형식</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>접두사와 티켓 사이 구분 기호</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>티켓과 제목 사이 구분 기호</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>전역 단축키</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>BeNGy 열기 단축키</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>단축키 변경</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>변경</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>새 단축키를 누르세요. Esc 또는 현재 단축키를 누르면 취소됩니다.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>어떤 앱에서든 BeNGy를 열려면 시스템 설정에서 {0} 명령을 실행하는 키보드 단축키를 추가하세요.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>모양</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>밝게</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>어둡게</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>시스템 설정</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>시스템 기본값</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>언어를 바꾸려면 BeNGy를 다시 시작하세요.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Windows 시작 시 실행</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>알림 영역에 최소화된 상태로 시작</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>로그인할 때 시작</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>동작</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>자동 닫기 지연 시간</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1}ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>즉시</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>빠름</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>느림</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>매우 느림</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>창이 즉시 닫힙니다</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>창이 {0}ms 후에 닫힙니다</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>지금은 전역 단축키를 사용할 수 없습니다. 다른 앱에서 사용 중일 수 있습니다.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>단축키에는 보조 키(Ctrl, Alt, Shift)가 하나 이상 포함되어야 합니다.</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>단축키를 등록하지 못했습니다.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>다른 앱에서 이미 등록한 단축키입니다</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>단축키를 등록하지 못했습니다(오류 코드: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>창이 아직 준비되지 않아 단축키를 등록할 수 없습니다</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>단축키를 사용할 수 없음</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>다른 앱에서 {0} 단축키를 사용 중입니다. 알림 영역 메뉴에서 BeNGy를 열 수 있습니다.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>열기</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>종료</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>브랜치 이름은 비워 둘 수 없습니다</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>잘못된 문자: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>공백</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>연속된 점(..)을 포함할 수 없습니다</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>@{ 문자열을 포함할 수 없습니다</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>점으로 시작하거나 끝날 수 없습니다</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>슬래시로 시작하거나 끝날 수 없습니다</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>연속된 슬래시를 포함할 수 없습니다</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>.lock으로 끝날 수 없습니다</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

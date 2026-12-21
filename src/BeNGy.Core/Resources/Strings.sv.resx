@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Minimera till meddelandefältet</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Inställningar</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Grenprefix</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Ärendenummer</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Grentitel</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Ärendetitel</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Förhandsvisning av det skapade grennamnet. Klicka för att kopiera.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Kopiera grennamnet till Urklipp</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Kopiera</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Kopierat! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Det gick inte att kopiera – försök igen</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Grennamn</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Standardprefix</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Prefix</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Ta bort prefix</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Lägg till prefix</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Titelformat</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Avgränsare mellan prefix och ärende</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Avgränsare mellan ärende och titel</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Globalt kortkommando</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Kortkommando för att öppna</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Ändra kortkommando</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Ändra</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Tryck på det nya kortkommandot. Esc eller det nuvarande kortkommandot avbryter.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Om du vill öppna BeNGy från valfri app lägger du till ett kortkommando som kör {0} i systeminställningarna.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Utseende</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Ljust</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Mörkt</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Språk</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Systemets språk</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Starta om BeNGy för att byta språk.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Starta med Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Starta minimerad i meddelandefältet</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Starta vid inloggning</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Beteende</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Fördröjning för automatisk stängning</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Direkt</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Snabb</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Långsam</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Mycket långsam</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Fönstret stängs direkt</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Fönstret stängs efter {0} ms</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Det globala kortkommandot är inte tillgängligt just nu. Det kanske används av en annan app.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Kortkommandot måste innehålla minst en modifieringstangent (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Det gick inte att registrera kortkommandot.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Kortkommandot är redan registrerat av en annan app</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Det gick inte att registrera kortkommandot (felkod: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Fönstret är inte klart än, så kortkommandot kan inte registreras ännu</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Kortkommandot är inte tillgängligt</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} används av en annan app. Du kan öppna BeNGy från menyn i meddelandefältet.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Öppna</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Inställningar</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Avsluta</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Grennamnet får inte vara tomt</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Ogiltiga tecken: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>blanksteg</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Får inte innehålla flera punkter i rad (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Får inte innehålla sekvensen @{</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Får inte börja eller sluta med en punkt</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Får inte börja eller sluta med ett snedstreck</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Får inte innehålla flera snedstreck i rad</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Får inte sluta med .lock</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

@@ -38,8 +38,37 @@
 		<Resource Language="fr" />
 		<Resource Language="bn" />
 		<Resource Language="pt-BR" />
-		<Resource Language="uk" />
 		<Resource Language="id" />
+		<Resource Language="ur" />
+		<Resource Language="de" />
+		<Resource Language="ja" />
+		<Resource Language="vi" />
+		<Resource Language="tr" />
+		<Resource Language="fil" />
+		<Resource Language="ko" />
+		<Resource Language="fa" />
+		<Resource Language="ms" />
+		<Resource Language="it" />
+		<Resource Language="th" />
+		<Resource Language="pl" />
+		<Resource Language="uk" />
+		<Resource Language="zh-Hant" />
+		<Resource Language="nl" />
+		<Resource Language="ro" />
+		<Resource Language="el" />
+		<Resource Language="hu" />
+		<Resource Language="sv" />
+		<Resource Language="cs" />
+		<Resource Language="he" />
+		<Resource Language="ca" />
+		<Resource Language="sr-Latn" />
+		<Resource Language="bg" />
+		<Resource Language="sk" />
+		<Resource Language="da" />
+		<Resource Language="fi" />
+		<Resource Language="hr" />
+		<Resource Language="nb" />
+		<Resource Language="lt" />
 	</Resources>
 
 	<Applications>

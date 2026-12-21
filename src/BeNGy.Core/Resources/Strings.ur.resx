@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>سسٹم ٹرے میں چھوٹا کریں</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>ترتیبات</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>برانچ کا سابقہ</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>ٹکٹ نمبر</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>برانچ کا عنوان</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>ٹکٹ کا عنوان</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>بنائے گئے برانچ نام کا پیش منظر۔ کاپی کرنے کے لیے کلک کریں۔</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>برانچ کا نام کلپ بورڈ پر کاپی کریں</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>کاپی</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>کاپی ہو گیا! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>کاپی نہیں ہو سکا – دوبارہ کوشش کریں</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>ہو گیا</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>برانچ کے نام بنانا</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>ڈیفالٹ سابقہ</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>سابقے</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>سابقہ حذف کریں</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>سابقہ شامل کریں</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>عنوان کا فارمیٹ</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>سابقے اور ٹکٹ کے درمیان فاصل</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>ٹکٹ اور عنوان کے درمیان فاصل</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>عالمی شارٹ کٹ</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>کھولنے کا شارٹ کٹ</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>شارٹ کٹ تبدیل کریں</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>تبدیل کریں</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>منسوخ کریں</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>نیا شارٹ کٹ دبائیں۔ Esc یا موجودہ شارٹ کٹ اسے منسوخ کر دیتا ہے۔</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>کسی بھی ایپ سے BeNGy کھولنے کے لیے سسٹم کی ترتیبات میں ایسا کی بورڈ شارٹ کٹ شامل کریں جو ⁦{0}⁩ چلائے۔</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>ظاہری شکل</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>تھیم</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>گہرا</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>سسٹم کے مطابق</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>زبان</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>سسٹم کی زبان</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>زبان بدلنے کے لیے BeNGy دوبارہ شروع کریں۔</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>آغاز</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Windows کے ساتھ شروع کریں</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>سسٹم ٹرے میں چھوٹا کر کے شروع کریں</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>سائن ان پر شروع کریں</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>طرزِ عمل</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>خودکار بند ہونے میں تاخیر</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ملی سیکنڈ)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>فوری</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>تیز</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>معمول کے مطابق</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>سست</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>بہت سست</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>ونڈو فوراً بند ہو جاتی ہے</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>ونڈو {0} ملی سیکنڈ بعد بند ہو جاتی ہے</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>عالمی شارٹ کٹ اس وقت دستیاب نہیں ہے۔ ہو سکتا ہے کوئی دوسری ایپ اسے استعمال کر رہی ہو۔</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>شارٹ کٹ میں کم از کم ایک موڈیفائر کلید (Ctrl، Alt یا Shift) ہونی چاہیے۔</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>شارٹ کٹ رجسٹر نہیں ہو سکا۔</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>یہ شارٹ کٹ پہلے ہی کسی دوسری ایپ نے رجسٹر کر رکھا ہے</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>شارٹ کٹ رجسٹر نہیں ہو سکا (خرابی کا کوڈ: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>ونڈو ابھی تیار نہیں ہے، اس لیے شارٹ کٹ ابھی رجسٹر نہیں ہو سکتا</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>شارٹ کٹ دستیاب نہیں</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} کو کوئی دوسری ایپ استعمال کر رہی ہے۔ آپ BeNGy کو سسٹم ٹرے کے مینو سے کھول سکتے ہیں۔</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>کھولیں</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>ترتیبات</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>باہر نکلیں</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>برانچ کا نام خالی نہیں ہو سکتا</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>غلط حروف: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>اسپیس</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>اس میں مسلسل نقطے ⁦(..)⁩ نہیں ہو سکتے</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>اس میں ⁦@{⁩ کی ترتیب نہیں ہو سکتی</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>یہ نقطے سے شروع یا ختم نہیں ہو سکتا</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>یہ سلیش سے شروع یا ختم نہیں ہو سکتا</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>اس میں مسلسل سلیش نہیں ہو سکتے</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>یہ ⁦.lock⁩ پر ختم نہیں ہو سکتا</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>؛ </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>، </value>
+  </data>
+</root>

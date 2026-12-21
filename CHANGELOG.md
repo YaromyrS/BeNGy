@@ -6,7 +6,7 @@ All notable changes to BeNGy will be documented in this file.
 
 ### Added
 
-- **Ten interface languages**: English, Chinese (Simplified), Hindi, Spanish, Arabic, French, Bengali, Portuguese, Ukrainian and Indonesian. BeNGy uses the language of Windows. To choose another one, go to Settings > Appearance > Language and restart BeNGy. In Arabic the window is laid out right to left. Branch names stay as they are in every language.
+- **39 interface languages**: English, Chinese (Simplified and Traditional), Hindi, Spanish, Arabic, French, Bengali, Portuguese, Indonesian, Urdu, German, Japanese, Vietnamese, Turkish, Filipino, Korean, Persian, Malay, Italian, Thai, Polish, Ukrainian, Dutch, Romanian, Greek, Hungarian, Swedish, Czech, Hebrew, Catalan, Serbian (Latin), Bulgarian, Slovak, Danish, Finnish, Croatian, Norwegian Bokmål and Lithuanian. BeNGy uses the language of Windows. To choose another one, go to Settings > Appearance > Language and restart BeNGy; the list starts with your Windows languages, then the rest by number of speakers. In Arabic, Hebrew, Persian and Urdu the window is laid out right to left. Branch names stay as they are in every language.
 
 ### Fixed
 

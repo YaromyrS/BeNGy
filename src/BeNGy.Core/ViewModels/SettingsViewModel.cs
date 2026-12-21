@@ -52,10 +52,12 @@ public partial class SettingsViewModel : BaseViewModel
         _prefixTicketSeparator = _preferences.Get(PreferenceKeys.PrefixTicketSeparator, PreferenceKeys.PrefixTicketSeparatorDefault);
         _ticketTitleSeparator = _preferences.Get(PreferenceKeys.TicketTitleSeparator, PreferenceKeys.TicketTitleSeparatorDefault);
 
-        // Language: the saved choice, which may not be on screen yet.
+        // Language: the saved choice, which may not be on screen yet. The
+        // user's own languages come first, so nobody scrolls through 39.
         var savedLanguage = _preferences.Get(PreferenceKeys.Language, PreferenceKeys.LanguageDefault);
         Languages = new ObservableCollection<LanguageOption>(
-            AppLanguages.Translations.Prepend(new LanguageOption(string.Empty, Strings.Settings_LanguageSystem)));
+            AppLanguages.InPickerOrder(AppLanguages.SystemLanguages)
+                .Prepend(new LanguageOption(string.Empty, Strings.Settings_LanguageSystem)));
         _selectedLanguage = Languages.FirstOrDefault(l => l.Code == savedLanguage) ?? Languages[0];
         _isLanguageRestartNeeded = _selectedLanguage.Code != AppLanguages.Active;
 

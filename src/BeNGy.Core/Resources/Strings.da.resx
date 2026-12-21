@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Minimer til meddelelsesområdet</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Indstillinger</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Branch-præfiks</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Sagsnummer</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Branch-titel</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Sagstitel</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Eksempel på det genererede branchnavn. Klik for at kopiere.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Kopiér branchnavnet til Udklipsholder</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Kopiér</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Kopieret! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Kopieringen mislykkedes – prøv igen</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Færdig</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Branchnavne</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Standardpræfiks</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Præfikser</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Slet præfiks</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Tilføj præfiks</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Titelformat</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Skilletegn mellem præfiks og sag</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Skilletegn mellem sag og titel</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Global genvejstast</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Genvejstast til at åbne</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Skift genvejstast</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Skift</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Tryk på den nye genvejstast. Esc eller den nuværende genvejstast annullerer.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Hvis du vil åbne BeNGy fra enhver app, skal du tilføje en tastaturgenvej i systemindstillingerne, der kører {0}.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Udseende</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Lyst</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Mørkt</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Sprog</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Systemets sprog</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Genstart BeNGy for at skifte sprog.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Opstart</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Start med Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Start minimeret i meddelelsesområdet</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Start ved login</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Adfærd</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Forsinkelse før automatisk lukning</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Med det samme</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Hurtig</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Langsom</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Meget langsom</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Vinduet lukker med det samme</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Vinduet lukker efter {0} ms</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Den globale genvejstast er ikke tilgængelig lige nu. Den bruges måske af en anden app.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Genvejstasten skal indeholde mindst én modifikationstast (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Genvejstasten kunne ikke registreres.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Genvejstasten er allerede registreret af en anden app</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Genvejstasten kunne ikke registreres (fejlkode: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Vinduet er ikke klar endnu, så genvejstasten kan ikke registreres endnu</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Genvejstasten er ikke tilgængelig</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} bruges af en anden app. Du kan åbne BeNGy fra menuen i meddelelsesområdet.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Åbn</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Indstillinger</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Afslut</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Branchnavnet må ikke være tomt</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Ugyldige tegn: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>mellemrum</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Må ikke indeholde flere punktummer i træk (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Må ikke indeholde sekvensen @{</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Må ikke starte eller slutte med et punktum</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Må ikke starte eller slutte med en skråstreg</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Må ikke indeholde flere skråstreger i træk</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Må ikke slutte med .lock</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

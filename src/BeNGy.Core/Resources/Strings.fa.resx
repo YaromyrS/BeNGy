@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>کوچک کردن به ناحیهٔ اعلان</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>تنظیمات</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>پیشوند شاخه</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>شمارهٔ تیکت</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>عنوان شاخه</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>عنوان تیکت</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>پیش‌نمایش نام شاخهٔ ساخته‌شده. برای کپی کلیک کنید.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>کپی نام شاخه در کلیپ‌بورد</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>کپی</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>کپی شد! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>کپی نشد – دوباره امتحان کنید</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>تمام</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>ساخت نام شاخه</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>پیشوند پیش‌فرض</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>پیشوندها</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>حذف پیشوند</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>افزودن پیشوند</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>قالب عنوان</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>جداکنندهٔ پیشوند و تیکت</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>جداکنندهٔ تیکت و عنوان</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>میان‌بر سراسری</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>میان‌بر باز کردن</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>تغییر میان‌بر</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>تغییر</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>میان‌بر جدید را فشار دهید. Esc یا میان‌بر فعلی آن را لغو می‌کند.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>برای باز کردن BeNGy از هر برنامه‌ای، در تنظیمات سیستم یک میان‌بر صفحه‌کلید بسازید که ⁦{0}⁩ را اجرا کند.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>ظاهر</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>طرح زمینه</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>تیره</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>مطابق سیستم</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>زبان</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>زبان سیستم</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>برای تغییر زبان، BeNGy را دوباره راه‌اندازی کنید.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>راه‌اندازی</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>اجرا همراه با Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>اجرا به‌صورت کوچک‌شده در ناحیهٔ اعلان</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>اجرا هنگام ورود به سیستم</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>رفتار</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>تأخیر بستن خودکار</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} میلی‌ثانیه)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>فوری</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>سریع</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>معمولی</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>کند</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>خیلی کند</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>پنجره بی‌درنگ بسته می‌شود</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>پنجره پس از {0} میلی‌ثانیه بسته می‌شود</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>میان‌بر سراسری اکنون در دسترس نیست. ممکن است برنامهٔ دیگری از آن استفاده کند.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>میان‌بر باید دست‌کم یک کلید تغییردهنده (Ctrl، Alt یا Shift) داشته باشد.</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>ثبت میان‌بر ممکن نشد.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>برنامهٔ دیگری این میان‌بر را قبلاً ثبت کرده است</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>ثبت میان‌بر ممکن نشد (کد خطا: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>پنجره هنوز آماده نیست، بنابراین فعلاً نمی‌توان میان‌بر را ثبت کرد</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>میان‌بر در دسترس نیست</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>برنامهٔ دیگری از {0} استفاده می‌کند. می‌توانید BeNGy را از منوی ناحیهٔ اعلان باز کنید.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>باز کردن</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>تنظیمات</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>نام شاخه نمی‌تواند خالی باشد</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>نویسه‌های نامعتبر: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>فاصله</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>نمی‌تواند نقطه‌های پشت‌سرهم ⁦(..)⁩ داشته باشد</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>نمی‌تواند دنبالهٔ ⁦@{⁩ را داشته باشد</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>نمی‌تواند با نقطه شروع یا تمام شود</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>نمی‌تواند با خط مورب شروع یا تمام شود</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>نمی‌تواند خط‌های مورب پشت‌سرهم داشته باشد</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>نمی‌تواند به ⁦.lock⁩ ختم شود</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>؛ </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>، </value>
+  </data>
+</root>

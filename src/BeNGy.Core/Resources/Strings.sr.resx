@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Umanji u oblast za obaveštenja</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Podešavanja</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Prefiks grane</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Broj tiketa</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Naslov grane</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Naslov tiketa</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Pregled generisanog naziva grane. Kliknite da biste ga kopirali.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Kopiraj naziv grane u ostavu</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Kopirano! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Kopiranje nije uspelo – pokušajte ponovo</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Gotovo</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Pravljenje naziva grana</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Podrazumevani prefiks</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Prefiksi</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Izbriši prefiks</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Dodaj prefiks</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Format naslova</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Razdelnik prefiksa i tiketa</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Razdelnik tiketa i naslova</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Globalna prečica</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Prečica za otvaranje</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Promeni prečicu</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Promeni</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Otkaži</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Pritisnite novu prečicu. Esc ili trenutna prečica otkazuje snimanje.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Da biste BeNGy otvarali iz bilo koje aplikacije, u podešavanjima sistema dodajte prečicu na tastaturi koja pokreće {0}.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Izgled</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Svetla</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Tamna</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Prema sistemu</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Jezik sistema</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Ponovo pokrenite BeNGy da biste promenili jezik.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Pokretanje</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Pokreni sa sistemom Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Pokreni umanjeno u oblasti za obaveštenja</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Pokreni pri prijavljivanju</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Ponašanje</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Odlaganje automatskog zatvaranja</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Odmah</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Brzo</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normalno</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Sporo</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Veoma sporo</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Prozor se odmah zatvara</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Prozor se zatvara posle {0} ms</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Globalna prečica trenutno nije dostupna. Možda je koristi neka druga aplikacija.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Prečica mora da sadrži bar jedan modifikatorski taster (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Registrovanje prečice nije uspelo.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Ovu prečicu je već registrovala druga aplikacija</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Registrovanje prečice nije uspelo (kôd greške: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Prozor još nije spreman, pa prečica za sada ne može da se registruje</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Prečica nije dostupna</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>Prečicu {0} koristi druga aplikacija. BeNGy možete da otvorite iz menija u oblasti za obaveštenja.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Otvori</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Podešavanja</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Izađi</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Naziv grane ne sme biti prazan</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Nevažeći znakovi: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>razmak</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Ne sme da sadrži uzastopne tačke (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Ne sme da sadrži niz @{</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Ne sme da počinje ni da se završava tačkom</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Ne sme da počinje ni da se završava kosom crtom</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Ne sme da sadrži uzastopne kose crte</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Ne sme da se završava sa .lock</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

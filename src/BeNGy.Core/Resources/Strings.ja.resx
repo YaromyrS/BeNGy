@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>通知領域に最小化</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>ブランチのプレフィックス</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>チケット番号</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>ブランチのタイトル</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>チケットのタイトル</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>生成されたブランチ名のプレビュー。クリックするとコピーします。</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>ブランチ名をクリップボードにコピー</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>コピーしました ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>コピーできませんでした – もう一度お試しください</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>ブランチ名の生成</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>既定のプレフィックス</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>プレフィックス</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>プレフィックスを削除</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>プレフィックスを追加</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>タイトルの形式</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>プレフィックスとチケットの区切り文字</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>チケットとタイトルの区切り文字</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>グローバル ホットキー</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>BeNGy を開くホットキー</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>ホットキーを変更</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>変更</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>新しいショートカットを押してください。Esc キーまたは現在のショートカットでキャンセルします。</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>どのアプリからでも BeNGy を開くには、システム設定で {0} を実行するキーボード ショートカットを追加してください。</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>システムの既定</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>言語を切り替えるには BeNGy を再起動してください。</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>起動</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Windows の起動時に開始</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>通知領域に最小化して起動</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>サインイン時に開始</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>動作</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>自動で閉じるまでの時間</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ミリ秒)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>すぐに</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>速い</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>遅い</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>とても遅い</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>ウィンドウはすぐに閉じます</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>ウィンドウは {0} ミリ秒後に閉じます</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>グローバル ホットキーは現在使用できません。別のアプリが使用している可能性があります。</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>ホットキーには修飾キー (Ctrl、Alt、Shift) を少なくとも 1 つ含める必要があります。</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>ホットキーを登録できませんでした。</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>このホットキーは別のアプリによって既に登録されています</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>ホットキーを登録できませんでした (エラー コード: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>ウィンドウの準備ができていないため、ホットキーはまだ登録できません</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>ホットキーを使用できません</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} は別のアプリが使用しています。BeNGy は通知領域のメニューから開けます。</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>ブランチ名を空にすることはできません</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>無効な文字: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>スペース</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>連続したドット (..) を含めることはできません</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>@{ という文字列を含めることはできません</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>先頭または末尾にドットは使用できません</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>先頭または末尾にスラッシュは使用できません</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>連続したスラッシュを含めることはできません</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>末尾を .lock にすることはできません</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>。</value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+</root>

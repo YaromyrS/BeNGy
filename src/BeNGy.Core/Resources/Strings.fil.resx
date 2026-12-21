@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>I-minimize sa system tray</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Mga Setting</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Prefix ng branch</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Numero ng ticket</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Pamagat ng branch</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Pamagat ng ticket</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Preview ng nabuong pangalan ng branch. I-click para kopyahin.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Kopyahin sa clipboard ang pangalan ng branch</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Kopyahin</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Nakopya na! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Hindi nakopya – subukan ulit</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Tapos na</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Pagbuo ng pangalan ng branch</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Default na prefix</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Mga prefix</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Burahin ang prefix</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Magdagdag ng prefix</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Format ng pamagat</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Separator ng prefix at ticket</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Separator ng ticket at pamagat</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Global na hotkey</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Hotkey para buksan</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Palitan ang hotkey</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Palitan</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Kanselahin</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Pindutin ang bagong shortcut. Kinakansela ito ng Esc o ng kasalukuyang shortcut.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Para mabuksan ang BeNGy mula sa kahit anong app, magdagdag sa mga setting ng system ng keyboard shortcut na nagpapatakbo ng {0}.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Hitsura</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Maliwanag</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Madilim</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Ayon sa system</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Wika</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Wika ng system</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>I-restart ang BeNGy para mapalitan ang wika.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Pagsisimula</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Magsimula kasabay ng Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Magsimulang naka-minimize sa system tray</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Magsimula kapag nag-sign in</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Gawi</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Antala bago kusang magsara</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Agad</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Mabilis</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Karaniwan</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Mabagal</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Napakabagal</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Agad na nagsasara ang window</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Nagsasara ang window pagkalipas ng {0} ms</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Hindi magagamit ang global na hotkey sa ngayon. Maaaring ginagamit ito ng ibang app.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Dapat may kahit isang modifier key ang hotkey (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Hindi mairehistro ang hotkey.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Nakarehistro na sa ibang app ang hotkey na ito</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Hindi mairehistro ang hotkey (error code: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Hindi pa handa ang window, kaya hindi pa mairerehistro ang hotkey</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Hindi magagamit ang hotkey</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>Ginagamit ng ibang app ang {0}. Mabubuksan mo ang BeNGy mula sa menu ng system tray.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Buksan</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Mga Setting</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Lumabas</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Hindi puwedeng walang laman ang pangalan ng branch</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Mga hindi wastong character: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>space</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Hindi puwedeng may magkasunod na tuldok (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Hindi puwedeng may sequence na @{</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Hindi puwedeng magsimula o magtapos sa tuldok</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Hindi puwedeng magsimula o magtapos sa slash</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Hindi puwedeng may magkasunod na slash</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Hindi puwedeng magtapos sa .lock</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

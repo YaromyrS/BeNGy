@@ -48,6 +48,10 @@ public static class MauiProgram
 #endif
 
 		// Before any view reads its strings.
+#if WINDOWS
+		// The languages in Windows Settings, for the language picker.
+		AppLanguages.SystemLanguages = global::Windows.System.UserProfile.GlobalizationPreferences.Languages.ToArray();
+#endif
 		AppLanguages.Apply(Preferences.Default.Get(PreferenceKeys.Language, PreferenceKeys.LanguageDefault));
 
 		var builder = MauiApp.CreateBuilder();

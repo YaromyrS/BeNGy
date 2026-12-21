@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Riduci nell’area di notifica</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Prefisso del branch</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Numero del ticket</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Titolo del branch</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Titolo del ticket</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Anteprima del nome del branch generato. Fai clic per copiarlo.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Copia il nome del branch negli Appunti</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Copiato! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Copia non riuscita – riprova</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Fine</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Generazione dei branch</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Prefisso predefinito</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Prefissi</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Elimina prefisso</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Aggiungi prefisso</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Formato del titolo</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Separatore prefisso / ticket</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Separatore ticket / titolo</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Scelta rapida globale</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Scelta rapida per aprire</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Cambia scelta rapida</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Cambia</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Premi la nuova combinazione di tasti. Esc o la combinazione attuale annulla.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Per aprire BeNGy da qualsiasi app, aggiungi nelle impostazioni di sistema una scelta rapida da tastiera che esegua {0}.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Aspetto</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Chiaro</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Scuro</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Lingua</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Lingua di sistema</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Riavvia BeNGy per cambiare lingua.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Avvio</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Avvia con Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Avvia ridotto nell’area di notifica</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Avvia all’accesso</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Comportamento</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Ritardo di chiusura automatica</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Immediato</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Veloce</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normale</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Lento</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Molto lento</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>La finestra si chiude subito</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>La finestra si chiude dopo {0} ms</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>La scelta rapida globale al momento non è disponibile. Potrebbe essere usata da un’altra app.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>La scelta rapida deve includere almeno un tasto modificatore (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Impossibile registrare la scelta rapida.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>La scelta rapida è già registrata da un’altra app</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Impossibile registrare la scelta rapida (codice di errore: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>La finestra non è ancora pronta, quindi la scelta rapida non può ancora essere registrata</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Scelta rapida non disponibile</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>Un’altra app usa già {0}. Puoi aprire BeNGy dal menu dell’area di notifica.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Apri</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Esci</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Il nome del branch non può essere vuoto</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Caratteri non validi: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>spazio</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Non può contenere punti consecutivi (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Non può contenere la sequenza @{</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Non può iniziare o finire con un punto</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Non può iniziare o finire con una barra</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Non può contenere barre consecutive</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Non può finire con .lock</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

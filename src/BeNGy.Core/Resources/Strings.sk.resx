@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Minimalizovať do oblasti oznámení</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Nastavenia</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Prefix vetvy</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Číslo tiketu</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Názov vetvy</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Názov tiketu</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Ukážka vygenerovaného názvu vetvy. Kliknutím ho skopírujete.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Kopírovať názov vetvy do schránky</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Kopírovať</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Skopírované! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Kopírovanie zlyhalo – skúste to znova</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Vytváranie názvov vetiev</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Predvolený prefix</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Prefixy</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Odstrániť prefix</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Pridať prefix</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Formát názvu</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Oddeľovač prefixu a tiketu</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Oddeľovač tiketu a názvu</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Globálna klávesová skratka</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Skratka na otvorenie</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Zmeniť klávesovú skratku</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Zmeniť</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Zrušiť</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Stlačte novú skratku. Esc alebo aktuálna skratka nahrávanie zruší.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Ak chcete BeNGy otvárať z ľubovoľnej aplikácie, pridajte v nastaveniach systému klávesovú skratku, ktorá spustí {0}.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Vzhľad</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Motív</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Svetlý</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Tmavý</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Podľa systému</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Jazyk systému</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Jazyk sa zmení po reštartovaní BeNGy.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Spúšťanie</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Spúšťať so systémom Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Spúšťať minimalizované v oblasti oznámení</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Spúšťať po prihlásení</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Správanie</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Oneskorenie automatického zatvorenia</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Okamžite</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Rýchlo</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normálne</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Pomaly</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Veľmi pomaly</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Okno sa zatvorí okamžite</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Okno sa zatvorí po {0} ms</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Globálna klávesová skratka teraz nie je k dispozícii. Možno ju používa iná aplikácia.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Skratka musí obsahovať aspoň jeden modifikačný kláves (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Klávesovú skratku sa nepodarilo zaregistrovať.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Túto klávesovú skratku už zaregistrovala iná aplikácia</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Klávesovú skratku sa nepodarilo zaregistrovať (kód chyby: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Okno ešte nie je pripravené, preto klávesovú skratku zatiaľ nemožno zaregistrovať</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Klávesová skratka nie je k dispozícii</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>Skratku {0} používa iná aplikácia. BeNGy môžete otvoriť z ponuky v oblasti oznámení.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Otvoriť</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Nastavenia</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Ukončiť</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Názov vetvy nesmie byť prázdny</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Neplatné znaky: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>medzera</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Nesmie obsahovať dve bodky za sebou (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Nesmie obsahovať postupnosť @{</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Nesmie začínať ani končiť bodkou</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Nesmie začínať ani končiť lomkou</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Nesmie obsahovať viac lomiek za sebou</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Nesmie končiť na .lock</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

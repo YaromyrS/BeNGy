@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Minimumkan ke dulang sistem</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Tetapan</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Awalan cawangan</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Nombor tiket</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Tajuk cawangan</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Tajuk tiket</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Pratonton nama cawangan yang dijana. Klik untuk menyalinnya.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Salin nama cawangan ke papan keratan</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Disalin! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Gagal menyalin – cuba lagi</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Penjanaan nama cawangan</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Awalan lalai</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Awalan</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Padam awalan</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Tambah awalan</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Format tajuk</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Pemisah awalan / tiket</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Pemisah tiket / tajuk</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Kekunci pintas global</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Kekunci pintas untuk membuka</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Tukar kekunci pintas</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Tukar</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Tekan pintasan baharu. Esc atau pintasan semasa membatalkannya.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Untuk membuka BeNGy daripada mana-mana aplikasi, tambahkan pintasan papan kekunci yang menjalankan {0} dalam tetapan sistem.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Penampilan</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Cerah</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Gelap</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Ikut sistem</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Bahasa sistem</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Mulakan semula BeNGy untuk menukar bahasa.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Permulaan</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Mulakan bersama Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Mulakan dalam keadaan diminimumkan ke dulang sistem</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Mulakan semasa log masuk</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Tingkah laku</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Lengah tutup automatik</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Serta-merta</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Pantas</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Biasa</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Perlahan</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Sangat perlahan</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Tetingkap ditutup serta-merta</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Tetingkap ditutup selepas {0} ms</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Kekunci pintas global tidak tersedia buat masa ini. Mungkin aplikasi lain sedang menggunakannya.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Kekunci pintas mesti mengandungi sekurang-kurangnya satu kekunci pengubah suai (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Gagal mendaftarkan kekunci pintas.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Kekunci pintas ini sudah didaftarkan oleh aplikasi lain</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Gagal mendaftarkan kekunci pintas (kod ralat: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Tetingkap belum sedia, jadi kekunci pintas belum boleh didaftarkan</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Kekunci pintas tidak tersedia</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} sedang digunakan oleh aplikasi lain. Anda boleh membuka BeNGy daripada menu dulang sistem.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Buka</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Tetapan</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Nama cawangan tidak boleh kosong</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Aksara tidak sah: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>ruang</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Tidak boleh mengandungi titik berturut-turut (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Tidak boleh mengandungi jujukan @{</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Tidak boleh bermula atau berakhir dengan titik</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Tidak boleh bermula atau berakhir dengan garis condong</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Tidak boleh mengandungi garis condong berturut-turut</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Tidak boleh berakhir dengan .lock</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

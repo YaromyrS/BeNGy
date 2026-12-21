@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Bildirim alanına küçült</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Dal öneki</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Ticket numarası</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Dal başlığı</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Ticket başlığı</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Oluşturulan dal adının önizlemesi. Kopyalamak için tıklayın.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Dal adını panoya kopyala</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Kopyala</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Kopyalandı! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Kopyalanamadı – tekrar deneyin</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Dal adı oluşturma</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Varsayılan önek</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Önekler</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Öneki sil</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Önek ekle</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Başlık biçimi</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Önek / ticket ayırıcısı</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Ticket / başlık ayırıcısı</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Genel kısayol tuşu</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Açma kısayolu</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Kısayolu değiştir</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Değiştir</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Yeni kısayola basın. Esc veya mevcut kısayol işlemi iptal eder.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>BeNGy’yi herhangi bir uygulamadan açmak için sistem ayarlarında {0} komutunu çalıştıran bir klavye kısayolu ekleyin.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Görünüm</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Dil</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Sistem dili</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Dili değiştirmek için BeNGy’yi yeniden başlatın.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Başlangıç</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Windows ile başlat</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Bildirim alanında küçültülmüş olarak başlat</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Oturum açıldığında başlat</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Davranış</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Otomatik kapanma gecikmesi</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Anında</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Hızlı</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Yavaş</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Çok yavaş</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Pencere hemen kapanır</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Pencere {0} ms sonra kapanır</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Genel kısayol tuşu şu anda kullanılamıyor. Başka bir uygulama kullanıyor olabilir.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Kısayol en az bir değiştirici tuş içermelidir (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Kısayol tuşu kaydedilemedi.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Bu kısayol tuşu başka bir uygulama tarafından zaten kaydedilmiş</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Kısayol tuşu kaydedilemedi (hata kodu: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Pencere henüz hazır olmadığından kısayol tuşu şimdilik kaydedilemiyor</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Kısayol tuşu kullanılamıyor</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} başka bir uygulama tarafından kullanılıyor. BeNGy’yi bildirim alanı menüsünden açabilirsiniz.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Aç</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Ayarlar</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Dal adı boş olamaz</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Geçersiz karakterler: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>boşluk</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Art arda nokta (..) içeremez</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>@{ dizisini içeremez</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Nokta ile başlayamaz veya bitemez</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Eğik çizgi ile başlayamaz veya bitemez</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Art arda eğik çizgi içeremez</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>.lock ile bitemez</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

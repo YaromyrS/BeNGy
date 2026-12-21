@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Thu nhỏ xuống khay hệ thống</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Tiền tố nhánh</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Mã ticket</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Tiêu đề nhánh</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Tiêu đề ticket</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Xem trước tên nhánh được tạo. Nhấp để sao chép.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Sao chép tên nhánh vào bảng nhớ tạm</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Sao chép</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Đã sao chép! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Không sao chép được – hãy thử lại</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Xong</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Tạo tên nhánh</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Tiền tố mặc định</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Tiền tố</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Xóa tiền tố</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Thêm tiền tố</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Định dạng tiêu đề</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Dấu phân cách tiền tố / ticket</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Dấu phân cách ticket / tiêu đề</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Phím tắt toàn cục</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Phím tắt mở BeNGy</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Đổi phím tắt</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Đổi</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Nhấn tổ hợp phím mới. Nhấn Esc hoặc phím tắt hiện tại để hủy.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Để mở BeNGy từ bất kỳ ứng dụng nào, hãy thêm trong cài đặt hệ thống một phím tắt chạy lệnh {0}.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Giao diện</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Chủ đề</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Sáng</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Tối</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Hệ thống</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Theo hệ thống</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Khởi động lại BeNGy để đổi ngôn ngữ.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Khởi động</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Khởi động cùng Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Khởi động ở dạng thu nhỏ trong khay hệ thống</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Khởi động khi đăng nhập</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Hành vi</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Thời gian chờ tự đóng</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Ngay lập tức</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Nhanh</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Bình thường</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Chậm</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Rất chậm</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Cửa sổ đóng ngay lập tức</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Cửa sổ đóng sau {0} ms</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Hiện không dùng được phím tắt toàn cục. Có thể một ứng dụng khác đang dùng phím tắt này.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Phím tắt phải có ít nhất một phím bổ trợ (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Không đăng ký được phím tắt.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Phím tắt này đã được một ứng dụng khác đăng ký</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Không đăng ký được phím tắt (mã lỗi: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Cửa sổ chưa sẵn sàng nên chưa thể đăng ký phím tắt</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Không dùng được phím tắt</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} đang được một ứng dụng khác sử dụng. Bạn có thể mở BeNGy từ menu ở khay hệ thống.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Mở</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Thoát</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Tên nhánh không được để trống</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Ký tự không hợp lệ: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>dấu cách</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Không được chứa các dấu chấm liền nhau (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Không được chứa chuỗi @{</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Không được bắt đầu hoặc kết thúc bằng dấu chấm</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Không được bắt đầu hoặc kết thúc bằng dấu gạch chéo</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Không được chứa các dấu gạch chéo liền nhau</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Không được kết thúc bằng .lock</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

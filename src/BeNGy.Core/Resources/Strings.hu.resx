@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Lekicsinyítés az értesítési területre</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Ág előtagja</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Jegy száma</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Ág címe</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Jegy címe</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>A létrehozott ágnév előnézete. Kattintson rá a másoláshoz.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Ágnév másolása a vágólapra</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Másolva! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>A másolás nem sikerült – próbálja újra</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Kész</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Ágnevek létrehozása</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Alapértelmezett előtag</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Előtagok</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Előtag törlése</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Előtag hozzáadása</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Cím formátuma</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Elválasztó az előtag és a jegy között</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Elválasztó a jegy és a cím között</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Globális billentyűparancs</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Billentyűparancs a megnyitáshoz</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Billentyűparancs módosítása</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Módosítás</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Nyomja le az új billentyűparancsot. Az Esc vagy a jelenlegi billentyűparancs megszakítja.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Ha bármely alkalmazásból meg szeretné nyitni a BeNGy-t, adjon hozzá a rendszerbeállításokban egy billentyűparancsot, amely ezt futtatja: {0}.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Megjelenés</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Világos</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Sötét</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Rendszer</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Nyelv</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Rendszer nyelve</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>A nyelv a BeNGy újraindítása után vált át.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Indítás</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Indítás a Windows-zal</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Indítás kis méretben az értesítési területen</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Indítás bejelentkezéskor</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Viselkedés</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Automatikus bezárás késleltetése</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Azonnal</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Gyors</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normál</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Lassú</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Nagyon lassú</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Az ablak azonnal bezárul</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Az ablak {0} ms után bezárul</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>A globális billentyűparancs jelenleg nem érhető el. Lehet, hogy egy másik alkalmazás használja.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>A billentyűparancsnak legalább egy módosítóbillentyűt tartalmaznia kell (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Nem sikerült regisztrálni a billentyűparancsot.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Ezt a billentyűparancsot már regisztrálta egy másik alkalmazás</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Nem sikerült regisztrálni a billentyűparancsot (hibakód: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Az ablak még nem áll készen, ezért a billentyűparancs még nem regisztrálható</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>A billentyűparancs nem érhető el</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>Ezt a billentyűparancsot egy másik alkalmazás használja: {0}. A BeNGy az értesítési terület menüjéből is megnyitható.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Megnyitás</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Kilépés</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Az ág neve nem lehet üres</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Érvénytelen karakterek: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>szóköz</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Nem tartalmazhat egymást követő pontokat (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Nem tartalmazhatja a @{ karaktersorozatot</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Nem kezdődhet és nem végződhet ponttal</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Nem kezdődhet és nem végződhet perjellel</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Nem tartalmazhat egymást követő perjeleket</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Nem végződhet .lock-ra</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

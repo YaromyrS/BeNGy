@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Pienennä ilmaisinalueelle</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Asetukset</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Haaran etuliite</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Tiketin numero</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Haaran otsikko</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Tiketin otsikko</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Luodun haaran nimen esikatselu. Kopioi napsauttamalla.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Kopioi haaran nimi leikepöydälle</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Kopioi</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Kopioitu! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Kopiointi epäonnistui – yritä uudelleen</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Haarojen nimet</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Oletusetuliite</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Etuliitteet</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Poista etuliite</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Lisää etuliite</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Otsikon muoto</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Etuliitteen ja tiketin erotin</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Tiketin ja otsikon erotin</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Yleinen pikanäppäin</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Avaamisen pikanäppäin</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Vaihda pikanäppäin</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Vaihda</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Paina uutta pikanäppäintä. Esc tai nykyinen pikanäppäin peruuttaa.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Jos haluat avata BeNGyn mistä tahansa sovelluksesta, lisää järjestelmäasetuksiin pikanäppäin, joka suorittaa komennon {0}.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Ulkoasu</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Teema</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Vaalea</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Tumma</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Järjestelmä</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Järjestelmän kieli</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Käynnistä BeNGy uudelleen, niin kieli vaihtuu.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Käynnistys</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Käynnistä Windowsin mukana</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Käynnistä pienennettynä ilmaisinalueelle</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Käynnistä kirjautuessa</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Toiminta</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Automaattisen sulkemisen viive</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Heti</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Nopea</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normaali</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Hidas</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Erittäin hidas</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Ikkuna sulkeutuu heti</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Ikkuna sulkeutuu {0} ms:n kuluttua</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>Yleinen pikanäppäin ei ole juuri nyt käytettävissä. Jokin toinen sovellus saattaa käyttää sitä.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>Pikanäppäimessä on oltava vähintään yksi muokkausnäppäin (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Pikanäppäimen rekisteröinti epäonnistui.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Toinen sovellus on jo rekisteröinyt tämän pikanäppäimen</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Pikanäppäimen rekisteröinti epäonnistui (virhekoodi: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Ikkuna ei ole vielä valmis, joten pikanäppäintä ei voi vielä rekisteröidä</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Pikanäppäin ei ole käytettävissä</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>Toinen sovellus käyttää pikanäppäintä {0}. Voit avata BeNGyn ilmaisinalueen valikosta.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Avaa</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Asetukset</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Lopeta</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>Haaran nimi ei voi olla tyhjä</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Virheelliset merkit: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>välilyönti</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Ei voi sisältää peräkkäisiä pisteitä (..)</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Ei voi sisältää merkkijonoa @{</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Ei voi alkaa pisteellä eikä päättyä pisteeseen</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Ei voi alkaa vinoviivalla eikä päättyä vinoviivaan</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Ei voi sisältää peräkkäisiä vinoviivoja</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Ei voi päättyä .lock-päätteeseen</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

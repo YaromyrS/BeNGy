@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>מזעור לאזור ההודעות</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>קידומת הענף</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>מספר כרטיס</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>כותרת הענף</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>כותרת הכרטיס</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>תצוגה מקדימה של שם הענף שנוצר. יש ללחוץ כדי להעתיק.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>העתקת שם הענף ללוח</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>העתקה</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>הועתק! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>ההעתקה נכשלה – כדאי לנסות שוב</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>סיום</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>יצירת שמות ענפים</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>קידומת ברירת מחדל</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>קידומות</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>מחיקת קידומת</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>הוספת קידומת</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>תבנית הכותרת</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>מפריד בין קידומת לכרטיס</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>מפריד בין כרטיס לכותרת</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>קיצור מקשים גלובלי</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>קיצור מקשים לפתיחה</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>שינוי קיצור המקשים</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>שינוי</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>יש להקיש את קיצור המקשים החדש. Esc או הקיצור הנוכחי מבטלים.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>כדי לפתוח את BeNGy מכל אפליקציה, יש להוסיף בהגדרות המערכת קיצור מקשים שמריץ את ⁦{0}⁩.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>מראה</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>ערכת נושא</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>בהירה</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>כהה</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>לפי המערכת</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>שפה</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>שפת המערכת</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>כדי להחליף שפה יש להפעיל מחדש את BeNGy.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>הפעלה</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>הפעלה עם Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>הפעלה ממוזערת באזור ההודעות</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>הפעלה בעת הכניסה למערכת</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>התנהגות</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>השהיה לפני סגירה אוטומטית</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} אלפיות שנייה)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>מיידית</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>מהירה</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>רגילה</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>איטית</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>איטית מאוד</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>החלון נסגר מיד</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>החלון נסגר אחרי {0} אלפיות שנייה</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>קיצור המקשים הגלובלי אינו זמין כרגע. ייתכן שאפליקציה אחרת משתמשת בו.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>קיצור המקשים חייב לכלול לפחות מקש שינוי אחד (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>רישום קיצור המקשים נכשל.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>אפליקציה אחרת כבר רשמה את קיצור המקשים הזה</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>רישום קיצור המקשים נכשל (קוד שגיאה: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>החלון עדיין לא מוכן, ולכן עדיין אי אפשר לרשום את קיצור המקשים</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>קיצור המקשים אינו זמין</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>אפליקציה אחרת משתמשת ב-{0}. אפשר לפתוח את BeNGy מהתפריט באזור ההודעות.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>פתיחה</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>יציאה</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>שם הענף לא יכול להיות ריק</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>תווים לא חוקיים: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>רווח</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>אסור שיכיל נקודות רצופות ⁦(..)⁩</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>אסור שיכיל את הרצף ⁦@{⁩</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>אסור שיתחיל או יסתיים בנקודה</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>אסור שיתחיל או יסתיים בלוכסן</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>אסור שיכיל לוכסנים רצופים</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>אסור שיסתיים ב-⁦.lock⁩</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

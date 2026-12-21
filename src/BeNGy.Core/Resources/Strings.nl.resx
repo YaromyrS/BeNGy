@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_CloseToTray" xml:space="preserve">
+    <value>Minimaliseren naar systeemvak</value>
+  </data>
+  <data name="Common_Settings" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="Palette_PrefixPicker" xml:space="preserve">
+    <value>Branchprefix</value>
+  </data>
+  <data name="Palette_TicketNumber" xml:space="preserve">
+    <value>Ticketnummer</value>
+  </data>
+  <data name="Palette_BranchTitle" xml:space="preserve">
+    <value>Branchtitel</value>
+  </data>
+  <data name="Palette_TitlePlaceholder" xml:space="preserve">
+    <value>Tickettitel</value>
+  </data>
+  <data name="Palette_PreviewHint" xml:space="preserve">
+    <value>Voorbeeld van de gegenereerde branchnaam. Klik om te kopiëren.</value>
+  </data>
+  <data name="Palette_CopyToClipboard" xml:space="preserve">
+    <value>Branchnaam naar klembord kopiëren</value>
+  </data>
+  <data name="Copy_Copy" xml:space="preserve">
+    <value>Kopiëren</value>
+  </data>
+  <data name="Copy_Copied" xml:space="preserve">
+    <value>Gekopieerd! ✓</value>
+  </data>
+  <data name="Copy_Failed" xml:space="preserve">
+    <value>Kopiëren mislukt – probeer het opnieuw</value>
+  </data>
+  <data name="Settings_Done" xml:space="preserve">
+    <value>Gereed</value>
+  </data>
+  <data name="Settings_SectionBranchGeneration" xml:space="preserve">
+    <value>Branchnamen maken</value>
+  </data>
+  <data name="Settings_DefaultPrefix" xml:space="preserve">
+    <value>Standaardprefix</value>
+  </data>
+  <data name="Settings_Prefixes" xml:space="preserve">
+    <value>Prefixen</value>
+  </data>
+  <data name="Settings_DeletePrefix" xml:space="preserve">
+    <value>Prefix verwijderen</value>
+  </data>
+  <data name="Settings_AddPrefix" xml:space="preserve">
+    <value>Prefix toevoegen</value>
+  </data>
+  <data name="Settings_TitleFormat" xml:space="preserve">
+    <value>Titelopmaak</value>
+  </data>
+  <data name="Settings_PrefixTicketSeparator" xml:space="preserve">
+    <value>Scheidingsteken prefix / ticket</value>
+  </data>
+  <data name="Settings_TicketTitleSeparator" xml:space="preserve">
+    <value>Scheidingsteken ticket / titel</value>
+  </data>
+  <data name="Settings_SectionGlobalHotkey" xml:space="preserve">
+    <value>Globale sneltoets</value>
+  </data>
+  <data name="Settings_SummonHotkey" xml:space="preserve">
+    <value>Sneltoets om te openen</value>
+  </data>
+  <data name="Settings_ChangeHotkey" xml:space="preserve">
+    <value>Sneltoets wijzigen</value>
+  </data>
+  <data name="Settings_Change" xml:space="preserve">
+    <value>Wijzigen</value>
+  </data>
+  <data name="Settings_Cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="Settings_HotkeyCapturePrompt" xml:space="preserve">
+    <value>Druk op de nieuwe sneltoets. Esc of de huidige sneltoets annuleert.</value>
+  </data>
+  <data name="Settings_HotkeyCommandHint" xml:space="preserve">
+    <value>Wil je BeNGy vanuit elke app openen, voeg dan in de systeeminstellingen een sneltoets toe die {0} uitvoert.</value>
+  </data>
+  <data name="Settings_SectionAppearance" xml:space="preserve">
+    <value>Weergave</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Thema</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Licht</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Donker</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Systeem</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="Settings_LanguageSystem" xml:space="preserve">
+    <value>Systeemtaal</value>
+  </data>
+  <data name="Settings_LanguageRestart" xml:space="preserve">
+    <value>Start BeNGy opnieuw om van taal te wisselen.</value>
+  </data>
+  <data name="Settings_SectionStartup" xml:space="preserve">
+    <value>Opstarten</value>
+  </data>
+  <data name="Settings_StartWithWindows" xml:space="preserve">
+    <value>Starten met Windows</value>
+  </data>
+  <data name="Settings_StartMinimized" xml:space="preserve">
+    <value>Geminimaliseerd starten in het systeemvak</value>
+  </data>
+  <data name="Settings_StartAtLogin" xml:space="preserve">
+    <value>Starten bij aanmelden</value>
+  </data>
+  <data name="Settings_SectionBehavior" xml:space="preserve">
+    <value>Gedrag</value>
+  </data>
+  <data name="Settings_AutoCloseDelay" xml:space="preserve">
+    <value>Vertraging voor automatisch sluiten</value>
+  </data>
+  <data name="Delay_Option" xml:space="preserve">
+    <value>{0} ({1} ms)</value>
+  </data>
+  <data name="Delay_Instant" xml:space="preserve">
+    <value>Direct</value>
+  </data>
+  <data name="Delay_Fast" xml:space="preserve">
+    <value>Snel</value>
+  </data>
+  <data name="Delay_Normal" xml:space="preserve">
+    <value>Normaal</value>
+  </data>
+  <data name="Delay_Slow" xml:space="preserve">
+    <value>Langzaam</value>
+  </data>
+  <data name="Delay_VerySlow" xml:space="preserve">
+    <value>Zeer langzaam</value>
+  </data>
+  <data name="Delay_ClosesInstantly" xml:space="preserve">
+    <value>Het venster sluit direct</value>
+  </data>
+  <data name="Delay_ClosesAfter" xml:space="preserve">
+    <value>Het venster sluit na {0} ms</value>
+  </data>
+  <data name="Hotkey_Unavailable" xml:space="preserve">
+    <value>De globale sneltoets is momenteel niet beschikbaar. Mogelijk gebruikt een andere app deze.</value>
+  </data>
+  <data name="Hotkey_NeedsModifier" xml:space="preserve">
+    <value>De sneltoets moet minstens één modificatietoets bevatten (Ctrl, Alt, Shift).</value>
+  </data>
+  <data name="Hotkey_RegisterFailed" xml:space="preserve">
+    <value>Kan de sneltoets niet registreren.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Deze sneltoets is al door een andere app geregistreerd</value>
+  </data>
+  <data name="Hotkey_RegisterFailedCode" xml:space="preserve">
+    <value>Kan de sneltoets niet registreren (foutcode: {0})</value>
+  </data>
+  <data name="Hotkey_NotReady" xml:space="preserve">
+    <value>Het venster is nog niet klaar, dus de sneltoets kan nog niet worden geregistreerd</value>
+  </data>
+  <data name="Hotkey_UnavailableTitle" xml:space="preserve">
+    <value>Sneltoets niet beschikbaar</value>
+  </data>
+  <data name="Hotkey_UnavailableBody" xml:space="preserve">
+    <value>{0} wordt door een andere app gebruikt. Je kunt BeNGy openen via het menu in het systeemvak.</value>
+  </data>
+  <data name="Tray_Open" xml:space="preserve">
+    <value>Openen</value>
+  </data>
+  <data name="Tray_Settings" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="Tray_Exit" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
+  <data name="Validation_Empty" xml:space="preserve">
+    <value>De branchnaam mag niet leeg zijn</value>
+  </data>
+  <data name="Validation_InvalidChars" xml:space="preserve">
+    <value>Ongeldige tekens: {0}</value>
+  </data>
+  <data name="Validation_Space" xml:space="preserve">
+    <value>spatie</value>
+  </data>
+  <data name="Validation_ConsecutiveDots" xml:space="preserve">
+    <value>Mag geen opeenvolgende punten (..) bevatten</value>
+  </data>
+  <data name="Validation_ReflogSequence" xml:space="preserve">
+    <value>Mag de reeks @{ niet bevatten</value>
+  </data>
+  <data name="Validation_DotEdge" xml:space="preserve">
+    <value>Mag niet met een punt beginnen of eindigen</value>
+  </data>
+  <data name="Validation_SlashEdge" xml:space="preserve">
+    <value>Mag niet met een slash beginnen of eindigen</value>
+  </data>
+  <data name="Validation_ConsecutiveSlashes" xml:space="preserve">
+    <value>Mag geen opeenvolgende slashes bevatten</value>
+  </data>
+  <data name="Validation_LockSuffix" xml:space="preserve">
+    <value>Mag niet op .lock eindigen</value>
+  </data>
+  <data name="Validation_ErrorSeparator" xml:space="preserve">
+    <value>; </value>
+  </data>
+  <data name="Validation_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+</root>

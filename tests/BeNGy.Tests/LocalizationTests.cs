@@ -33,15 +33,49 @@ public class LocalizationTests
     public static TheoryData<string> Translated =>
         new(AppLanguages.Translations.Select(l => l.Code).Where(c => c != "en"));
 
+    private static readonly string[] RightToLeft = ["ar", "fa", "he", "ur"];
+
     [Fact]
-    public void Ten_languages_with_Ukrainian_and_without_Russian()
+    public void Thirty_nine_languages_with_Ukrainian_and_without_Russian()
     {
         var codes = AppLanguages.Translations.Select(l => l.Code).ToList();
 
-        Assert.Equal(10, codes.Count);
+        Assert.Equal(39, codes.Count);
         Assert.Equal(codes.Count, codes.Distinct().Count());
+        Assert.Equal(codes.Count, AppLanguages.Translations.Select(l => l.Label).Distinct().Count());
         Assert.Contains("uk", codes);
+        Assert.Contains("zh-Hans", codes);
         Assert.DoesNotContain(codes, c => c.StartsWith("ru", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Every_translation_that_ships_is_listed()
+    {
+        // Satellite folders next to BeNGy.Core.dll, one per Strings.<code>.resx.
+        var folder = Path.GetDirectoryName(typeof(Strings).Assembly.Location)!;
+        var shipped = Directory.GetDirectories(folder)
+            .Where(d => File.Exists(Path.Combine(d, "BeNGy.Core.resources.dll")))
+            .Select(Path.GetFileName)
+            .Order(StringComparer.Ordinal);
+
+        Assert.Equal(AppLanguages.Translations.Select(l => l.Code).Where(c => c != "en").Order(StringComparer.Ordinal), shipped);
+    }
+
+    [Theory]
+    [MemberData(nameof(Translated))]
+    public void Right_to_left_languages_isolate_code_fragments(string code)
+    {
+        var culture = CultureInfo.GetCultureInfo(code);
+        Assert.Equal(RightToLeft.Contains(code), culture.TextInfo.IsRightToLeft);
+        if (!culture.TextInfo.IsRightToLeft) return;
+
+        // Unisolated, "@{" or ".lock" in right-to-left text shows its
+        // punctuation on the wrong side.
+        var translated = Entries(culture);
+        Assert.Contains("\u2066@{\u2069", translated["Validation_ReflogSequence"]);
+        Assert.Contains("\u2066.lock\u2069", translated["Validation_LockSuffix"]);
+        Assert.Contains("\u2066(..)\u2069", translated["Validation_ConsecutiveDots"]);
+        Assert.Contains("\u2066{0}\u2069", translated["Settings_HotkeyCommandHint"]);
     }
 
     [Theory]
@@ -92,7 +126,7 @@ public class LocalizationTests
         var before = CultureInfo.CurrentUICulture;
         try
         {
-            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de");
+            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("sw");
 
             Assert.Equal("Branch name cannot be empty", new GitValidator().Validate("").ErrorMessage);
         }
@@ -105,6 +139,10 @@ public class LocalizationTests
     [Theory]
     [InlineData("uk")]
     [InlineData("ar")]
+    [InlineData("he")]
+    [InlineData("zh-Hant")]
+    [InlineData("nb")]
+    [InlineData("fil")]
     public void Apply_switches_the_interface_language(string code)
     {
         var (before, beforeDefault) = (CultureInfo.CurrentUICulture, CultureInfo.DefaultThreadCurrentUICulture);
@@ -114,7 +152,7 @@ public class LocalizationTests
 
             Assert.Equal(code, CultureInfo.CurrentUICulture.Name);
             Assert.Equal(code, CultureInfo.DefaultThreadCurrentUICulture?.Name);
-            Assert.Equal(code == "ar", AppLanguages.IsRightToLeft);
+            Assert.Equal(RightToLeft.Contains(code), AppLanguages.IsRightToLeft);
             Assert.Equal(code, AppLanguages.Active);
         }
         finally
@@ -150,17 +188,83 @@ public class LocalizationTests
     }
 
     [Fact]
-    public void Settings_lists_system_default_first_then_every_language()
+    public void Settings_lists_system_default_then_the_users_languages_then_the_rest()
     {
         var preferences = Substitute.For<IPreferencesService>();
         preferences.Get(PreferenceKeys.Language, PreferenceKeys.LanguageDefault).Returns("");
+        AppLanguages.SystemLanguages = ["uk-UA", "de-DE", "en-US"];
+        try
+        {
+            var vm = CreateSettings(preferences);
 
-        var vm = CreateSettings(preferences);
+            Assert.Equal("", vm.Languages[0].Code);
+            Assert.Equal(new[] { "uk", "de", "en", "zh-Hans", "hi" }, vm.Languages.Skip(1).Take(5).Select(l => l.Code));
+            Assert.Equal(AppLanguages.Translations.OrderBy(l => l.Code), vm.Languages.Skip(1).OrderBy(l => l.Code));
+            Assert.Equal("", vm.SelectedLanguage.Code);
+            Assert.False(vm.IsLanguageRestartNeeded);
+        }
+        finally
+        {
+            AppLanguages.SystemLanguages = [];
+        }
+    }
 
-        Assert.Equal("", vm.Languages[0].Code);
-        Assert.Equal(AppLanguages.Translations, vm.Languages.Skip(1));
-        Assert.Equal("", vm.SelectedLanguage.Code);
-        Assert.False(vm.IsLanguageRestartNeeded);
+    [Theory]
+    [InlineData("uk-UA", "uk")]
+    [InlineData("en-GB", "en")]
+    [InlineData("es-419", "es")]
+    [InlineData("pt-BR", "pt")]
+    [InlineData("pt-PT", "pt")]
+    [InlineData("zh-CN", "zh-Hans")]
+    [InlineData("zh-SG", "zh-Hans")]
+    [InlineData("zh", "zh-Hans")]
+    [InlineData("zh-TW", "zh-Hant")]
+    [InlineData("zh-HK", "zh-Hant")]
+    [InlineData("zh-Hant-TW", "zh-Hant")]
+    [InlineData("nb-NO", "nb")]
+    [InlineData("nn-NO", "nb")]
+    [InlineData("no", "nb")]
+    [InlineData("sr-Latn-RS", "sr")]
+    [InlineData("sr-Cyrl-RS", "sr")]
+    [InlineData("fil-PH", "fil")]
+    [InlineData("he-IL", "he")]
+    [InlineData("ms-MY", "ms")]
+    [InlineData("ca-ES", "ca")]
+    [InlineData("ru-RU", null)]
+    [InlineData("sw", null)]
+    [InlineData("", null)]
+    [InlineData(null, null)]
+    [InlineData("xx-not-a-culture", null)]
+    public void A_system_language_matches_its_translation(string? tag, string? code)
+    {
+        Assert.Equal(code, AppLanguages.Match(tag)?.Code);
+    }
+
+    [Fact]
+    public void Picker_order_puts_preferred_languages_first_once_then_by_speakers()
+    {
+        var order = AppLanguages.InPickerOrder(["pt-BR", "ru-RU", "pt-PT", "nn-NO"]).Select(l => l.Code).ToList();
+
+        Assert.Equal(new[] { "pt", "nb", "en", "zh-Hans", "hi", "es" }, order.Take(6));
+        Assert.Equal(AppLanguages.Translations.Count, order.Count);
+        Assert.Equal(order.Count, order.Distinct().Count());
+        Assert.Equal(AppLanguages.Translations.Select(l => l.Code), AppLanguages.InPickerOrder([]).Select(l => l.Code));
+    }
+
+    [Fact]
+    public void Linux_locale_variables_become_language_tags()
+    {
+        var env = new Dictionary<string, string?>
+        {
+            ["LANGUAGE"] = "pt_BR:pt::en",
+            ["LC_ALL"] = null,
+            ["LC_MESSAGES"] = "sr_RS@latin",
+            ["LANG"] = "uk_UA.UTF-8",
+        };
+
+        Assert.Equal(new[] { "pt-BR", "pt", "en", "sr-Latn-RS", "uk-UA" }, AppLanguages.FromPosixEnvironment(n => env.GetValueOrDefault(n)));
+        Assert.Empty(AppLanguages.FromPosixEnvironment(n => n == "LANG" ? "C.UTF-8" : null));
+        Assert.Empty(AppLanguages.FromPosixEnvironment(_ => null));
     }
 
     [Fact]
