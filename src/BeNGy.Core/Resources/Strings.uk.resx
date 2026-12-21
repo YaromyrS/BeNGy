@@ -25,7 +25,7 @@
     <value>Номер задачі</value>
   </data>
   <data name="Palette_BranchTitle" xml:space="preserve">
-    <value>Назва гілки</value>
+    <value>Назва задачі</value>
   </data>
   <data name="Palette_TitlePlaceholder" xml:space="preserve">
     <value>Назва задачі</value>

@@ -25,7 +25,7 @@
     <value>Číslo tiketu</value>
   </data>
   <data name="Palette_BranchTitle" xml:space="preserve">
-    <value>Názov vetvy</value>
+    <value>Názov tiketu</value>
   </data>
   <data name="Palette_TitlePlaceholder" xml:space="preserve">
     <value>Názov tiketu</value>
