@@ -198,7 +198,7 @@
                             <Grid ColumnDefinitions="Auto,*,180" ColumnSpacing="10" HeightRequest="52">
                                 <Label Text="&#xE774;" FontFamily="Segoe Fluent Icons" VerticalOptions="Center" VerticalTextAlignment="Center" />
                                 <Label Grid.Column="1" Text="{x:Static res:Strings.Settings_Language}" VerticalOptions="Center" VerticalTextAlignment="Center" />
-                                <Picker Grid.Column="2" AutomationId="LanguagePicker"
+                                <Picker Grid.Column="2" x:Name="LanguagePicker" AutomationId="LanguagePicker"
                                     SemanticProperties.Description="{x:Static res:Strings.Settings_Language}"
                                     ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}"
                                     VerticalOptions="Center" />

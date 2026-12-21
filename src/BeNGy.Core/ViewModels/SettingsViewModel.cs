@@ -55,9 +55,10 @@ public partial class SettingsViewModel : BaseViewModel
         // Language: the saved choice, which may not be on screen yet. The
         // user's own languages come first, so nobody scrolls through 39.
         var savedLanguage = _preferences.Get(PreferenceKeys.Language, PreferenceKeys.LanguageDefault);
+        var (mine, others) = AppLanguages.InPickerGroups(AppLanguages.SystemLanguages);
         Languages = new ObservableCollection<LanguageOption>(
-            AppLanguages.InPickerOrder(AppLanguages.SystemLanguages)
-                .Prepend(new LanguageOption(string.Empty, Strings.Settings_LanguageSystem)));
+            [new LanguageOption(string.Empty, Strings.Settings_LanguageSystem), .. mine, .. others]);
+        OtherLanguagesStart = 1 + mine.Count;
         _selectedLanguage = Languages.FirstOrDefault(l => l.Code == savedLanguage) ?? Languages[0];
         _isLanguageRestartNeeded = _selectedLanguage.Code != AppLanguages.Active;
 
@@ -270,6 +271,13 @@ public partial class SettingsViewModel : BaseViewModel
 
     /// <summary>"System default" first, then every translation under its own name.</summary>
     public ObservableCollection<LanguageOption> Languages { get; }
+
+    /// <summary>
+    /// Index in <see cref="Languages"/> of the first language that is not one
+    /// of the system's: the pickers draw a separator above it. Equal to the
+    /// count when every translation is a system language.
+    /// </summary>
+    public int OtherLanguagesStart { get; }
 
     [ObservableProperty]
     private LanguageOption _selectedLanguage;

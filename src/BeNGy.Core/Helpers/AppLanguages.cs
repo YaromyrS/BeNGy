@@ -119,13 +119,24 @@ public static class AppLanguages
     /// </summary>
     public static IReadOnlyList<LanguageOption> InPickerOrder(IEnumerable<string> preferred)
     {
-        var first = new List<LanguageOption>();
+        var (mine, others) = InPickerGroups(preferred);
+        return [.. mine, .. others];
+    }
+
+    /// <summary>
+    /// <see cref="InPickerOrder"/> as its two groups, which the picker
+    /// separates with a line: the <paramref name="preferred"/> translations,
+    /// and the others.
+    /// </summary>
+    public static (IReadOnlyList<LanguageOption> Mine, IReadOnlyList<LanguageOption> Others) InPickerGroups(IEnumerable<string> preferred)
+    {
+        var mine = new List<LanguageOption>();
         foreach (var tag in preferred)
         {
-            if (Match(tag) is { } match && !first.Contains(match))
-                first.Add(match);
+            if (Match(tag) is { } match && !mine.Contains(match))
+                mine.Add(match);
         }
-        return [.. first, .. Translations.Except(first)];
+        return (mine, [.. Translations.Except(mine)]);
     }
 
     /// <summary>

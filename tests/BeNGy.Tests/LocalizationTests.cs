@@ -199,6 +199,7 @@ public class LocalizationTests
 
             Assert.Equal("", vm.Languages[0].Code);
             Assert.Equal(new[] { "uk", "de", "en", "zh-Hans", "hi" }, vm.Languages.Skip(1).Take(5).Select(l => l.Code));
+            Assert.Equal(4, vm.OtherLanguagesStart); // the line goes above 简体中文
             Assert.Equal(AppLanguages.Translations.OrderBy(l => l.Code), vm.Languages.Skip(1).OrderBy(l => l.Code));
             Assert.Equal("", vm.SelectedLanguage.Code);
             Assert.False(vm.IsLanguageRestartNeeded);
@@ -238,6 +239,35 @@ public class LocalizationTests
     public void A_system_language_matches_its_translation(string? tag, string? code)
     {
         Assert.Equal(code, AppLanguages.Match(tag)?.Code);
+    }
+
+    [Fact]
+    public void Without_system_languages_the_line_goes_under_system_default()
+    {
+        var preferences = Substitute.For<IPreferencesService>();
+        preferences.Get(PreferenceKeys.Language, PreferenceKeys.LanguageDefault).Returns("");
+        AppLanguages.SystemLanguages = ["ru-RU"];
+        try
+        {
+            var vm = CreateSettings(preferences);
+
+            Assert.Equal(1, vm.OtherLanguagesStart);
+            Assert.Equal("en", vm.Languages[1].Code);
+        }
+        finally
+        {
+            AppLanguages.SystemLanguages = [];
+        }
+    }
+
+    [Fact]
+    public void Picker_groups_are_the_preferred_languages_and_the_rest()
+    {
+        var (mine, others) = AppLanguages.InPickerGroups(["de-AT", "en-US", "de-DE"]);
+
+        Assert.Equal(new[] { "de", "en" }, mine.Select(l => l.Code));
+        Assert.Equal("zh-Hans", others[0].Code);
+        Assert.Equal(AppLanguages.Translations.Count, mine.Count + others.Count);
     }
 
     [Fact]

@@ -15,7 +15,22 @@ public partial class SettingsPage : ContentPage
         _viewModel = viewModel;
         _windowService = windowService;
         BindingContext = viewModel;
+#if WINDOWS
+        LanguagePicker.HandlerChanged += OnLanguagePickerHandlerChanged;
+#endif
     }
+
+#if WINDOWS
+    // A line between the system's languages and the others.
+    private void OnLanguagePickerHandlerChanged(object? sender, EventArgs e)
+    {
+        if (LanguagePicker.Handler?.PlatformView is Microsoft.UI.Xaml.Controls.ComboBox box
+            && _viewModel.OtherLanguagesStart < _viewModel.Languages.Count)
+        {
+            Platforms.Windows.LanguagePickerGroups.Attach(box, _viewModel.Languages[_viewModel.OtherLanguagesStart].ToString());
+        }
+    }
+#endif
 
     private async void OnCloseClicked(object sender, EventArgs e)
     {
