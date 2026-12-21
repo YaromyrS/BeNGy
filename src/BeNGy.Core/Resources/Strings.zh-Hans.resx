@@ -49,7 +49,7 @@
     <value>完成</value>
   </data>
   <data name="Settings_SectionBranchGeneration" xml:space="preserve">
-    <value>分支生成</value>
+    <value>生成分支名</value>
   </data>
   <data name="Settings_DefaultPrefix" xml:space="preserve">
     <value>默认前缀</value>

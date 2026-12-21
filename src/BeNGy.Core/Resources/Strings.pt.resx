@@ -154,7 +154,7 @@
     <value>Muito lento</value>
   </data>
   <data name="Delay_ClosesInstantly" xml:space="preserve">
-    <value>A janela fecha na hora</value>
+    <value>A janela fecha imediatamente</value>
   </data>
   <data name="Delay_ClosesAfter" xml:space="preserve">
     <value>A janela fecha após {0} ms</value>

@@ -127,7 +127,7 @@
     <value>Iniciar minimizado en la bandeja</value>
   </data>
   <data name="Settings_StartAtLogin" xml:space="preserve">
-    <value>Iniciar al iniciar sesión</value>
+    <value>Abrir al iniciar sesión</value>
   </data>
   <data name="Settings_SectionBehavior" xml:space="preserve">
     <value>Comportamiento</value>

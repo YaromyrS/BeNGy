@@ -121,7 +121,7 @@
     <value>Запуск</value>
   </data>
   <data name="Settings_StartWithWindows" xml:space="preserve">
-    <value>Запускати разом з Windows</value>
+    <value>Запускати разом із Windows</value>
   </data>
   <data name="Settings_StartMinimized" xml:space="preserve">
     <value>Запускати згорнутим у трей</value>
