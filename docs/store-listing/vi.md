@@ -10,7 +10,7 @@ Each block is pasted as is: one line per paragraph, an empty line between paragr
 ## Short description
 
 ```text
-Tên nhánh git chỉ cách một phím tắt. Nhấn Ctrl+Shift+B trong bất kỳ ứng dụng nào, nhập số ticket và tiêu đề, rồi sao chép một tên nhánh mà git sẽ chấp nhận.
+Tên nhánh git chỉ cách một phím tắt. Nhấn Ctrl+Shift+B trong bất kỳ ứng dụng nào, nhập mã ticket và tiêu đề, rồi sao chép một tên nhánh mà git sẽ chấp nhận.
 ```
 
 ## Description
@@ -18,7 +18,7 @@ Tên nhánh git chỉ cách một phím tắt. Nhấn Ctrl+Shift+B trong bất k
 ```text
 BeNGy là một ứng dụng Windows nhỏ nằm trong khay hệ thống, dành cho lập trình viên tạo một nhánh git cho mỗi ticket.
 
-Nhấn Ctrl+Shift+B trong bất kỳ ứng dụng nào. BeNGy mở ra với con trỏ ở ô ticket. Chọn tiền tố, nhập số ticket và tiêu đề như một câu bình thường, tên nhánh sẽ hình thành ngay khi bạn gõ: feature/PROJ-1234_add-user-login. Nhấn Enter để sao chép và đóng BeNGy, rồi dán vào nơi bạn tạo nhánh.
+Nhấn Ctrl+Shift+B trong bất kỳ ứng dụng nào. BeNGy mở ra với con trỏ ở ô ticket. Chọn tiền tố, nhập mã ticket và tiêu đề như một câu bình thường, tên nhánh sẽ hình thành ngay khi bạn gõ: feature/PROJ-1234_add-user-login. Nhấn Enter để sao chép và đóng BeNGy, rồi dán vào nơi bạn tạo nhánh.
 
 Tên được kiểm tra theo quy tắc của git ngay khi bạn gõ. Nếu git sẽ từ chối tên đó, BeNGy chỉ ra những ký tự gây lỗi.
 
@@ -47,7 +47,7 @@ BeNGy giờ đã có 39 ngôn ngữ. Ứng dụng dùng ngôn ngữ của Window
 ## Product features
 
 1. Mở từ bất kỳ ứng dụng nào bằng phím tắt toàn cục (mặc định Ctrl+Shift+B, đổi được trong Cài đặt)
-2. Tạo tên nhánh ngay khi bạn gõ: tiền tố, số ticket và tiêu đề
+2. Tạo tên nhánh ngay khi bạn gõ: tiền tố, mã ticket và tiêu đề
 3. Kiểm tra tên theo quy tắc của git và chỉ ra các ký tự git sẽ từ chối
 4. Tiền tố feature, bugfix, hotfix, release và task, cùng tiền tố của riêng bạn
 5. Định dạng tiêu đề: kebab-case, snake_case hoặc PascalCase
@@ -75,7 +75,7 @@ In [store-screenshots/vi/](../store-screenshots/vi/), the app in this language, 
 | File | Caption |
 |---|---|
 | `1-desktop-light.png` | Nhấn Ctrl+Shift+B trong bất kỳ ứng dụng nào, BeNGy sẽ mở ở phía trên màn hình. |
-| `2-branch-name-dark.png` | Nhập số ticket và tiêu đề. Tên nhánh hình thành ngay khi bạn gõ; Enter để sao chép. |
+| `2-branch-name-dark.png` | Nhập mã ticket và tiêu đề. Tên nhánh hình thành ngay khi bạn gõ; Enter để sao chép. |
 | `3-git-rules-light.png` | Kiểm tra theo quy tắc của git: BeNGy chỉ ra các ký tự git sẽ từ chối. |
 | `4-settings-dark.png` | Chọn tiền tố, định dạng tiêu đề, dấu phân cách, phím tắt và chủ đề. |
 | `5-settings-light.png` | Ngôn ngữ, chủ đề sáng hoặc tối, và Khởi động cùng Windows. |

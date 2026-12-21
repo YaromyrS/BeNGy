@@ -10,22 +10,22 @@ Each block is pasted as is: one line per paragraph, an empty line between paragr
 ## Short description
 
 ```text
-Git dal adları, bir kısayol uzağınızda. Herhangi bir uygulamada Ctrl+Shift+B tuşlarına basın, talep numarasını ve başlığı yazın, git’in kabul edeceği bir dal adını kopyalayın.
+Git dal adları, bir kısayol uzağınızda. Herhangi bir uygulamada Ctrl+Shift+B tuşlarına basın, ticket numarasını ve başlığı yazın, git’in kabul edeceği bir dal adını kopyalayın.
 ```
 
 ## Description
 
 ```text
-BeNGy, her talep için ayrı bir git dalı açan geliştiriciler için Windows bildirim alanında duran küçük bir uygulamadır.
+BeNGy, her ticket için ayrı bir git dalı açan geliştiriciler için Windows bildirim alanında duran küçük bir uygulamadır.
 
-Herhangi bir uygulamada Ctrl+Shift+B tuşlarına basın. BeNGy, imleç talep alanındayken açılır. Bir ön ek seçin, talep numarasını ve başlığı normal bir cümle gibi yazın; dal adı siz yazdıkça oluşur: feature/PROJ-1234_add-user-login. Kopyalayıp BeNGy’yi kapatmak için Enter’a basın, sonra adı dalı oluşturduğunuz yere yapıştırın.
+Herhangi bir uygulamada Ctrl+Shift+B tuşlarına basın. BeNGy, imleç ticket alanındayken açılır. Bir önek seçin, ticket numarasını ve başlığı normal bir cümle gibi yazın; dal adı siz yazdıkça oluşur: feature/PROJ-1234_add-user-login. Kopyalayıp BeNGy’yi kapatmak için Enter’a basın, sonra adı dalı oluşturduğunuz yere yapıştırın.
 
 Ad, siz yazarken git’in kurallarına göre denetlenir. git adı reddedecekse BeNGy sorun çıkaran karakterleri gösterir.
 
 Adları ekibinizin kurallarına uydurun:
-• Ön ekler: feature, bugfix, hotfix, release ve task hazır gelir. Kendi ön eklerinizi ekleyin, kullanmadıklarınızı kaldırın.
+• Önekler: feature, bugfix, hotfix, release ve task hazır gelir. Kendi öneklerinizi ekleyin, kullanmadıklarınızı kaldırın.
 • Başlık biçimi: kebab-case, snake_case veya PascalCase.
-• Ön ek, talep ve başlık arasındaki ayırıcılar: / _ - veya .
+• Önek, ticket ve başlık arasındaki ayırıcılar: / _ - veya .
 
 BeNGy bildirim alanında sessizce bekler ve aynı anda yalnızca bir örneği çalışır. Oturum açar açmaz hazır olması için “Windows ile başlat” seçeneğini açın. Açık veya koyu temanıza ve Windows vurgu renginize uyar; Ayarlar’da başka bir kısayol kaydedebilirsiniz.
 
@@ -47,9 +47,9 @@ Düzeltildi: Microsoft Store sürümü ile yükleyici sürümünün ikisinde de 
 ## Product features
 
 1. Genel bir kısayolla herhangi bir uygulamadan açılır (varsayılan Ctrl+Shift+B, Ayarlar’dan değiştirilebilir)
-2. Dal adını siz yazdıkça oluşturur: ön ek, talep numarası ve başlık
+2. Dal adını siz yazdıkça oluşturur: önek, ticket numarası ve başlık
 3. Adı git’in kurallarına göre denetler ve git’in reddedeceği karakterleri gösterir
-4. feature, bugfix, hotfix, release ve task ön ekleri ile kendi ön ekleriniz
+4. feature, bugfix, hotfix, release ve task önekleri ile kendi önekleriniz
 5. Başlık biçimleri: kebab-case, snake_case veya PascalCase
 6. Ayırıcıyı seçin: / _ - veya .
 7. Enter kopyalayıp kapatır, Ctrl+C kopyalar ve BeNGy’yi açık tutar, Esc kopyalamadan kapatır
@@ -64,7 +64,7 @@ Düzeltildi: Microsoft Store sürümü ile yükleyici sürümünün ikisinde de 
 2. dal adı oluşturucu
 3. git
 4. geliştirici araçları
-5. jira talebi
+5. jira ticket
 6. kısayol tuşu
 7. pano
 
@@ -75,7 +75,7 @@ In [store-screenshots/tr/](../store-screenshots/tr/), the app in this language, 
 | File | Caption |
 |---|---|
 | `1-desktop-light.png` | Herhangi bir uygulamada Ctrl+Shift+B tuşlarına basın, BeNGy ekranın üst kısmında açılır. |
-| `2-branch-name-dark.png` | Talep numarasını ve başlığı yazın. Dal adı siz yazdıkça oluşur; Enter kopyalar. |
+| `2-branch-name-dark.png` | Ticket numarasını ve başlığı yazın. Dal adı siz yazdıkça oluşur; Enter kopyalar. |
 | `3-git-rules-light.png` | git kurallarına göre denetim: BeNGy, git’in reddedeceği karakterleri gösterir. |
-| `4-settings-dark.png` | Ön ekleri, başlık biçimini, ayırıcıları, kısayolu ve temayı seçin. |
+| `4-settings-dark.png` | Önekleri, başlık biçimini, ayırıcıları, kısayolu ve temayı seçin. |
 | `5-settings-light.png` | Dil, açık veya koyu tema ve Windows ile başlat. |

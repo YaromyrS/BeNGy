@@ -18,14 +18,14 @@ Názvy větví gitu na jednu klávesovou zkratku. V libovolné aplikaci stiskně
 ```text
 BeNGy je malá aplikace pro Windows v oznamovací oblasti pro vývojáře, kteří pro každý tiket zakládají vlastní větev v gitu.
 
-V libovolné aplikaci stiskněte Ctrl+Shift+B. BeNGy se otevře s kurzorem v poli tiketu. Vyberte předponu, napište číslo tiketu a název běžnou větou a název větve se skládá už během psaní: feature/PROJ-1234_add-user-login. Stisknutím Enter ho zkopírujete a BeNGy se zavře; pak ho vložte tam, kde větev zakládáte.
+V libovolné aplikaci stiskněte Ctrl+Shift+B. BeNGy se otevře s kurzorem v poli tiketu. Vyberte prefix, napište číslo tiketu a název běžnou větou a název větve se skládá už během psaní: feature/PROJ-1234_add-user-login. Stisknutím Enter ho zkopírujete a BeNGy se zavře; pak ho vložte tam, kde větev zakládáte.
 
 Název se už během psaní kontroluje podle pravidel gitu. Pokud by ho git odmítl, BeNGy ukáže, které znaky jsou problém.
 
 Přizpůsobte názvy zvyklostem svého týmu:
-• Předpony: feature, bugfix, hotfix, release a task jsou připravené. Přidejte vlastní a odeberte ty, které nepoužíváte.
+• Prefixy: feature, bugfix, hotfix, release a task jsou připravené. Přidejte vlastní a odeberte ty, které nepoužíváte.
 • Formát názvu: kebab-case, snake_case nebo PascalCase.
-• Oddělovače mezi předponou, tiketem a názvem: / _ - nebo .
+• Oddělovače mezi prefixem, tiketem a názvem: / _ - nebo .
 
 BeNGy tiše čeká v oznamovací oblasti a vždy běží jen jedna instance. Zapněte „Spouštět se systémem Windows“ a bude připravená hned po přihlášení. Řídí se světlým nebo tmavým motivem a barvou zvýraznění Windows a v Nastavení můžete nahrát jinou zkratku.
 
@@ -47,9 +47,9 @@ Opraveno: když měla verze z Microsoft Storu i verze z instalátoru zapnuté �
 ## Product features
 
 1. Otevře se z libovolné aplikace globální zkratkou (výchozí Ctrl+Shift+B, změníte ji v Nastavení)
-2. Skládá název větve už během psaní: předpona, číslo tiketu a název
+2. Skládá název větve už během psaní: prefix, číslo tiketu a název
 3. Kontroluje název podle pravidel gitu a ukazuje znaky, které by git odmítl
-4. Předpony feature, bugfix, hotfix, release a task a k tomu vaše vlastní
+4. Prefixy feature, bugfix, hotfix, release a task a k tomu vaše vlastní
 5. Formáty názvu: kebab-case, snake_case nebo PascalCase
 6. Volba oddělovačů: / _ - nebo .
 7. Enter zkopíruje a zavře, Ctrl+C zkopíruje a nechá BeNGy otevřenou, Esc zavře bez kopírování
@@ -77,5 +77,5 @@ In [store-screenshots/cs/](../store-screenshots/cs/), the app in this language, 
 | `1-desktop-light.png` | V libovolné aplikaci stiskněte Ctrl+Shift+B a BeNGy se otevře v horní části obrazovky. |
 | `2-branch-name-dark.png` | Napište číslo tiketu a název. Název větve se skládá během psaní; Enter ho zkopíruje. |
 | `3-git-rules-light.png` | Kontrola podle pravidel gitu: BeNGy ukáže znaky, které by git odmítl. |
-| `4-settings-dark.png` | Vyberte předpony, formát názvu, oddělovače, zkratku a motiv. |
+| `4-settings-dark.png` | Vyberte prefixy, formát názvu, oddělovače, zkratku a motiv. |
 | `5-settings-light.png` | Jazyk, světlý nebo tmavý motiv a spouštění se systémem Windows. |

@@ -10,15 +10,15 @@ Each block is pasted as is: one line per paragraph, an empty line between paragr
 ## Short description
 
 ```text
-Git-grennavne, én genvej væk. Tryk på Ctrl+Shift+B i en hvilken som helst app, skriv et sagsnummer og en titel, og kopiér et grennavn, som git accepterer.
+Git-branchnavne, én genvej væk. Tryk på Ctrl+Shift+B i en hvilken som helst app, skriv et sagsnummer og en titel, og kopiér et branchnavn, som git accepterer.
 ```
 
 ## Description
 
 ```text
-BeNGy er en lille Windows-app i meddelelsesområdet til udviklere, der opretter en git-gren for hver sag.
+BeNGy er en lille Windows-app i meddelelsesområdet til udviklere, der opretter en git-branch for hver sag.
 
-Tryk på Ctrl+Shift+B i en hvilken som helst app. BeNGy åbner med markøren i sagsfeltet. Vælg et præfiks, skriv sagsnummeret og en titel som en almindelig sætning, så bliver grennavnet bygget, mens du skriver: feature/PROJ-1234_add-user-login. Tryk på Enter for at kopiere det og lukke BeNGy, og indsæt det, hvor du opretter grenen.
+Tryk på Ctrl+Shift+B i en hvilken som helst app. BeNGy åbner med markøren i sagsfeltet. Vælg et præfiks, skriv sagsnummeret og en titel som en almindelig sætning, så bliver branchnavnet bygget, mens du skriver: feature/PROJ-1234_add-user-login. Tryk på Enter for at kopiere det og lukke BeNGy, og indsæt det, hvor du opretter branchen.
 
 Navnet kontrolleres efter gits regler, mens du skriver. Hvis git ville afvise det, viser BeNGy, hvilke tegn der er problemet.
 
@@ -39,7 +39,7 @@ BeNGy er gratis og open source: https://github.com/YaromyrS/BeNGy
 ## What's new in this version
 
 ```text
-BeNGy taler nu 39 sprog. Den bruger Windows' sprog. Vil du vælge et andet, så åbn Indstillinger > Udseende > Sprog, og genstart BeNGy; sprogene i din Windows står øverst på listen. På arabisk, hebraisk, persisk og urdu er vinduet opbygget fra højre mod venstre. Grennavne er de samme på alle sprog.
+BeNGy taler nu 39 sprog. Den bruger Windows' sprog. Vil du vælge et andet, så åbn Indstillinger > Udseende > Sprog, og genstart BeNGy; sprogene i din Windows står øverst på listen. På arabisk, hebraisk, persisk og urdu er vinduet opbygget fra højre mod venstre. Branchnavne er de samme på alle sprog.
 
 Rettet: Hvis både versionen fra Microsoft Store og versionen fra installationsprogrammet havde »Start med Windows« slået til, åbnede BeNGy-vinduet, hver gang du loggede på. Det sker ikke længere.
 ```
@@ -47,7 +47,7 @@ Rettet: Hvis både versionen fra Microsoft Store og versionen fra installationsp
 ## Product features
 
 1. Åbner fra en hvilken som helst app med en global genvej (Ctrl+Shift+B som standard, kan ændres under Indstillinger)
-2. Bygger grennavnet, mens du skriver: præfiks, sagsnummer og titel
+2. Bygger branchnavnet, mens du skriver: præfiks, sagsnummer og titel
 3. Kontrollerer navnet efter gits regler og peger på de tegn, git ville afvise
 4. Præfikserne feature, bugfix, hotfix, release og task samt dine egne
 5. Titelformater: kebab-case, snake_case eller PascalCase
@@ -60,8 +60,8 @@ Rettet: Hvis både versionen fra Microsoft Store og versionen fra installationsp
 
 ## Search terms
 
-1. git grennavn
-2. grennavnsgenerator
+1. git branchnavn
+2. branchnavnsgenerator
 3. git
 4. udviklerværktøjer
 5. jira sag
@@ -75,7 +75,7 @@ In [store-screenshots/da/](../store-screenshots/da/), the app in this language, 
 | File | Caption |
 |---|---|
 | `1-desktop-light.png` | Tryk på Ctrl+Shift+B i en hvilken som helst app, så åbner BeNGy øverst på skærmen. |
-| `2-branch-name-dark.png` | Skriv et sagsnummer og en titel. Grennavnet bygges, mens du skriver; Enter kopierer det. |
+| `2-branch-name-dark.png` | Skriv et sagsnummer og en titel. Branchnavnet bygges, mens du skriver; Enter kopierer det. |
 | `3-git-rules-light.png` | Kontrolleret efter gits regler: BeNGy viser de tegn, git ville afvise. |
 | `4-settings-dark.png` | Vælg præfikser, titelformat, skilletegn, genvej og tema. |
 | `5-settings-light.png` | Sprog, lyst eller mørkt tema og Start med Windows. |

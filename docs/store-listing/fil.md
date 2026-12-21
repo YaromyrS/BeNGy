@@ -10,7 +10,7 @@ Each block is pasted as is: one line per paragraph, an empty line between paragr
 ## Short description
 
 ```text
-Mga pangalan ng git branch, isang hotkey lang ang layo. Pindutin ang Ctrl+Shift+B sa kahit anong app, i-type ang ticket number at pamagat, at kopyahin ang branch name na tatanggapin ng git.
+Mga pangalan ng git branch, isang hotkey lang ang layo. Pindutin ang Ctrl+Shift+B sa kahit anong app, i-type ang numero ng ticket at pamagat, at kopyahin ang pangalan ng branch na tatanggapin ng git.
 ```
 
 ## Description
@@ -18,7 +18,7 @@ Mga pangalan ng git branch, isang hotkey lang ang layo. Pindutin ang Ctrl+Shift+
 ```text
 Ang BeNGy ay maliit na Windows app sa system tray para sa mga developer na gumagawa ng git branch para sa bawat ticket.
 
-Pindutin ang Ctrl+Shift+B sa kahit anong app. Magbubukas ang BeNGy na nasa ticket field na ang cursor. Pumili ng prefix, i-type ang ticket number at pamagat na parang karaniwang pangungusap, at mabubuo ang branch name habang nagta-type ka: feature/PROJ-1234_add-user-login. Pindutin ang Enter para kopyahin ito at isara ang BeNGy, saka i-paste kung saan mo ginagawa ang branch.
+Pindutin ang Ctrl+Shift+B sa kahit anong app. Magbubukas ang BeNGy na nasa ticket field na ang cursor. Pumili ng prefix, i-type ang numero ng ticket at pamagat na parang karaniwang pangungusap, at mabubuo ang pangalan ng branch habang nagta-type ka: feature/PROJ-1234_add-user-login. Pindutin ang Enter para kopyahin ito at isara ang BeNGy, saka i-paste kung saan mo ginagawa ang branch.
 
 Sinusuri ang pangalan ayon sa mga patakaran ng git habang nagta-type ka. Kung tatanggihan ito ng git, sasabihin ng BeNGy kung aling mga character ang problema.
 
@@ -39,7 +39,7 @@ Libre at open source ang BeNGy: https://github.com/YaromyrS/BeNGy
 ## What's new in this version
 
 ```text
-Available na ang BeNGy sa 39 na wika. Ginagamit nito ang wika ng Windows. Para pumili ng iba, pumunta sa Mga Setting > Hitsura > Wika at i-restart ang BeNGy; nasa itaas ng listahan ang mga wika ng Windows mo. Sa Arabic, Hebrew, Persian at Urdu, mula kanan pakaliwa ang ayos ng window. Pareho pa rin ang mga branch name sa bawat wika.
+Available na ang BeNGy sa 39 na wika. Ginagamit nito ang wika ng Windows. Para pumili ng iba, pumunta sa Mga Setting > Hitsura > Wika at i-restart ang BeNGy; nasa itaas ng listahan ang mga wika ng Windows mo. Sa Arabic, Hebrew, Persian at Urdu, mula kanan pakaliwa ang ayos ng window. Pareho pa rin ang mga pangalan ng branch sa bawat wika.
 
 Naayos: kapag parehong naka-on ang “Magsimula kasabay ng Windows” sa bersiyon mula sa Microsoft Store at sa bersiyon mula sa installer, bumubukas ang window ng BeNGy tuwing magsa-sign in ka. Hindi na ito nangyayari.
 ```
@@ -47,7 +47,7 @@ Naayos: kapag parehong naka-on ang “Magsimula kasabay ng Windows” sa bersiyo
 ## Product features
 
 1. Bumubukas mula sa kahit anong app gamit ang global shortcut (Ctrl+Shift+B bilang default, mababago sa Mga Setting)
-2. Binubuo ang branch name habang nagta-type ka: prefix, ticket number at pamagat
+2. Binubuo ang pangalan ng branch habang nagta-type ka: prefix, numero ng ticket at pamagat
 3. Sinusuri ang pangalan ayon sa mga patakaran ng git at itinuturo ang mga character na tatanggihan ng git
 4. Mga prefix na feature, bugfix, hotfix, release at task, pati ang sarili mong mga prefix
 5. Mga format ng pamagat: kebab-case, snake_case o PascalCase
@@ -60,8 +60,8 @@ Naayos: kapag parehong naka-on ang “Magsimula kasabay ng Windows” sa bersiyo
 
 ## Search terms
 
-1. git branch name
-2. branch name generator
+1. git pangalan ng branch
+2. pangalan ng branch generator
 3. git
 4. developer tools
 5. jira ticket
@@ -75,7 +75,7 @@ In [store-screenshots/fil/](../store-screenshots/fil/), the app in this language
 | File | Caption |
 |---|---|
 | `1-desktop-light.png` | Pindutin ang Ctrl+Shift+B sa kahit anong app at magbubukas ang BeNGy sa itaas ng screen mo. |
-| `2-branch-name-dark.png` | I-type ang ticket number at pamagat. Nabubuo ang branch name habang nagta-type ka; kinokopya ito ng Enter. |
+| `2-branch-name-dark.png` | I-type ang numero ng ticket at pamagat. Nabubuo ang pangalan ng branch habang nagta-type ka; kinokopya ito ng Enter. |
 | `3-git-rules-light.png` | Sinuri ayon sa mga patakaran ng git: itinuturo ng BeNGy ang mga character na tatanggihan ng git. |
 | `4-settings-dark.png` | Piliin ang mga prefix, format ng pamagat, separator, shortcut at theme. |
 | `5-settings-light.png` | Wika, light o dark theme, at Magsimula kasabay ng Windows. |
