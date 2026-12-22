@@ -18,6 +18,10 @@ public partial class MainPage : ContentPage
 		// Tab from Ticket → Title via Return key (NFR11)
 		TicketEntry.Completed += (_, _) => TitleEntry.Focus();
 
+#if WINDOWS
+		Loaded += (_, _) => AttachToWindow();
+#endif
+
 		// The palette hugs its content: whenever the form's measured height
 		// changes (validation warning appears, wraps to more lines, or goes
 		// away), fit the window to it.
@@ -112,26 +116,14 @@ public partial class MainPage : ContentPage
 		_viewModel.RefreshFromPreferences();
 		_ = ApplySurfaceAfterRenderAsync();
 
-#if WINDOWS
-		// The preview is tap-to-copy — advertise it with a hand cursor.
-		if (PreviewLabel.Handler?.PlatformView is Microsoft.UI.Xaml.UIElement previewNative)
-			Platforms.Windows.FluentHandlers.SetHandCursor(previewNative);
-#endif
-
 		// Auto-focus ticket field when window appears (NFR12)
 		Dispatcher.Dispatch(() =>
 		{
 			TicketEntry.Focus();
 		});
 
-		// Register window-level Escape key handler (Story 4.4)
 #if WINDOWS
-		var mauiWindow = Window?.Handler?.PlatformView as Microsoft.UI.Xaml.Window;
-		if (mauiWindow?.Content != null)
-		{
-			mauiWindow.Content.KeyDown += OnWindowKeyDown;
-			mauiWindow.Content.PreviewKeyDown += OnWindowPreviewKeyDown;
-		}
+		AttachToWindow();
 #endif
 	}
 
@@ -140,18 +132,43 @@ public partial class MainPage : ContentPage
 		base.OnDisappearing();
 		_isCurrentPage = false;
 
-		// Unregister Escape key handler to avoid leaks
 #if WINDOWS
-		var mauiWindow = Window?.Handler?.PlatformView as Microsoft.UI.Xaml.Window;
-		if (mauiWindow?.Content != null)
+		// Settings has the window's keys while it is open.
+		if (_keySource is not null)
 		{
-			mauiWindow.Content.KeyDown -= OnWindowKeyDown;
-			mauiWindow.Content.PreviewKeyDown -= OnWindowPreviewKeyDown;
+			_keySource.KeyDown -= OnWindowKeyDown;
+			_keySource.PreviewKeyDown -= OnWindowPreviewKeyDown;
+			_keySource = null;
 		}
 #endif
 	}
 
 #if WINDOWS
+	/// <summary>What the window's key handlers are attached to; null while they aren't.</summary>
+	private Microsoft.UI.Xaml.UIElement? _keySource;
+
+	/// <summary>
+	/// The parts of appearing that need the native window: its keys (Escape,
+	/// Ctrl+C) and the hand cursor over the preview. OnAppearing calls this, and so
+	/// does Loaded, because the first OnAppearing after a launch comes before the
+	/// native window exists. With OnAppearing alone, Escape and Ctrl+C did nothing
+	/// until a visit to Settings made this page appear a second time.
+	/// </summary>
+	private void AttachToWindow()
+	{
+		// The preview is tap-to-copy — advertise it with a hand cursor.
+		if (PreviewLabel.Handler?.PlatformView is Microsoft.UI.Xaml.UIElement previewNative)
+			Platforms.Windows.FluentHandlers.SetHandCursor(previewNative);
+
+		if (_keySource is not null || !_isCurrentPage
+			|| Window?.Handler?.PlatformView is not Microsoft.UI.Xaml.Window { Content: { } content })
+			return;
+
+		content.KeyDown += OnWindowKeyDown;
+		content.PreviewKeyDown += OnWindowPreviewKeyDown;
+		_keySource = content;
+	}
+
 	/// <summary>
 	/// Window-level Escape key handler (Story 4.4).
 	/// Dismisses without copying, regardless of which element has focus.
