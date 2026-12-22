@@ -4,6 +4,10 @@ All notable changes to BeNGy will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Windows on Arm**: Setup, MSI, portable and Microsoft Store builds that run natively on Arm PCs (Snapdragon X, Surface Pro) instead of under x64 emulation.
+
 ### Fixed
 
 - **Escape and Ctrl+C work right after BeNGy starts**: Until Settings had been opened once, Escape didn't close the window and Ctrl+C didn't copy the branch name.

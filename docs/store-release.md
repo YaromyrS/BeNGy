@@ -4,11 +4,14 @@ BeNGy ships two ways from the same code:
 
 | Channel | Artifact | Packaging |
 |---|---|---|
-| Website / GitHub Releases | `BeNGy-Setup-x64.exe`, `BeNGy-x64.msi`, `BeNGy-x64-portable.zip` | unpackaged |
-| Microsoft Store | `BeNGy_<version>.0_x64.msix` | MSIX (packaged) |
+| Website / GitHub Releases | `BeNGy-Setup-<arch>.exe`, `BeNGy-<arch>.msi`, `BeNGy-<arch>-portable.zip` | unpackaged |
+| Microsoft Store | `BeNGy_<version>.0.msixbundle` | MSIX (packaged), x64 and arm64 in one file |
+
+`<arch>` is `x64` or `arm64` (Windows on Arm).
 
 `powershell -File tools\packaging\build-release.ps1 -Msix` builds all of them into
-`artifacts\<version>\`, plus `SHA256SUMS.txt`. The version is
+`artifacts\<version>\`, plus `SHA256SUMS.txt`. It empties that folder first: to try
+the build of a version that is already out, add `-OutDir artifacts\trial`. The version is
 `ApplicationDisplayVersion` in `src\BeNGy\BeNGy.csproj`. Keep `ApplicationVersion`
 at `0`: it becomes the fourth part of the MSIX version, and the Store rejects a
 non-zero fourth part.
@@ -18,8 +21,11 @@ non-zero fourth part.
 1. Bump `ApplicationDisplayVersion`, update `CHANGELOG.md`, merge to `main`, tag `vX.Y.Z`.
 2. Build: `powershell -File tools\packaging\build-release.ps1`.
 3. Test: `powershell -File tools\packaging\test-installers-sandbox.ps1` installs,
-   runs and uninstalls all three in Windows Sandbox.
-4. `gh release create vX.Y.Z artifacts\X.Y.Z\BeNGy-Setup-x64.exe artifacts\X.Y.Z\BeNGy-x64.msi artifacts\X.Y.Z\BeNGy-x64-portable.zip artifacts\X.Y.Z\SHA256SUMS.txt --notes-file <notes>`
+   runs and uninstalls the three x64 downloads in Windows Sandbox. The arm64 ones
+   can't run there: the "Windows on Arm" workflow installs the MSI and runs the UI
+   tests on GitHub's Arm machines, so wait until it is green for the release commit.
+4. `gh release create vX.Y.Z (Get-ChildItem artifacts\X.Y.Z -File | Where-Object Extension -notin '.msix', '.msixbundle').FullName --notes-file <notes>`
+   (PowerShell): both architectures and `SHA256SUMS.txt`, without the Store packages.
 
 The website links to `releases/latest/download/<file name>`, so keep the file
 names exactly as the script produces them.
@@ -90,7 +96,7 @@ The steps below are how it got there.
 1. Build and test as above (`build-release.ps1 -Msix`, `test-msix-sandbox.ps1`,
    `test-wack-sandbox.ps1`).
 2. In Partner Center, open BeNGy and start an **update** submission.
-3. **Packages:** upload the new `.msix`. Partner Center reads the listing
+3. **Packages:** upload the new `.msixbundle`. Partner Center reads the listing
    languages from the manifest's `<Resources>` (all 39 interface languages).
 4. **Store listings:** one per language. English is in
    [store-listing.md](store-listing.md), the others in

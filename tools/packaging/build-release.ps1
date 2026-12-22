@@ -10,10 +10,12 @@
       BeNGy-<arch>.msi             per-user MSI, %LocalAppData%\Programs\BeNGy
       BeNGy-<arch>-portable.zip    the app folder; run BeNGy.exe from anywhere
       SHA256SUMS.txt
-    With -Msix, also the Microsoft Store uploads:
-      BeNGy_<version>.0_<arch>.msix   unsigned; Partner Center re-signs them.
-      Needs the Partner Center identity in Package.appxmanifest first
-      (docs/store-release.md).
+    With -Msix, also the Microsoft Store upload:
+      BeNGy_<version>.0.msixbundle    both packages in one, unsigned; Partner
+                                      Center re-signs it. Needs the Partner
+                                      Center identity in Package.appxmanifest
+                                      first (docs/store-release.md).
+      BeNGy_<version>.0_<arch>.msix   what is in it, for the sandbox tests
 
     The version comes from ApplicationDisplayVersion in src\BeNGy\BeNGy.csproj.
     Installers are not code-signed: SmartScreen warns on first run.
@@ -142,11 +144,26 @@ foreach ($cpu in $Arch) {
     }
 }
 
+if ($Msix -and $Arch.Count -gt 1) {
+    # One bundle rather than two uploads: for two packages of the same version
+    # the Store ranks x64 above arm64 and doesn't say what an Arm PC, which can
+    # run both, gets. From a bundle Windows installs the native one.
+    $makeappx = Get-ChildItem "$env:USERPROFILE\.nuget\packages\microsoft.windows.sdk.buildtools\*\bin\*\x64\makeappx.exe" |
+        Sort-Object FullName | Select-Object -Last 1
+    if (-not $makeappx) { throw 'makeappx.exe not found in the NuGet cache (microsoft.windows.sdk.buildtools).' }
+    $content = Join-Path $out 'bundle'
+    New-Item -ItemType Directory $content | Out-Null
+    Copy-Item (Join-Path $out "BeNGy_$version.0_*.msix") $content
+    Invoke-Step 'MSIX bundle (Store upload, unsigned)' {
+        & $makeappx.FullName bundle /d $content /p (Join-Path $out "BeNGy_$version.0.msixbundle") /bv "$version.0" /o | Select-Object -Last 1
+    }
+}
+
 Write-Host '== Checksums'
-$files = Get-ChildItem $out -File | Where-Object { $_.Extension -in '.exe', '.msi', '.zip', '.msix' }
+$files = Get-ChildItem $out -File | Where-Object { $_.Extension -in '.exe', '.msi', '.zip', '.msix', '.msixbundle' }
 # SHA256SUMS.txt ships with the GitHub release, so it lists the website
-# downloads only; the unsigned .msix files go to Partner Center, not to users.
-$files | Where-Object { $_.Extension -ne '.msix' } |
+# downloads only; the unsigned packages go to Partner Center, not to users.
+$files | Where-Object { $_.Extension -notin '.msix', '.msixbundle' } |
     ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
     Set-Content -Encoding ascii (Join-Path $out 'SHA256SUMS.txt')
 

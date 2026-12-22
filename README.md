@@ -74,7 +74,8 @@ powershell -File tools\packaging\build-release.ps1 -Msix  # ...plus the Microsof
 It publishes a self-contained, ReadyToRun folder build of the app and wraps it
 into `BeNGy-Setup-x64.exe` (WiX bundle), `BeNGy-x64.msi` (per-user, installs to
 `%LocalAppData%\Programs\BeNGy`, no admin prompt) and `BeNGy-x64-portable.zip`,
-all under `artifacts\<version>\`. The installers use the WiX Toolset 5 MSBuild
+then does the same for Windows on Arm (`arm64` in the names), all under
+`artifacts\<version>\`. `-Arch x64` builds only one of them. The installers use the WiX Toolset 5 MSBuild
 SDK (`installer\`), which NuGet restores. Nothing needs to be installed first.
 
 The Store build is the same app packaged as MSIX. The release process and the

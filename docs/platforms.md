@@ -9,7 +9,7 @@ the long list, with what each one would take and what is already done.
 
 - **`src/BeNGy.Core`** (plain `net8.0`, no operating system in the target):
   branch naming, git validation, settings keys, view models, and the
-  translated strings in ten languages. Every .NET front end references it.
+  translated strings in 39 languages. Every .NET front end references it.
 - **Front ends** are native to their platform and stay thin: windows, tray or
   menu bar, global hotkey, start at sign-in, clipboard.
 - Front ends that can't run .NET (JavaScript/TypeScript, Kotlin) need a port of
@@ -22,7 +22,7 @@ the long list, with what each one would take and what is already done.
 | Platform | What it takes | Status |
 |---|---|---|
 | Windows 10 2004+ / 11, x64 | WinUI 3 through .NET MAUI (`src/BeNGy`) | Shipped |
-| Windows 11 on Arm (Snapdragon X, Surface Pro, Copilot+ PCs) | A native `win-arm64` build next to x64; the project already lists the runtime. Today the x64 build runs under emulation | Candidate, small |
+| Windows 11 on Arm (Snapdragon X, Surface Pro, Copilot+ PCs) | A native `win-arm64` build next to x64, tested on GitHub's Arm machines. Until its first release, the x64 build runs under emulation | In progress |
 | Windows Server, Azure Virtual Desktop, Windows 365, Dev Box | Developers in cloud desktops: the same build, the MSI for admins | Works today, untested |
 | macOS 13+ (Apple Silicon and Intel) | AppKit through .NET for macOS (`net10.0-macos`): menu bar item (`NSStatusItem`), palette (`NSPanel`), global hotkey through Carbon `RegisterEventHotKey` (no Accessibility permission), start at login through `SMAppService`. Builds need a Mac, so CI runs on GitHub's macOS runners | In progress |
 | Linux (x64, ARM64) | GTK 4 + libadwaita through Gir.Core. Hotkey: the desktop's own custom shortcut running `bengy` (works on every desktop, X11 and Wayland); later the XDG GlobalShortcuts portal (KDE Plasma, GNOME 48+, Hyprland). Tray: StatusNotifierItem (KDE, Ubuntu's AppIndicator) | In progress |
