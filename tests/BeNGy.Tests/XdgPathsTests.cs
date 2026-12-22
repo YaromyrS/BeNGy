@@ -1,6 +1,6 @@
-using BeNGy.Linux;
+using BeNGy.Helpers;
 
-namespace BeNGy.Linux.Tests;
+namespace BeNGy.Tests;
 
 public class XdgPathsTests
 {

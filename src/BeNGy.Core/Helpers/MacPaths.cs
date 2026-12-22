@@ -1,6 +1,6 @@
-namespace BeNGy.Mac;
+namespace BeNGy.Helpers;
 
-internal static class MacPaths
+public static class MacPaths
 {
     /// <summary>~/Library/Application Support/BeNGy/settings.json</summary>
     public static string SettingsFile => Path.Combine(

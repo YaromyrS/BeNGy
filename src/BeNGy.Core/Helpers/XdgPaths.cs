@@ -1,9 +1,9 @@
-namespace BeNGy.Linux;
+namespace BeNGy.Helpers;
 
 /// <summary>
 /// Where BeNGy keeps its files, following the XDG Base Directory spec.
 /// </summary>
-internal static class XdgPaths
+public static class XdgPaths
 {
     /// <summary>$XDG_CONFIG_HOME, or ~/.config when it is unset or not absolute.</summary>
     public static string ConfigHome => ConfigHomeFrom(
