@@ -52,8 +52,26 @@ jobs:
           if (-not (Test-Path $exe)) { throw "Not installed: $exe" }
           "BENGY_EXE_PATH=$exe" >> $env:GITHUB_ENV
 
+      # The machine comes without a running Explorer. BeNGy must start all the
+      # same (TaskbarTests), but the tray tests need a taskbar.
+      - name: Desktop
+        run: |
+          function Show-Desktop {
+            Get-Process explorer -ErrorAction Ignore | Format-Table Id, SessionId, StartTime | Out-String
+            "This session: $((Get-Process -Id $PID).SessionId), user: $(whoami), interactive: $([Environment]::UserInteractive)"
+            Add-Type -AssemblyName System.Windows.Forms
+            "Screen: $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)"
+          }
+          Show-Desktop
+          if (-not (Get-Process explorer -ErrorAction Ignore)) {
+            Start-Process explorer.exe
+            Start-Sleep 10
+            Show-Desktop
+          }
+
       - name: UI tests
         env:
+          BENGY_DISPOSABLE_DESKTOP: 1
           BENGY_DIAG_DIR: ${{ github.workspace }}\artifacts\e2e\diag
           BENGY_DRAG_LOG: ${{ github.workspace }}\artifacts\e2e\drag-log.txt
         run: |
