@@ -6,6 +6,7 @@ All notable changes to BeNGy will be documented in this file.
 
 ### Added
 
+- **The `bengy` command**: `bengy PROJ-123 "Add user login"` prints the branch name in a terminal, in the format from your settings. `-b` creates the branch and switches to it, `-c` copies the name, and `git bengy` does the same. The Windows installers put it on your PATH.
 - **Windows on Arm**: Setup, MSI, portable and Microsoft Store builds that run natively on Arm PCs (Snapdragon X, Surface Pro) instead of under x64 emulation.
 
 ### Fixed

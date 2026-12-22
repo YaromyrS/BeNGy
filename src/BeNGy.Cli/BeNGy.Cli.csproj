@@ -10,6 +10,9 @@
     <TargetFramework>net8.0</TargetFramework>
     <RootNamespace>BeNGy.Cli</RootNamespace>
     <AssemblyName>bengy</AssemblyName>
+    <AssemblyTitle>BeNGy command: git branch names</AssemblyTitle>
+    <Product>BeNGy</Product>
+    <Company>BeNGy</Company>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>

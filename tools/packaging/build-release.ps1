@@ -10,6 +10,8 @@
       BeNGy-<arch>.msi             per-user MSI, %LocalAppData%\Programs\BeNGy
       BeNGy-<arch>-portable.zip    the app folder; run BeNGy.exe from anywhere
       SHA256SUMS.txt
+    All three have the bengy command in cli\; the installers put that folder on
+    the user's PATH.
     With -Msix, also the Microsoft Store upload:
       BeNGy_<version>.0.msixbundle    both packages in one, unsigned; Partner
                                       Center re-signs it. Needs the Partner
@@ -29,7 +31,10 @@ param(
     [ValidateSet('x64', 'arm64')][string[]]$Arch = @('x64', 'arm64'),
     # Where to build; emptied first. A trial build of a version that is already
     # out needs its own folder, or it replaces the files that were released.
-    [string]$OutDir
+    [string]$OutDir,
+    # A folder with bengy-win-<arch>\bengy.exe, the command as GitHub built it
+    # ("Command" workflow). For an architecture this PC has no C++ tools for.
+    [string]$CliFrom
 )
 
 $ErrorActionPreference = 'Stop'
@@ -82,6 +87,11 @@ function Get-MsiProperty([string]$msi, [string]$query) {
     return $value
 }
 
+# The native build of the command runs vswhere.exe by name to find the C++
+# linker, and Visual Studio does not put it on the PATH.
+$vsInstaller = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer"
+if (Test-Path "$vsInstaller\vswhere.exe") { $env:PATH = "$vsInstaller;$env:PATH" }
+
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 foreach ($cpu in $Arch) {
@@ -97,6 +107,30 @@ foreach ($cpu in $Arch) {
     if ($dllVersion -ne "$version.0") { throw "BeNGy.dll is file version '$dllVersion', expected $version.0" }
     'BeNGy.exe', 'coreclr.dll', 'Microsoft.WindowsAppRuntime.dll' |
         ForEach-Object { Assert-Architecture (Join-Path $publish $_) $cpu }
+
+    # The bengy command, in a folder of its own: bengy.exe and BeNGy.exe are the
+    # same name on Windows. git runs git-bengy.exe for "git bengy".
+    $cli = Join-Path $publish 'cli'
+    New-Item -ItemType Directory $cli | Out-Null
+    $built = if ($CliFrom) { Join-Path $CliFrom "bengy-win-$cpu\bengy.exe" }
+    if ($built -and (Test-Path $built)) {
+        Write-Host "== Command (win-$cpu) from $built"
+    } else {
+        $built = Join-Path $out "cli-$cpu\bengy.exe"
+        try {
+            Invoke-Step "Command (win-$cpu, native)" {
+                dotnet publish (Join-Path $repo 'src\BeNGy.Cli\BeNGy.Cli.csproj') -c Release -r "win-$cpu" `
+                    -o (Split-Path $built) -v minimal
+            }
+        } catch {
+            throw ("$_`nA native program needs Visual Studio's C++ tools for $cpu. Without them take the one GitHub built: " +
+                "gh run download <id of the `"Command`" run of this commit> -n bengy-win-$cpu -D <folder>\bengy-win-$cpu, " +
+                "then add -CliFrom <folder>.")
+        }
+    }
+    Assert-Architecture $built $cpu
+    Assert-Version "bengy.exe ($cpu)" (Get-Item $built).VersionInfo.ProductVersion
+    'bengy.exe', 'git-bengy.exe' | ForEach-Object { Copy-Item $built (Join-Path $cli $_) }
 
     Write-Host "== Portable zip ($cpu)"
     [IO.Compression.ZipFile]::CreateFromDirectory(

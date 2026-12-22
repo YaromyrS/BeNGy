@@ -21,6 +21,32 @@ A lightweight Windows desktop utility that helps developers generate consistentl
 - **Persistent Settings** -- User preferences saved across sessions
 - **39 Languages** -- from English, Chinese, Hindi, Spanish and Arabic to Lithuanian, with Arabic, Hebrew, Persian and Urdu laid out right to left; follows Windows, or pick one in Settings, where your Windows languages come first
 
+## The `bengy` command
+
+The same branch names in a terminal or a script (not in 1.1.4 yet, comes with the
+next release):
+
+```
+bengy PROJ-123 "Add user login"      feature/PROJ-123_add-user-login
+bengy "Add user login"               feature/add-user-login
+bengy -p bugfix PROJ-9 "Crash"       bugfix/PROJ-9_crash
+bengy -b PROJ-123 "Add user login"   creates the branch and switches to it
+bengy -c PROJ-123 "Add user login"   copies the name to the clipboard
+git bengy PROJ-123 "Add user login"  the same, as a git command
+```
+
+It uses the prefix, title format and separators from BeNGy's settings. Without
+`-b` it only prints the name, so `git switch -c "$(bengy PROJ-123 Add login)"`
+works too. A name git would refuse is not printed: you get the reason and exit
+code 1. `bengy --help` has the rest.
+
+The Windows installers put it on your PATH (open a new terminal); in the portable
+zip it is in the `cli` folder. On Linux `bengy` without arguments opens the window.
+The Microsoft Store version doesn't include it. The settings of that version are
+out of its reach as well: point `BENGY_SETTINGS` to a JSON file with
+`default_prefix`, `title_format`, `prefix_ticket_separator` and
+`ticket_title_separator` instead.
+
 ## Prerequisites
 
 - **Windows 10** (build 19041 or later) or **Windows 11**

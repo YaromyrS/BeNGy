@@ -7,7 +7,8 @@
     The sandbox is a clean Windows without .NET 8 or the Windows App SDK, so
     this also proves the builds are self-contained. Networking is off. For
     each artifact it checks: silent install exit code, install location,
-    Start menu shortcut, Apps & features entry, the app starting (main window
+    Start menu shortcut, Apps & features entry, the bengy command and its folder
+    on the user's PATH, the app starting (main window
     created, still alive 5 s later; the first launch opens the palette, the
     next one stays in the tray), single instance (a second launch hands over
     and exits), and silent uninstall removing files and shortcut.
@@ -145,6 +146,16 @@ function Get-Registration([string]$kind) {
             Get-ItemProperty | Where-Object { $_.ProductName -eq 'BeNGy' } | ForEach-Object { $_.ProductName }
     }
 }
+# The bengy command, in a folder of its own: bengy.exe and BeNGy.exe are the same
+# name on Windows. The installers put that folder on the user's PATH.
+$cliDir = "$installDir\cli"
+$pathBefore = [Environment]::GetEnvironmentVariable('PATH', 'User')
+function Get-PathEntries([string]$path) { @($path -split ';' | Where-Object { $_ }) }
+function Check-Command([string]$label, [string]$folder) {
+    $name = if (Test-Path "$folder\bengy.exe") { & "$folder\bengy.exe" PROJ-1 'Add login' } else { 'bengy.exe is missing' }
+    Check "$label - the bengy command prints a branch name" ($name -ceq 'feature/PROJ-1_add-login') $name
+    Check "$label - git-bengy.exe is next to it" (Test-Path "$folder\git-bengy.exe")
+}
 function Check-Installed([string]$label, [string]$kind) {
     $found = Test-Path $installed
     $where = if ($found) { '' } else { (Get-ChildItem $env:LOCALAPPDATA, $env:ProgramFiles -Recurse -Filter BeNGy.exe -ErrorAction SilentlyContinue | Select-Object -First 1).FullName }
@@ -152,11 +163,16 @@ function Check-Installed([string]$label, [string]$kind) {
     Check "$label - Start menu shortcut" (Test-Path $lnk)
     $reg = @(Get-Registration $kind)
     Check "$label - Apps & features entry (per user)" ($reg.Count -ge 1) ($reg -join '; ')
+    Check-Command $label $cliDir
+    $added = @(Get-PathEntries ([Environment]::GetEnvironmentVariable('PATH', 'User')) | Where-Object { $_ -notin (Get-PathEntries $pathBefore) })
+    Check "$label - its folder is on the user's PATH" ($added.Count -eq 1 -and $added[0].TrimEnd('\') -eq $cliDir) ($added -join '; ')
 }
 function Check-Removed([string]$label, [string]$kind) {
     Check "$label - install folder removed entirely" (-not (Test-Path $installDir)) $(if (Test-Path $installDir) { "$(@(Get-ChildItem $installDir -Recurse).Count) items left" } else { '' })
     Check "$label - shortcut removed" (-not (Test-Path $lnk))
     Check "$label - Apps & features entry removed" (@(Get-Registration $kind).Count -eq 0)
+    $path = [Environment]::GetEnvironmentVariable('PATH', 'User')
+    Check "$label - the user's PATH is as it was" (((Get-PathEntries $path) -join ';') -eq ((Get-PathEntries $pathBefore) -join ';')) $path
 }
 
 # -- Setup.exe (Burn bundle) --------------------------------------------------
@@ -184,6 +200,7 @@ $portable = "$env:TEMP\bengy-portable"
 Expand-Archive "$art\BeNGy-x64-portable.zip" $portable -Force
 Check 'Portable - zip extracts BeNGy.exe' (Test-Path "$portable\BeNGy.exe")
 if (Test-Path "$portable\BeNGy.exe") { Test-Launch "$portable\BeNGy.exe" 'Portable' }
+Check-Command 'Portable' "$portable\cli"
 
 $results | Set-Content "$work\results.txt"
 "failed=$script:failed" | Set-Content "$work\DONE.txt"

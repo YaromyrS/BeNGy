@@ -11,6 +11,7 @@ on:
     paths: &paths
       - src/BeNGy/**
       - src/BeNGy.Core/**
+      - src/BeNGy.Cli/**
       - tests/BeNGy.E2ETests/**
       - installer/**
       - tools/packaging/build-release.ps1
@@ -51,6 +52,12 @@ jobs:
           $exe = "$env:LOCALAPPDATA\Programs\BeNGy\BeNGy.exe"
           if (-not (Test-Path $exe)) { throw "Not installed: $exe" }
           "BENGY_EXE_PATH=$exe" >> $env:GITHUB_ENV
+
+          $cli = "$env:LOCALAPPDATA\Programs\BeNGy\cli"
+          if (($env:PATH = [Environment]::GetEnvironmentVariable('PATH', 'User') + ";$env:PATH") -notlike "*$cli*") { throw 'The command is not on the PATH.' }
+          $name = git bengy PROJ-1 Add login
+          "git bengy says: $name"
+          if ($name -cne 'feature/PROJ-1_add-login') { throw 'The command does not work.' }
 
       # The machine's account is new: a full-screen "finish setting up your device"
       # page covers the desktop, and Windows refuses every tray icon until it is

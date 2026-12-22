@@ -71,7 +71,7 @@ and title straight off the ticket page.
 | Where | Idea | Status |
 |---|---|---|
 | Fork, Tower, Sourcetree, GitKraken, SmartGit, Sublime Merge, lazygit | Their custom commands or actions call the `bengy` CLI; documented recipes, no plugin needed | Candidate |
-| `git` itself | `git bengy PROJ-123 "Add user login"` as a git subcommand (the CLI on the PATH) | Candidate |
+| `git` itself | `git bengy PROJ-123 "Add user login"` as a git subcommand (the CLI on the PATH) | In progress |
 | GitHub Desktop | No plugin API | Not possible |
 
 ### Launchers and command palettes
@@ -97,7 +97,7 @@ and title straight off the ticket page.
 
 | Where | Idea | Status |
 |---|---|---|
-| `bengy` command line tool (`dotnet tool`, Homebrew formula, npm) | Prints or creates the branch; the base for the git client recipes and scripts | Candidate |
+| `bengy` command line tool (`src/BeNGy.Cli`) | Prints or creates the branch; the base for the git client recipes and scripts. In the Windows installers and the Linux app; a native file for each system from the "Command" workflow. Later: `dotnet tool`, Homebrew formula, npm | In progress |
 | Web app / PWA on getbengy.vercel.app | Works with nothing installed: ChromeOS, a locked-down work PC, an iPad | Candidate |
 | Phones | No git work happens there | Not planned |
 

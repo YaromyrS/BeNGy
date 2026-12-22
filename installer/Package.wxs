@@ -56,10 +56,22 @@
       </Component>
     </StandardDirectory>
 
+    <!-- The bengy command has a folder of its own, because bengy.exe and
+         BeNGy.exe are the same name on Windows. New terminals find it. -->
+    <DirectoryRef Id="INSTALLFOLDER">
+      <Component Id="CommandOnPath" Guid="886962D8-6E59-48EB-AB87-FF4D6FBF4A16">
+        <Environment Id="CommandPath" Name="PATH" Value="[INSTALLFOLDER]cli"
+                     Action="set" Part="last" System="no" Permanent="no" />
+        <RegistryValue Root="HKCU" Key="Software\BeNGy\Installer" Name="CommandOnPath"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
     <Feature Id="Main" Title="BeNGy">
       <ComponentGroupRef Id="AppFiles" />
       <ComponentRef Id="StartMenuShortcut" />
       <ComponentRef Id="InstallFolderCleanup" />
+      <ComponentRef Id="CommandOnPath" />
     </Feature>
   </Package>
 
