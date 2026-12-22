@@ -4,8 +4,11 @@
     Windows Sandbox, to test what only a packaged BeNGy does.
 
 .DESCRIPTION
-    The MSIX from build-release.ps1 -Msix is unsigned (Partner Center signs
-    it). To sideload it, this signs a copy with a throwaway self-signed
+    Installs the .msixbundle, the file the Store gets, and checks that Windows
+    picks the x64 package out of it; without a bundle, the x64 .msix.
+
+    The packages from build-release.ps1 -Msix are unsigned (Partner Center signs
+    them). To sideload one, this signs a copy with a throwaway self-signed
     certificate whose subject matches the manifest's Publisher. The
     certificate exists in the host's CurrentUser\My store only while signing,
     and its private key only in a temp folder that is deleted afterwards; the
@@ -27,6 +30,10 @@
 .EXAMPLE
     powershell -File tools\packaging\build-release.ps1 -Msix
     powershell -File tools\packaging\test-msix-sandbox.ps1
+
+.EXAMPLE
+    powershell -File tools\packaging\test-msix-sandbox.ps1 -Version trial
+    Tests artifacts\trial, a build made with -OutDir artifacts\trial.
 #>
 param(
     [string]$Version = '',
@@ -43,9 +50,10 @@ if (-not $Version) {
 $artifacts = Join-Path $repo "artifacts\$Version"
 $msix = Get-ChildItem $artifacts -Filter 'BeNGy_*_x64.msix' -File -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $msix) { throw "No BeNGy_*_x64.msix in $artifacts. Run build-release.ps1 -Msix first." }
-$framework = Get-ChildItem (Join-Path $artifacts 'msix') -Recurse -Filter 'Microsoft.WindowsAppRuntime.*.msix' |
+$bundle = Get-ChildItem $artifacts -Filter 'BeNGy_*.msixbundle' -File | Select-Object -First 1
+$framework = Get-ChildItem (Join-Path $artifacts 'msix-x64') -Recurse -Filter 'Microsoft.WindowsAppRuntime.*.msix' |
     Where-Object { $_.Directory.Name -eq 'x64' } | Select-Object -First 1
-if (-not $framework) { throw "Windows App Runtime framework package not found under $artifacts\msix." }
+if (-not $framework) { throw "Windows App Runtime framework package not found under $artifacts\msix-x64." }
 $signtool = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Recurse -Filter signtool.exe -ErrorAction SilentlyContinue |
     Where-Object { $_.Directory.Name -eq 'x64' } | Sort-Object FullName -Descending | Select-Object -First 1
 if (-not $signtool) { throw 'signtool.exe (Windows SDK) not found.' }
@@ -67,7 +75,13 @@ Write-Host "Package $($identity.Name) $($identity.Version), publisher $($identit
 $work = Join-Path $repo "artifacts\sandbox-msix-$Version"
 if (Test-Path $work) { Remove-Item $work -Recurse -Force }
 New-Item -ItemType Directory $work | Out-Null
-Copy-Item $msix.FullName (Join-Path $work 'BeNGy.msix')
+# test-wack-sandbox.ps1 reuses the signed BeNGy.msix, so it is made either way.
+$copies = @(Join-Path $work 'BeNGy.msix')
+Copy-Item $msix.FullName $copies[0]
+if ($bundle) {
+    $copies += Join-Path $work 'BeNGy.msixbundle'
+    Copy-Item $bundle.FullName $copies[1]
+}
 Copy-Item $framework.FullName (Join-Path $work 'WindowsAppRuntime.msix')
 
 # -- Sign the copy with a throwaway certificate --------------------------------
@@ -83,7 +97,7 @@ try {
     $pfx = Join-Path $keyDir 'test.pfx'
     Export-PfxCertificate -Cert $cert -FilePath $pfx -Password (ConvertTo-SecureString $password -AsPlainText -Force) | Out-Null
     Export-Certificate -Cert $cert -FilePath (Join-Path $work 'BeNGy-test.cer') | Out-Null
-    & $signtool.FullName sign /fd SHA256 /f $pfx /p $password (Join-Path $work 'BeNGy.msix') | Out-Null
+    & $signtool.FullName sign /fd SHA256 /f $pfx /p $password $copies | Out-Null
     if ($LASTEXITCODE) { throw "signtool failed (exit $LASTEXITCODE)" }
 } finally {
     if ($cert) { Remove-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)" -Force }
@@ -194,13 +208,16 @@ try {
     Check 'Test certificate trusted' $true
 } catch { Check 'Test certificate trusted' $false $_.Exception.Message }
 try {
-    Add-AppxPackage -Path "$work\BeNGy.msix" -DependencyPath "$work\WindowsAppRuntime.msix" -ErrorAction Stop
+    $file = @('BeNGy.msixbundle', 'BeNGy.msix') | Where-Object { Test-Path "$work\$_" } | Select-Object -First 1
+    Write-Host "Installing $file"
+    Add-AppxPackage -Path "$work\$file" -DependencyPath "$work\WindowsAppRuntime.msix" -ErrorAction Stop
     Check 'Install (Add-AppxPackage + Windows App Runtime framework)' $true
 } catch { Check 'Install (Add-AppxPackage + Windows App Runtime framework)' $false ($_.Exception.Message -replace '\s+', ' ') }
 
 $pkg = Get-AppxPackage -Name $name
 Check 'Package registered' ($null -ne $pkg) $(if ($pkg) { $pkg.PackageFullName } else { '' })
 if (-not $pkg) { Finish }
+Check 'It is the x64 package' ("$($pkg.Architecture)" -eq 'X64') "$($pkg.Architecture), from $file"
 $pfn = $pkg.PackageFamilyName
 $aumid = "$pfn!App"
 $deps = @($pkg.Dependencies | ForEach-Object { "$($_.Name) $($_.Version)" })

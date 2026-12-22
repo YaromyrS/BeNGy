@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
     Installs, runs and uninstalls the release artifacts in a disposable
-    Windows Sandbox: Setup.exe, the MSI, and the portable zip.
+    Windows Sandbox: Setup.exe, the MSI, and the portable zip, all x64.
 
 .DESCRIPTION
     The sandbox is a clean Windows without .NET 8 or the Windows App SDK, so
@@ -18,6 +18,10 @@
 
 .EXAMPLE
     powershell -File tools\packaging\test-installers-sandbox.ps1
+
+.EXAMPLE
+    powershell -File tools\packaging\test-installers-sandbox.ps1 -Version trial
+    Tests artifacts\trial, a build made with -OutDir artifacts\trial.
 #>
 param(
     [string]$Version = '',
