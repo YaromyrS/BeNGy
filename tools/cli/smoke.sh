@@ -3,6 +3,7 @@
 # usage. Runs on Linux, macOS and Windows (Git Bash), with throwaway settings and
 # repositories.
 #   bash tools/cli/smoke.sh path/to/bengy
+#   DESKTOP_APP=1 bash tools/cli/smoke.sh path/to/bengy   # the Linux app
 set -uo pipefail
 
 bengy=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
@@ -35,7 +36,8 @@ message=$("$bengy" 'Fix login?' 2>&1 >/dev/null); check 'a refused name: exit co
 case $message in *"'?'"*) echo 'ok    a refused name: the reason';; *) echo "FAIL  a refused name: '$message'"; failures=$((failures + 1));; esac
 check 'a refused name: no output' '' "$("$bengy" 'Fix login?' 2>/dev/null)"
 "$bengy" --nonsense x >/dev/null 2>&1; check 'wrong usage: exit code' 2 $?
-"$bengy" >/dev/null 2>&1 </dev/null; check 'no arguments: exit code' "${NO_ARGUMENTS_CODE:-2}" $?
+# (Without arguments the Linux app opens its window instead.)
+[ -n "${DESKTOP_APP:-}" ] || { "$bengy" >/dev/null 2>&1; check 'no arguments: exit code' 2 $?; }
 "$bengy" --help | grep -q '^Usage: bengy'; check 'help' 0 $?
 "$bengy" --version | grep -Eq '^bengy [0-9]+\.[0-9]+\.[0-9]+$'; check 'version' 0 $?
 
@@ -55,8 +57,7 @@ git switch --quiet main
 "$bengy" -b PROJ-1 'Add login' >/dev/null 2>&1; check 'the branch exists: exit code' 1 $?
 check 'the branch exists: stays' 'main' "$(git branch --show-current)"
 
-suffix=; case $bengy in *.exe) suffix=.exe;; esac
-cp "$bengy" "$work/bin/git-bengy$suffix"
+case $bengy in *.exe) cp "$bengy" "$work/bin/git-bengy.exe";; *) ln -s "$bengy" "$work/bin/git-bengy";; esac
 check 'git bengy'           'feature/PROJ-2_add-login' "$(PATH="$work/bin:$PATH" git bengy PROJ-2 'Add login')"
 
 mkdir -p "$(dirname "$settings")"

@@ -3,6 +3,8 @@
   <!-- BeNGy for Linux: GTK 4 + libadwaita through Gir.Core, over BeNGy.Core.
        Needs GTK 4.14 and libadwaita 1.5 or later at run time (Ubuntu 24.04,
        Fedora 40, Debian 13 and newer). Builds on any OS. -->
+  <Import Project="..\Version.props" />
+
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>

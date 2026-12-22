@@ -1,0 +1,72 @@
+name: Command
+
+# The bengy command as a native program for every system, each built and checked
+# (tools/cli/smoke.sh) on that system.
+
+on:
+  push:
+    branches: [main, bengy-command]
+    paths: &paths
+      - src/BeNGy.Cli/**
+      - src/BeNGy.Core/**
+      - src/Version.props
+      - tests/BeNGy.Tests/**
+      - tools/cli/**
+      - global.json
+      - .github/workflows/cli.yml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.rid }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: win-x64, os: windows-2025 }
+          - { rid: win-arm64, os: windows-11-arm }
+          # The oldest Ubuntu there is: a program linked on a newer one doesn't
+          # start on systems with an older C library.
+          - { rid: linux-x64, os: ubuntu-22.04 }
+          - { rid: linux-arm64, os: ubuntu-22.04-arm }
+          - { rid: osx-arm64, os: macos-26 }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Unit tests
+        run: dotnet test tests/BeNGy.Tests/BeNGy.Tests.csproj --filter FullyQualifiedName~CommandLine
+
+      - name: Linker's libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang zlib1g-dev
+
+      - name: Build
+        run: dotnet publish src/BeNGy.Cli/BeNGy.Cli.csproj -c Release -r ${{ matrix.rid }} -o artifacts/${{ matrix.rid }}
+
+      - name: Check
+        run: |
+          program=artifacts/${{ matrix.rid }}/bengy
+          [ "$RUNNER_OS" != Windows ] || program=$program.exe
+          ls -l "$program"
+          bash tools/cli/smoke.sh "$program"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bengy-${{ matrix.rid }}
+          path: |
+            artifacts/${{ matrix.rid }}/bengy
+            artifacts/${{ matrix.rid }}/bengy.exe
