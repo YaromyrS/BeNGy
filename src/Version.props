@@ -1,0 +1,10 @@
+<Project>
+  <!-- BeNGy has one version number, in src\BeNGy\BeNGy.csproj. The programs that
+       report a version import this to get it from there. -->
+  <PropertyGroup>
+    <_BeNGyProject>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)BeNGy/BeNGy.csproj'))</_BeNGyProject>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($(_BeNGyProject), '(?&lt;=&lt;ApplicationDisplayVersion&gt;)[^&lt;]+'))</Version>
+    <_BeNGyProject />
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+</Project>

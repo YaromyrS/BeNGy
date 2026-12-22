@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The bengy command: BeNGy.Core's BranchProgram as one native file that needs
+       no .NET. "dotnet publish -r <rid>" must run on the target's own system
+       (Native AOT uses its linker). On Linux the desktop app is the same command. -->
+  <Import Project="..\Version.props" />
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>BeNGy.Cli</RootNamespace>
+    <AssemblyName>bengy</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <PublishAot>true</PublishAot>
+    <OptimizationPreference>Speed</OptimizationPreference>
+    <StackTraceSupport>false</StackTraceSupport>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- Linux: no dependency on the ICU libraries, which a server may not have.
+       Upper and lower case still work for every script. -->
+  <PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('linux'))">
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PredefinedCulturesOnly>false</PredefinedCulturesOnly>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BeNGy.Core\BeNGy.Core.csproj" />
+  </ItemGroup>
+
+</Project>
