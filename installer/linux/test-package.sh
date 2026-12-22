@@ -15,7 +15,7 @@ failed=0
 check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else echo "FAIL $1: expected '$2', got '$3'"; failed=$((failed + 1)); fi; }
 bengy_files() { find / -xdev \( -path /proc -o -path /bengy -o -path /out -o -path /tmp -o -path /var -o -path /root/.config \) -prune -o -iname '*bengy*' -print 2>/dev/null | sort; }
 
-test_tools_deb="git xvfb x11-utils xdotool xclip imagemagick dbus fonts-dejavu-core adwaita-icon-theme desktop-file-utils appstream"
+test_tools_deb="git xvfb x11-utils xdotool xclip imagemagick dbus fonts-dejavu-core adwaita-icon-theme desktop-file-utils appstream librsvg2-bin"
 export DEBIAN_FRONTEND=noninteractive
 case $package in
     *.deb)
@@ -47,10 +47,10 @@ if command -v apt-get >/dev/null; then
     apt-get install -yq --no-install-recommends $test_tools_deb >/dev/null
 elif command -v dnf >/dev/null; then
     dnf install -yq --setopt=install_weak_deps=False git-core xorg-x11-server-Xvfb xdpyinfo xdotool xclip ImageMagick dbus-daemon \
-        dejavu-sans-fonts adwaita-icon-theme desktop-file-utils appstream procps-ng >/dev/null
+        dejavu-sans-fonts adwaita-icon-theme desktop-file-utils appstream procps-ng librsvg2-tools >/dev/null
 else
     zypper -q --non-interactive install --no-recommends git-core xorg-x11-server-Xvfb xdpyinfo xdotool xclip ImageMagick dbus-1 dbus-1-daemon \
-        dejavu-fonts adwaita-icon-theme desktop-file-utils AppStream findutils >/dev/null
+        dejavu-fonts adwaita-icon-theme desktop-file-utils AppStream findutils rsvg-convert >/dev/null
 fi
 
 export PATH="$bin:$PATH"
@@ -61,7 +61,10 @@ entry=$share/applications/io.github.yaromyrs.BeNGy.desktop
 check 'the menu entry is valid' '' "$(desktop-file-validate "$entry" 2>&1)"
 check 'the menu entry starts BeNGy' "Exec=\"$bin/bengy\"" "$(grep ^Exec= "$entry")"
 appstreamcli validate --no-net "$share/metainfo/io.github.yaromyrs.BeNGy.metainfo.xml" || check 'the metadata is valid' yes no
-check 'the icon is an image' 'SVG' "$(identify -format '%m' "$share/icons/hicolor/scalable/apps/io.github.yaromyrs.BeNGy.svg" 2>&1 | head -c 3)"
+# Drawn by the library GTK itself draws icons with.
+icon=$share/icons/hicolor/scalable/apps/io.github.yaromyrs.BeNGy.svg
+check 'the icon can be drawn' '128 x 128' "$(rsvg-convert -w 128 -h 128 "$icon" -o /tmp/icon.png 2>&1 && identify -format '%w x %h' /tmp/icon.png 2>&1)"
+cp /tmp/icon.png "${OUT:-/out}/icon.png" 2>/dev/null || true
 
 echo '-- the window'
 APP=$bin/bengy OUT=${OUT:-/out} dbus-run-session -- bash "$tools/linux/smoke.sh" en || failed=$((failed + 1))

@@ -22,6 +22,10 @@
   </description>
   <launchable type="desktop-id">io.github.yaromyrs.BeNGy.desktop</launchable>
   <icon type="stock">io.github.yaromyrs.BeNGy</icon>
+  <categories>
+    <category>Development</category>
+    <category>RevisionControl</category>
+  </categories>
   <url type="homepage">https://getbengy.vercel.app</url>
   <url type="bugtracker">https://github.com/YaromyrS/BeNGy/issues</url>
   <url type="vcs-browser">https://github.com/YaromyrS/BeNGy</url>
