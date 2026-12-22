@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=BeNGy
+GenericName=Branch Name Generator
+GenericName[uk]=Генератор назв гілок
+Comment=Git branch names from a ticket and a title
+Comment[uk]=Назви гілок Git із задачі та заголовка
+Exec=bengy
+Icon=io.github.yaromyrs.BeNGy
+Terminal=false
+Categories=Development;RevisionControl;
+Keywords=git;branch;ticket;jira;
+StartupNotify=true

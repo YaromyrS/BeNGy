@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.yaromyrs.BeNGy</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>BeNGy</name>
+  <summary>Git branch names from a ticket and a title</summary>
+  <developer id="io.github.yaromyrs">
+    <name>YaromyrS</name>
+  </developer>
+  <description>
+    <p>
+      BeNGy turns a ticket number and a title into a git branch name in your
+      team's format and copies it. It checks the name against git's rules while
+      you type.
+    </p>
+    <ul>
+      <li>Prefixes, title formats and separators you choose once in Settings</li>
+      <li>The bengy command prints the same names in a terminal, creates the branch, or runs as "git bengy"</li>
+      <li>39 languages, light and dark</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.yaromyrs.BeNGy.desktop</launchable>
+  <icon type="stock">io.github.yaromyrs.BeNGy</icon>
+  <url type="homepage">https://getbengy.vercel.app</url>
+  <url type="bugtracker">https://github.com/YaromyrS/BeNGy/issues</url>
+  <url type="vcs-browser">https://github.com/YaromyrS/BeNGy</url>
+  <provides>
+    <binary>bengy</binary>
+  </provides>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="@VERSION@" date="@DATE@" />
+  </releases>
+</component>
