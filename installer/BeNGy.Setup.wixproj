@@ -3,9 +3,10 @@
        tools/packaging/build-release.ps1 after the MSI, which passes MsiPath,
        IconFile (the .ico MAUI generates from appicon.svg) and Version. -->
   <PropertyGroup>
-    <OutputName>BeNGy-Setup-x64</OutputName>
     <OutputType>Bundle</OutputType>
-    <Platform>x64</Platform>
+    <!-- x64 or arm64; build-release.ps1 builds both. -->
+    <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">x64</Platform>
+    <OutputName>BeNGy-Setup-$(Platform)</OutputName>
     <Version Condition="'$(Version)' == ''">0.0.0</Version>
     <DefineConstants>MsiPath=$(MsiPath);IconFile=$(IconFile);Version=$(Version)</DefineConstants>
   </PropertyGroup>

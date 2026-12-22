@@ -2,9 +2,10 @@
   <!-- Per-user MSI around a folder publish of the app. Built by
        tools/packaging/build-release.ps1, which passes PublishDir and Version. -->
   <PropertyGroup>
-    <OutputName>BeNGy-x64</OutputName>
     <OutputType>Package</OutputType>
-    <Platform>x64</Platform>
+    <!-- x64 or arm64; build-release.ps1 builds both. -->
+    <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">x64</Platform>
+    <OutputName>BeNGy-$(Platform)</OutputName>
     <Version Condition="'$(Version)' == ''">0.0.0</Version>
     <DefineConstants>PublishDir=$(PublishDir);Version=$(Version)</DefineConstants>
     <!-- Per-user installs into the user profile: these ICEs demand HKCU key
