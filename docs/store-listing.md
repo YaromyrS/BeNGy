@@ -15,8 +15,8 @@ Keep it in step with the website (getbengy.vercel.app) and the app.
 ## Store listing (English)
 
 The other 38 languages are in [store-listing/](store-listing/), one file
-each, in the same order. Claude translated them; they still need a review by
-native speakers.
+each, in the same order. Claude translated them; native speakers have not
+reviewed them, and no such review is planned.
 
 **Product name:** BeNGy
 

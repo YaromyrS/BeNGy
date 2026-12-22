@@ -3,7 +3,7 @@
 Partner Center language: `el`. Translated by Claude from the
 [English listing](../store-listing.md), which also holds the fields that
 stay the same in every language (product name, copyright, properties).
-Not yet reviewed by a native speaker.
+Not reviewed by a native speaker.
 
 Each block is pasted as is: one line per paragraph, an empty line between paragraphs.
 
