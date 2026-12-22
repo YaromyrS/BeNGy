@@ -139,6 +139,8 @@ $env:BENGY_DRAG_LOG = "$env:TEMP\bengy-drag-log.txt"
 # Failure screenshots / UIA outlines from AppTestFixture.CaptureDiagnostics. On
 # the mapped work dir so they survive the VM; written only on failure paths.
 $env:BENGY_DIAG_DIR = "$work\diag"
+# This desktop is thrown away, so the tests that close Explorer may run.
+$env:BENGY_DISPOSABLE_DESKTOP = '1'
 
 "BENGY_EXE_PATH exists: $(Test-Path $env:BENGY_EXE_PATH)"
 Set-Location $work
