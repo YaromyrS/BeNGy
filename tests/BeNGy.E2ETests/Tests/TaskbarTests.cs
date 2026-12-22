@@ -62,9 +62,25 @@ public class TaskbarTests
 
     private void AssertTrayIconAppears()
     {
-        var icon = _fixture.FindTrayIcon(TimeSpan.FromSeconds(20));
+        FlaUI.Core.AutomationElements.AutomationElement? icon = null;
+        AppTestFixture.WaitUntil(() =>
+        {
+            CloseSetupPage();
+            return (icon = _fixture.FindTrayIcon(TimeSpan.FromSeconds(3))) is not null;
+        }, TimeSpan.FromSeconds(30));
         if (icon is null) _fixture.CaptureDiagnostics("no-tray-icon");
         Assert.NotNull(icon);
+    }
+
+    /// <summary>
+    /// On a new Windows account Explorer opens a full-screen "finish setting up your
+    /// device" page every time it starts, and Windows shows no tray icons until that
+    /// page is closed. CI machines have such accounts.
+    /// </summary>
+    private static void CloseSetupPage()
+    {
+        foreach (var page in Process.GetProcessesByName("WWAHost"))
+            using (page) page.Kill();
     }
 
     private void Log(string step) => _output.WriteLine(

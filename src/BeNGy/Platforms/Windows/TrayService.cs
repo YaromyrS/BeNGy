@@ -11,21 +11,24 @@ namespace BeNGy.Platforms.Windows;
 /// apps (menu items not responding); TrackPopupMenu has no such dependency.
 /// <para>
 /// The icon can't always be added right away: at sign-in BeNGy may start before
-/// Explorer has a taskbar, and an Explorer restart drops every icon. BeNGy runs
-/// without the icon then (the hotkey works) and adds it when the taskbar appears.
+/// Explorer has a taskbar, Windows refuses every icon while its full-screen
+/// "finish setting up your device" page is open, and an Explorer restart drops
+/// them all. BeNGy runs without the icon then (the hotkey works) and keeps trying.
 /// </para>
 /// </summary>
 public class TrayService : ITrayService
 {
-    private const int AddAttempts = 5;
-    private static readonly TimeSpan AddRetryDelay = TimeSpan.FromSeconds(2);
+    private static readonly TimeSpan AddRetryDelay = TimeSpan.FromSeconds(3);
 
     private readonly ILogger<TrayService> _logger;
+    private readonly object _iconGate = new();      // adding and removing the icon
     private readonly object _balloonGate = new();
+    private Timer? _addRetry;
+    private bool _addFailureLogged;
     private (string Title, string Message)? _pendingBalloon;   // asked for before the icon was there
     private TrayIconWithContextMenu? _trayIcon;
     private System.Drawing.Icon? _icon;   // keeps the HICON alive for the tray's lifetime
-    private volatile bool _disposed;
+    private bool _disposed;
 
     public event EventHandler? OpenRequested;
     public event EventHandler? SettingsRequested;
@@ -81,9 +84,10 @@ public class TrayService : ITrayService
         // icon that can't be added throws on it, where nothing can catch it, and
         // that ended the app. It also ignores TaskbarCreated.
         var icon = _trayIcon;
+        _addRetry = new Timer(_ => AddIcon(icon));
         icon.MessageWindow.TaskbarCreated += (_, _) =>
         {
-            icon.TryRemove();   // the new taskbar doesn't have it; this resets IsCreated
+            lock (_iconGate) icon.TryRemove();   // the new taskbar doesn't have it; this resets IsCreated
             AddIcon(icon);
         };
         new Thread(() =>
@@ -99,24 +103,27 @@ public class TrayService : ITrayService
     }
 
     /// <summary>
-    /// Adds the icon to the taskbar. Runs on the tray thread only. The retries are
-    /// for a taskbar that exists but is too busy to answer, as during sign-in; one
-    /// that appears later announces itself with TaskbarCreated.
+    /// Adds the icon to the taskbar, or tries again in a while. The first call is on
+    /// the tray thread, which then owns the icon's window; later ones may come from
+    /// the timer.
     /// </summary>
     private void AddIcon(TrayIconWithContextMenu icon)
     {
-        for (var attempt = 1; !_disposed; attempt++)
+        lock (_iconGate)
         {
+            if (_disposed) return;
             try
             {
                 ((TrayIcon)icon).Create();   // the base method: adds the icon on this thread
-                break;
+                _addFailureLogged = false;
             }
             catch (InvalidOperationException ex)
             {
-                _logger.LogWarning(ex, "Tray icon not added (attempt {Attempt} of {Attempts})", attempt, AddAttempts);
-                if (attempt == AddAttempts) return;
-                Thread.Sleep(AddRetryDelay);
+                if (!_addFailureLogged)
+                    _logger.LogWarning(ex, "Tray icon not added; trying again every {Seconds} s", AddRetryDelay.TotalSeconds);
+                _addFailureLogged = true;
+                _addRetry?.Change(AddRetryDelay, Timeout.InfiniteTimeSpan);
+                return;
             }
         }
 
@@ -166,15 +173,17 @@ public class TrayService : ITrayService
     protected virtual void Dispose(bool disposing)
     {
         if (_disposed) return;
-        if (disposing)
+        lock (_iconGate)
         {
+            _disposed = true;   // AddIcon does nothing from here on
+            if (!disposing) return;
+            _addRetry?.Dispose();
             _trayIcon?.TryRemove();
             _trayIcon?.Dispose();
             _trayIcon = null;
             _icon?.Dispose();
             _icon = null;
         }
-        _disposed = true;
     }
 
     public void ShowBalloon(string title, string message)

@@ -52,22 +52,26 @@ jobs:
           if (-not (Test-Path $exe)) { throw "Not installed: $exe" }
           "BENGY_EXE_PATH=$exe" >> $env:GITHUB_ENV
 
-      # The machine comes without a running Explorer. BeNGy must start all the
-      # same (TaskbarTests), but the tray tests need a taskbar.
-      - name: Desktop
+      # The machine's account is new: a full-screen "finish setting up your device"
+      # page covers the desktop, and Windows refuses every tray icon until it is
+      # closed. People can meet that page too, so BeNGy starts under it first.
+      - name: Start BeNGy under the Windows setup page
         run: |
-          function Show-Desktop {
-            Get-Process explorer -ErrorAction Ignore | Format-Table Id, SessionId, StartTime | Out-String
-            "This session: $((Get-Process -Id $PID).SessionId), user: $(whoami), interactive: $([Environment]::UserInteractive)"
-            Add-Type -AssemblyName System.Windows.Forms
-            "Screen: $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)"
+          function Test-TrayIcon {   # Windows lists every program that ever had an icon
+            [bool](Get-ChildItem 'HKCU:\Control Panel\NotifyIconSettings' -ErrorAction Ignore |
+              Where-Object { $_.GetValue('ExecutablePath') -like '*BeNGy.exe' })
           }
-          Show-Desktop
-          if (-not (Get-Process explorer -ErrorAction Ignore)) {
-            Start-Process explorer.exe
-            Start-Sleep 10
-            Show-Desktop
-          }
+          "Setup page open: $([bool](Get-Process WWAHost -ErrorAction Ignore))"
+          $app = Start-Process $env:BENGY_EXE_PATH -PassThru
+          Start-Sleep 15
+          "BeNGy running: $(-not $app.HasExited), tray icon: $(Test-TrayIcon)"
+          if ($app.HasExited) { throw "BeNGy ended with exit code $($app.ExitCode)." }
+
+          Get-Process WWAHost, SystemPropertiesPerformance -ErrorAction Ignore | Stop-Process -Force
+          foreach ($i in 1..20) { if (Test-TrayIcon) { break }; Start-Sleep 1 }
+          "Page closed. Tray icon: $(Test-TrayIcon) after $i s"
+          if (-not (Test-TrayIcon)) { throw 'The tray icon did not appear after the setup page was closed.' }
+          Stop-Process -Id $app.Id -Force
 
       - name: UI tests
         env:
@@ -78,6 +82,10 @@ jobs:
           New-Item -ItemType Directory -Force artifacts/e2e | Out-Null
           dotnet test tests/BeNGy.E2ETests/BeNGy.E2ETests.csproj -p:RuntimeIdentifier=win-arm64 `
             --logger 'trx;LogFileName=arm64.trx' --logger 'console;verbosity=normal' --results-directory artifacts/e2e
+
+      - name: What the desktop looked like
+        if: failure()
+        run: Get-ChildItem artifacts/e2e/diag -Filter *.txt -ErrorAction Ignore | ForEach-Object { "=== $($_.Name)"; Get-Content $_ -TotalCount 60 }
 
       - name: Uninstall the MSI
         run: |
