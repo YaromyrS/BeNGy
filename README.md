@@ -105,9 +105,9 @@ powershell -File tests/BeNGy.E2ETests/run-e2e-sandbox.ps1
 This launches a disposable VM (Windows Pro/Enterprise feature) with the repo and
 the host's .NET install mapped in read-only, clipboard redirection disabled, and
 networking off. Minimize the sandbox window and keep working; results are copied
-back to `tests/BeNGy.E2ETests/TestResults/sandbox.trx`. The sandbox produces the
-same pass/fail set as a host run, and the suite's settings mutations (see Known
-gaps) stay in the VM's throwaway profile instead of your real settings.
+back to `tests/BeNGy.E2ETests/TestResults/sandbox.trx`. The settings the tests
+change stay in the VM's throwaway profile. Add `-Filter "FullyQualifiedName~Epic6"`
+to run a part of the suite.
 
 To run directly on your own desktop instead:
 
@@ -123,28 +123,21 @@ hotkey, and reads the real system clipboard. While a run is in progress:
 - **your clipboard will be overwritten**,
 - typing can corrupt a test, since your keystrokes interleave with synthesized ones.
 
-They cannot run on a locked workstation or in a container, and they currently
-write to the real user preference store (see Known Gaps below). Build the app
-first, or set `BENGY_EXE_PATH` to point at an existing `BeNGy.exe`.
+They cannot run on a locked workstation or in a container, and they write to your
+real BeNGy settings: they put back what they change, but one test deletes the
+settings file to check the first launch. Build the app first, or set `BENGY_EXE_PATH` to point at an existing `BeNGy.exe`.
 
 Runs are guarded against hangs by `tests/BeNGy.E2ETests/e2e.runsettings`, applied
 automatically via `RunSettingsFilePath`. A single test that stops making progress
 for 120s aborts the run and writes a hang dump to `TestResults/`; the whole
-session is capped at 900s. For reference, the slowest legitimate test is ~25s and
-a full run takes ~4 minutes.
+session is capped at 900s. For reference, the slowest test takes ~10s and a full
+run ~2 minutes, plus half a minute for the sandbox to start. All tests are
+expected to pass.
 
-### Known gaps in the E2E suite
-
-The suite shares one app instance across all test classes and has no state
-isolation, so some tests fail depending on execution order:
-
-- Epic 6 changes the default prefix and Epic 7 changes the theme; both **persist
-  to your real settings** after the run and break later assertions.
-- Tests inherit whatever page the previous test left open.
-
-Fixing this needs a test-scoped preference store plus a per-test reset to the
-main page. Until then, expect ~17 order-dependent failures and check your
-Settings afterwards.
+When adding tests: the suite shares one app instance, and `ResetForTest` puts it
+back to an empty main page before each test. Wait for the thing the test needs
+(`WaitForElement`, `WaitForText`, `WaitUntil`), not for a fixed time; keep a fixed
+wait only to check that something does *not* happen.
 
 ## Project Structure
 

@@ -15,6 +15,19 @@ public class AppTestFixture : IDisposable
 
     private static readonly TimeSpan DefaultTimeout = TimeSpan.FromSeconds(5);
 
+    /// <summary>
+    /// How often a wait looks again. Tests wait for the thing they need, not for
+    /// a fixed time: fixed sleeps were most of a 7-minute run. A fixed wait is
+    /// right only where a test checks that something does NOT happen.
+    /// </summary>
+    private static readonly TimeSpan PollInterval = TimeSpan.FromMilliseconds(50);
+
+    /// <summary>
+    /// Generous because of the very first launch in a new sandbox, which reads the
+    /// whole app from a cold mapped folder; later launches take about 2 seconds.
+    /// </summary>
+    private static readonly TimeSpan LaunchTimeout = TimeSpan.FromSeconds(60);
+
     private Application? _app;
     private UIA3Automation? _automation;
 
@@ -116,7 +129,7 @@ public class AppTestFixture : IDisposable
         var appeared = Retry.WhileFalse(
             HasVisibleMainWindow,
             timeout ?? DefaultTimeout,
-            TimeSpan.FromMilliseconds(250));
+            PollInterval);
 
         if (!appeared.Result)
             LaunchApp();
@@ -132,7 +145,7 @@ public class AppTestFixture : IDisposable
         if (handle == IntPtr.Zero) return;
 
         ShowWindow(handle, SW_HIDE);
-        Retry.WhileTrue(HasVisibleMainWindow, DefaultTimeout, TimeSpan.FromMilliseconds(100));
+        Retry.WhileTrue(HasVisibleMainWindow, DefaultTimeout, PollInterval);
     }
 
     /// <summary>
@@ -177,10 +190,9 @@ public class AppTestFixture : IDisposable
     /// </param>
     public Application LaunchApp(bool summon = true, bool freshSettings = false)
     {
+        // Returns once they have exited, and Windows closes a process's handles
+        // (the single-instance mutex among them) before it reports the exit.
         KillExistingInstances();
-
-        // Wait for the mutex to be fully released after killing
-        Thread.Sleep(2000);
 
         if (freshSettings)
             File.Delete(SettingsFile);
@@ -202,16 +214,40 @@ public class AppTestFixture : IDisposable
                 foreach (var p in procs.Where(p => p != candidate)) p.Dispose();
                 return candidate;
             },
-            TimeSpan.FromSeconds(15),
-            TimeSpan.FromMilliseconds(500));
+            LaunchTimeout,
+            PollInterval);
 
         if (attachResult.Result is null)
-            throw new TimeoutException("No BeNGy process with a main window appeared within 15s.");
+            throw new TimeoutException($"No BeNGy process with a main window appeared within {LaunchTimeout.TotalSeconds}s.");
 
         _app = Application.Attach(attachResult.Result);
         if (summon)
             SummonBySecondLaunch();
         return _app;
+    }
+
+    /// <summary>
+    /// Restarts the app with its saved settings and waits until the main page is
+    /// ready: for tests of what survives, or applies after, a restart.
+    /// </summary>
+    public void RelaunchApp()
+    {
+        LaunchApp();
+        WaitForElement(GetMainWindow(TimeSpan.FromSeconds(10)), AutomationIds.SettingsButton, TimeSpan.FromSeconds(15));
+    }
+
+    /// <summary>
+    /// True once the app has written <paramref name="key"/> to its settings file.
+    /// </summary>
+    public bool WaitForSavedSetting(string key, TimeSpan? timeout = null) =>
+        WaitUntil(() => File.Exists(SettingsFile) && ReadShared(SettingsFile).Contains($"\"{key}\""), timeout);
+
+    private static string ReadShared(string path)
+    {
+        // The app may be writing it: don't lock it out.
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
     }
 
     /// <summary>
@@ -224,7 +260,7 @@ public class AppTestFixture : IDisposable
         using var second = StartExe();
         second.WaitForExit((int)TimeSpan.FromSeconds(15).TotalMilliseconds);
 
-        var shown = Retry.WhileFalse(HasVisibleMainWindow, TimeSpan.FromSeconds(10), TimeSpan.FromMilliseconds(250));
+        var shown = Retry.WhileFalse(HasVisibleMainWindow, TimeSpan.FromSeconds(10), PollInterval);
         if (!shown.Result)
             throw new TimeoutException("A second launch did not show the BeNGy window within 10s.");
     }
@@ -284,11 +320,51 @@ public class AppTestFixture : IDisposable
                     : null;
             },
             effectiveTimeout,
-            TimeSpan.FromMilliseconds(250));
+            PollInterval,
+            ignoreException: true);
 
         return window.Result
                ?? throw new TimeoutException(
                    $"The BeNGy main window was not shown within {effectiveTimeout.TotalSeconds}s.");
+    }
+
+    /// <summary>
+    /// Waits until <paramref name="condition"/> holds; false if it didn't in time.
+    /// An error counts as "not yet": while the app starts or redraws, elements go
+    /// stale and UI Automation calls time out. The other waits here do the same.
+    /// </summary>
+    public static bool WaitUntil(Func<bool> condition, TimeSpan? timeout = null) =>
+        Retry.WhileFalse(condition, timeout ?? DefaultTimeout, PollInterval, ignoreException: true).Result;
+
+    /// <summary>
+    /// Waits until a label's text is what the test expects and returns the text it
+    /// has then, so the caller's assertion can show a wrong one.
+    /// </summary>
+    public static string WaitForText(AutomationElement label, Func<string, bool> expected, TimeSpan? timeout = null)
+    {
+        WaitUntil(() => expected(label.AsLabel().Text), timeout);
+        return label.AsLabel().Text;
+    }
+
+    /// <summary>
+    /// Waits until an element has kept its place and size for 150 ms (the window
+    /// grows when a warning appears) and returns its bounds.
+    /// </summary>
+    public static System.Drawing.Rectangle WaitForStableBounds(AutomationElement element, TimeSpan? timeout = null)
+    {
+        var last = element.BoundingRectangle;
+        var since = Stopwatch.StartNew();
+        WaitUntil(() =>
+        {
+            var now = element.BoundingRectangle;
+            if (now != last)
+            {
+                last = now;
+                since.Restart();
+            }
+            return since.ElapsedMilliseconds >= 150;
+        }, timeout);
+        return last;
     }
 
     /// <summary>
@@ -310,7 +386,8 @@ public class AppTestFixture : IDisposable
         var result = Retry.WhileNull(
             () => FindByName(parent, name),
             effectiveTimeout,
-            TimeSpan.FromMilliseconds(250));
+            PollInterval,
+            ignoreException: true);
 
         return result.Result
                ?? throw new TimeoutException(
@@ -319,11 +396,17 @@ public class AppTestFixture : IDisposable
 
     /// <summary>
     /// Finds a descendant element by its AutomationId.
+    ///
+    /// Falls back to walking the raw view: once a WinUI ComboBox's dropdown has
+    /// been open, FindFirstDescendant stops returning parts of the page that are
+    /// on screen and in the raw view (seen in Settings for LanguageRestartNote on
+    /// 2026-12-17 and ThemePicker on 2026-12-22). Without the fallback a test sees
+    /// "not there" for something the user is looking at.
     /// </summary>
     public AutomationElement? FindByAutomationId(AutomationElement parent, string automationId)
     {
         var cf = Automation.ConditionFactory;
-        return parent.FindFirstDescendant(cf.ByAutomationId(automationId));
+        return parent.FindFirstDescendant(cf.ByAutomationId(automationId)) ?? FindInRawView(parent, automationId);
     }
 
     /// <summary>
@@ -336,7 +419,8 @@ public class AppTestFixture : IDisposable
         var result = Retry.WhileNull(
             () => FindByAutomationId(parent, automationId),
             effectiveTimeout,
-            TimeSpan.FromMilliseconds(250));
+            PollInterval,
+            ignoreException: true);
 
         return result.Result
                ?? throw new TimeoutException(
@@ -344,35 +428,41 @@ public class AppTestFixture : IDisposable
     }
 
     /// <summary>
-    /// Waits for an element by AutomationId, walking the raw view instead of
-    /// FindFirstDescendant. Once a WinUI ComboBox's drop-down has been open,
-    /// FindFirstDescendant stops returning the page's labels: in Settings
-    /// (2026-12-17) it found neither LanguageRestartNote nor the "Theme" label,
-    /// while both were on screen and in the raw view. Use this only for that case.
+    /// Waits until an element is not just in the tree but on screen: a warning is
+    /// in the tree a moment before it is laid out.
     /// </summary>
-    public AutomationElement WaitForElementInRawView(AutomationElement parent, string automationId, TimeSpan? timeout = null)
+    public AutomationElement WaitForVisibleElement(AutomationElement parent, string automationId, TimeSpan? timeout = null)
     {
-        var effectiveTimeout = timeout ?? DefaultTimeout;
+        AutomationElement? found = null;
+        WaitUntil(() => (found = FindByAutomationId(parent, automationId)) is { IsOffscreen: false }, timeout);
+        return found is { IsOffscreen: false }
+            ? found
+            : throw new TimeoutException($"Element '{automationId}' is {(found is null ? "not there" : "in the tree but off screen")}.");
+    }
+
+    private AutomationElement? FindInRawView(AutomationElement parent, string automationId)
+    {
         var walker = Automation.TreeWalkerFactory.GetRawViewWalker();
-
-        AutomationElement? Find()
+        var pending = new Stack<AutomationElement>();
+        pending.Push(parent);
+        while (pending.Count > 0)
         {
-            var pending = new Stack<AutomationElement>();
-            pending.Push(parent);
-            while (pending.Count > 0)
-            {
-                var element = pending.Pop();
-                if (element.Properties.AutomationId.ValueOrDefault == automationId)
-                    return element;
-                for (var child = walker.GetFirstChild(element); child is not null; child = walker.GetNextSibling(child))
-                    pending.Push(child);
-            }
-            return null;
+            var element = pending.Pop();
+            if (element.Properties.AutomationId.ValueOrDefault == automationId)
+                return element;
+            for (var child = walker.GetFirstChild(element); child is not null; child = walker.GetNextSibling(child))
+                pending.Push(child);
         }
+        return null;
+    }
 
-        return Retry.WhileNull(Find, effectiveTimeout, TimeSpan.FromMilliseconds(250)).Result
-               ?? throw new TimeoutException(
-                   $"Element '{automationId}' did not appear in the raw view within {effectiveTimeout.TotalSeconds}s.");
+    /// <summary>
+    /// Moves keyboard focus to an element and waits until it is there.
+    /// </summary>
+    public static void FocusElement(AutomationElement element)
+    {
+        element.Focus();
+        WaitUntil(() => element.Properties.HasKeyboardFocus.ValueOrDefault, TimeSpan.FromSeconds(1));
     }
 
     /// <summary>
@@ -381,8 +471,7 @@ public class AppTestFixture : IDisposable
     /// </summary>
     public void TypeText(AutomationElement element, string text)
     {
-        element.Focus();
-        Thread.Sleep(100);
+        FocusElement(element);
 
         // Try ValuePattern first (most reliable for WinUI/MAUI controls)
         var valuePattern = element.Patterns.Value.PatternOrDefault;
@@ -424,8 +513,7 @@ public class AppTestFixture : IDisposable
         if (!ReturnToMainPage(window))
         {
             // Somewhere we can't navigate out of: a relaunch is the reliable reset.
-            LaunchApp();
-            WaitForElement(GetMainWindow(TimeSpan.FromSeconds(10)), AutomationIds.TicketEntry, TimeSpan.FromSeconds(15));
+            RelaunchApp();
         }
 
         window = GetMainWindow();
@@ -439,13 +527,20 @@ public class AppTestFixture : IDisposable
     /// </summary>
     public void ClearMainForm(Window window)
     {
+        var changed = false;
         foreach (var id in new[] { AutomationIds.TicketEntry, AutomationIds.TitleEntry })
         {
             var field = WaitForElement(window, id);
-            if (!string.IsNullOrEmpty(field.AsTextBox().Text))
-                field.Patterns.Value.Pattern.SetValue(string.Empty);
+            if (string.IsNullOrEmpty(field.AsTextBox().Text)) continue;
+            field.Patterns.Value.Pattern.SetValue(string.Empty);
+            changed = true;
         }
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(200));
+        if (!changed) return;
+
+        // The empty form's state: nothing to copy, no warning.
+        WaitUntil(() =>
+            FindByAutomationId(window, AutomationIds.CopyButton) is { IsEnabled: false }
+            && FindByAutomationId(window, AutomationIds.ValidationMessageLabel) is null or { IsOffscreen: true });
     }
 
     /// <summary>
@@ -460,17 +555,83 @@ public class AppTestFixture : IDisposable
             return;
 
         combo.Expand();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
         var item = Retry.WhileNull(
                 () => combo.Items.FirstOrDefault(i => string.Equals(i.Text, itemText, StringComparison.OrdinalIgnoreCase)),
                 TimeSpan.FromSeconds(3),
-                TimeSpan.FromMilliseconds(200)).Result
+                PollInterval).Result
             ?? throw new InvalidOperationException($"No item '{itemText}' in combo '{comboElement.AutomationId}'.");
         item.Select();
 
         if (combo.ExpandCollapseState == FlaUI.Core.Definitions.ExpandCollapseState.Expanded)
             combo.Collapse();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
+        WaitUntil(() => combo.ExpandCollapseState == FlaUI.Core.Definitions.ExpandCollapseState.Collapsed
+                        && string.Equals(combo.SelectedItem?.Text, itemText, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
+    /// The texts of a combo box's items, with the dropdown closed again afterwards.
+    /// FlaUI's ComboBox.Items opens it on every call and never closes it, and an
+    /// open dropdown breaks the next lookups (see <see cref="SelectComboItem"/>):
+    /// tests that read Items directly each cost a 5s timeout and a relaunch.
+    /// </summary>
+    public IReadOnlyList<string> ReadComboItems(AutomationElement comboElement)
+    {
+        var combo = comboElement.AsComboBox();
+        combo.Expand();
+        try
+        {
+            // The rows appear just after the dropdown does: take two equal reads.
+            string[] texts = [];
+            WaitUntil(() =>
+            {
+                var previous = texts;
+                texts = combo.Items.Select(i => i.Text).ToArray();
+                return texts.Length > 0 && texts.SequenceEqual(previous);
+            });
+            return texts;
+        }
+        finally
+        {
+            combo.Collapse();
+        }
+    }
+
+    // ── Settings page ───────────────────────────────────────────────
+
+    /// <summary>
+    /// Opens Settings from wherever the app is and returns the window once the
+    /// page is there.
+    /// </summary>
+    public Window OpenSettings()
+    {
+        if (!ReturnToMainPage(GetMainWindow()))
+            RelaunchApp();
+
+        // Up to 15s: the first Settings open in a fresh Debug build JIT-compiles
+        // the whole page, which alone took longer than 5s inside the sandbox VM.
+        // Asking again is safe: the app ignores it while Settings is open.
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            FindByAutomationId(GetMainWindow(), AutomationIds.SettingsButton)?.AsButton().Invoke();
+            if (WaitUntil(() => FindByAutomationId(GetMainWindow(), AutomationIds.DefaultPrefixPicker) is not null))
+                return GetMainWindow();
+        }
+
+        CaptureDiagnostics("settings-did-not-open");
+        throw new TimeoutException("Settings did not open within 15s.");
+    }
+
+    /// <summary>
+    /// Goes back from Settings with its Back button and returns the window once
+    /// the main page is there.
+    /// </summary>
+    public Window CloseSettings()
+    {
+        if (ReturnToMainPage(GetMainWindow()))
+            return GetMainWindow();
+
+        CaptureDiagnostics("settings-did-not-close");
+        throw new TimeoutException("Settings did not go back to the main page within 15s.");
     }
 
     private void CollapseOpenDropdowns(Window window)
@@ -502,7 +663,8 @@ public class AppTestFixture : IDisposable
         return Retry.WhileNull(
             () => FindByAutomationId(GetMainWindow(), AutomationIds.TicketEntry),
             TimeSpan.FromSeconds(15),
-            TimeSpan.FromMilliseconds(250)).Result is not null;
+            PollInterval,
+            ignoreException: true).Result is not null;
     }
 
     // ── Failure diagnostics ─────────────────────────────────────────
@@ -637,11 +799,25 @@ public class AppTestFixture : IDisposable
                 if (chevron is null) return null;
 
                 chevron.AsButton().Invoke();
-                Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(700));
-                return FindBengyNotifyIcon(desktop);
+                // The chevron toggles the flyout: give it time to fill before
+                // looking again, or the next look closes it.
+                return Retry.WhileNull(() => FindBengyNotifyIcon(desktop), TimeSpan.FromSeconds(2), PollInterval).Result;
             },
             timeout ?? TimeSpan.FromSeconds(10),
-            TimeSpan.FromMilliseconds(500)).Result;
+            PollInterval).Result;
+    }
+
+    /// <summary>
+    /// Opens the tray icon's menu and returns the item with the given name.
+    /// </summary>
+    public AutomationElement OpenTrayMenu(string itemName)
+    {
+        var icon = FindTrayIcon()
+                   ?? throw new TimeoutException("Could not locate the BeNGy tray icon, even in the overflow flyout.");
+        // The flyout slides in, and a click on where the icon was misses it.
+        WaitForStableBounds(icon);
+        icon.RightClick();
+        return WaitForElementByName(Automation.GetDesktop(), itemName);
     }
 
     private AutomationElement? FindBengyNotifyIcon(AutomationElement desktop) =>
@@ -736,7 +912,7 @@ public class AppTestFixture : IDisposable
     {
         var effectiveTimeout = timeout ?? DefaultTimeout;
 
-        Retry.WhileTrue(HasVisibleMainWindow, effectiveTimeout, TimeSpan.FromMilliseconds(250));
+        Retry.WhileTrue(HasVisibleMainWindow, effectiveTimeout, PollInterval);
         return !HasVisibleMainWindow();
     }
 
@@ -752,18 +928,19 @@ public class AppTestFixture : IDisposable
     {
         foreach (var process in Process.GetProcessesByName("BeNGy"))
         {
-            try
+            using (process)
             {
-                process.Kill();
-                process.WaitForExit(3000);
-            }
-            catch
-            {
-                // Best-effort
-            }
-            finally
-            {
-                process.Dispose();
+                try
+                {
+                    process.Kill();
+                }
+                catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
+                {
+                    // Already exited, or exiting right now: the wait below settles it.
+                }
+
+                if (!process.WaitForExit(10_000))
+                    throw new TimeoutException($"BeNGy (process {process.Id}) did not exit within 10s of being killed.");
             }
         }
     }

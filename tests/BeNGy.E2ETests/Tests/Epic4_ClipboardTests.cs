@@ -23,15 +23,18 @@ public class Epic4_ClipboardTests
         return _fixture.GetMainWindow();
     }
 
-    private void FillValidBranchFields(Window window, string ticket = "PROJ-123", string title = "add user login")
+    private void FillValidBranchFields(Window window)
     {
         var ticketEntry = _fixture.WaitForElement(window, AutomationIds.TicketEntry);
         var titleEntry = _fixture.WaitForElement(window, AutomationIds.TitleEntry);
 
-        _fixture.TypeText(ticketEntry, ticket);
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
-        _fixture.TypeText(titleEntry, title);
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
+        _fixture.TypeText(ticketEntry, "PROJ-123");
+        _fixture.TypeText(titleEntry, "add user login");
+
+        // Copy works from the ticket alone: wait until the title is in the name too.
+        const string expected = "feature/PROJ-123_add-user-login";
+        Assert.Equal(expected, AppTestFixture.WaitForText(
+            _fixture.WaitForElement(window, AutomationIds.PreviewLabel), t => t == expected));
     }
 
     [Fact]
@@ -43,12 +46,12 @@ public class Epic4_ClipboardTests
 
         var copyButton = _fixture.WaitForElement(window, AutomationIds.CopyButton);
 
-        // Act
+        // Act — from an empty clipboard: every test here copies the same name
+        ClearClipboard();
         copyButton.AsButton().Invoke();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert
-        var clipboardText = _fixture.GetClipboardText();
+        var clipboardText = WaitForClipboardText();
         Assert.Contains("feature/PROJ-123", clipboardText);
         Assert.Contains("add-user-login", clipboardText);
     }
@@ -75,15 +78,14 @@ public class Epic4_ClipboardTests
 
         // Focus the title field
         var titleEntry = _fixture.WaitForElement(window, AutomationIds.TitleEntry);
-        titleEntry.Focus();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
+        AppTestFixture.FocusElement(titleEntry);
 
-        // Act — press Enter
+        // Act — press Enter, from an empty clipboard: every test here copies the same name
+        ClearClipboard();
         Keyboard.Type(VirtualKeyShort.ENTER);
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert — clipboard should contain the branch name
-        var clipboardText = _fixture.GetClipboardText();
+        var clipboardText = WaitForClipboardText();
         Assert.Contains("feature/PROJ-123", clipboardText);
         Assert.Contains("add-user-login", clipboardText);
     }
@@ -158,7 +160,8 @@ public class Epic4_ClipboardTests
 
         // Act — enter invalid input
         _fixture.TypeText(titleEntry, "bad?title");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
+        // The button is disabled on an empty form too: wait for the verdict.
+        _fixture.WaitForVisibleElement(window, AutomationIds.ValidationMessageLabel);
 
         var copyButton = _fixture.WaitForElement(window, AutomationIds.CopyButton);
 
@@ -199,6 +202,7 @@ public class Epic4_ClipboardTests
         // Act — press Escape
         Keyboard.Type(VirtualKeyShort.ESCAPE);
         _fixture.WaitForWindowClose(TimeSpan.FromSeconds(5));
+        // Fixed on purpose: nothing should happen, and a late copy would show up here.
         Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert — clipboard should not contain the branch name
@@ -214,6 +218,30 @@ public class Epic4_ClipboardTests
 
     [System.Runtime.InteropServices.DllImport("user32.dll")]
     private static extern bool CloseClipboard();
+
+    [Fact]
+    public void WindowKeys_RightAfterLaunch_Work() // FR15
+    {
+        // They used to start working only after a visit to Settings, which the
+        // rest of the suite does before it gets to the other key tests.
+        _fixture.RelaunchApp();
+        var window = _fixture.GetMainWindow();
+        FillValidBranchFields(window);
+        ClearClipboard();
+
+        Keyboard.TypeSimultaneously(VirtualKeyShort.CONTROL, VirtualKeyShort.KEY_C);
+        Assert.Equal("feature/PROJ-123_add-user-login", WaitForClipboardText());
+        Assert.True(_fixture.HasVisibleMainWindow(), "Ctrl+C should leave the palette open.");
+
+        Keyboard.Type(VirtualKeyShort.ESCAPE);
+        Assert.True(_fixture.WaitForWindowClose(), "Escape should hide the palette.");
+    }
+
+    private string WaitForClipboardText()
+    {
+        AppTestFixture.WaitUntil(() => _fixture.GetClipboardText().Length > 0);
+        return _fixture.GetClipboardText();
+    }
 
     private static void ClearClipboard()
     {

@@ -87,11 +87,12 @@ public class HiddenWindowRecoveryTests
 
         var ticketEntry = _fixture.WaitForElement(window, AutomationIds.TicketEntry);
         _fixture.TypeText(ticketEntry, "PROJ-77");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
 
+        // The key goes to the active window: wait until that is the palette again.
         window.SetForeground();
+        AppTestFixture.FocusElement(ticketEntry);
         Keyboard.Type(VirtualKeyShort.ESCAPE);
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
+        Assert.True(_fixture.WaitForWindowClose(), "Escape should hide the window.");
 
         _fixture.EnsureRunning();
         var restored = _fixture.GetMainWindow(TimeSpan.FromSeconds(10));

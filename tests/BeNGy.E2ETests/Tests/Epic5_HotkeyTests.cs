@@ -33,14 +33,12 @@ public class Epic5_HotkeyTests
         // resting state and the state the hotkey actually summons from.
         _fixture.EnsureRunning();
         _fixture.HideMainWindow();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Act - send global hotkey Ctrl+Shift+B
         Keyboard.TypeSimultaneously(
             VirtualKeyShort.CONTROL,
             VirtualKeyShort.SHIFT,
             VirtualKeyShort.KEY_B);
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert - window should reappear within 2 seconds
         var result = Retry.WhileTrue(
@@ -57,7 +55,7 @@ public class Epic5_HotkeyTests
                 }
             },
             TimeSpan.FromSeconds(2),
-            TimeSpan.FromMilliseconds(250));
+            TimeSpan.FromMilliseconds(50));
 
         var restoredWindow = _fixture.GetMainWindow();
         Assert.False(restoredWindow.IsOffscreen, "Window should be visible after hotkey activation.");
@@ -70,17 +68,14 @@ public class Epic5_HotkeyTests
         // leaves it in real use), then hide to tray. Starting from the ticket
         // field would let the test pass without the app doing anything.
         _fixture.EnsureRunning();
-        _fixture.WaitForElement(_fixture.GetMainWindow(), AutomationIds.TitleEntry).Focus();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
+        AppTestFixture.FocusElement(_fixture.WaitForElement(_fixture.GetMainWindow(), AutomationIds.TitleEntry));
         _fixture.HideMainWindow();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Act - send Ctrl+Shift+B to summon
         Keyboard.TypeSimultaneously(
             VirtualKeyShort.CONTROL,
             VirtualKeyShort.SHIFT,
             VirtualKeyShort.KEY_B);
-        Wait.UntilInputIsProcessed(TimeSpan.FromSeconds(1));
 
         // Assert - the summon moved focus to the ticket entry. (This used to be
         // "focused is TicketEntry || ticketEntry's id is TicketEntry", and the
@@ -107,7 +102,6 @@ public class Epic5_HotkeyTests
         // Arrange - hide to tray (the palette is not minimizable by design)
         _fixture.EnsureRunning();
         _fixture.HideMainWindow();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Act - time the hotkey response
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
@@ -146,26 +140,14 @@ public class Epic5_HotkeyTests
         // Arrange - hide to tray (the palette is not minimizable by design)
         _fixture.EnsureRunning();
         _fixture.HideMainWindow();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Act - open via the tray icon's context menu. FindTrayIcon opens the
         // Windows 11 overflow flyout when the icon isn't on the taskbar itself,
         // so this path is now always exercisable (it used to bail out silently).
-        var trayIcon = _fixture.FindTrayIcon();
-        if (trayIcon is null)
-            Assert.Fail("Could not locate the BeNGy tray icon, even in the overflow flyout.");
-
-        trayIcon.RightClick();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
-
-        var openItem = _fixture.Automation.GetDesktop().FindFirstDescendant(
-            _fixture.Automation.ConditionFactory.ByName("Open"));
-        Assert.NotNull(openItem);
-        openItem.Click();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
+        _fixture.OpenTrayMenu("Open").Click();
 
         // Assert - window should be visible after tray open
-        var shown = Retry.WhileFalse(_fixture.HasVisibleMainWindow, TimeSpan.FromSeconds(3), TimeSpan.FromMilliseconds(250));
+        var shown = Retry.WhileFalse(_fixture.HasVisibleMainWindow, TimeSpan.FromSeconds(3), TimeSpan.FromMilliseconds(50));
         Assert.True(shown.Result, "Tray 'Open' should show the main window.");
     }
 

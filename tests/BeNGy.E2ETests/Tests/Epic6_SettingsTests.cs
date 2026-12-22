@@ -1,7 +1,5 @@
 using BeNGy.E2ETests.Helpers;
 using FlaUI.Core.Input;
-using FlaUI.Core.Tools;
-using FlaUI.Core.WindowsAPI;
 using Xunit.Abstractions;
 
 namespace BeNGy.E2ETests.Tests;
@@ -36,9 +34,9 @@ public class Epic6_SettingsTests
         if (originalText is null) return;
         try
         {
-            var settingsWindow = NavigateToSettings();
+            var settingsWindow = _fixture.OpenSettings();
             _fixture.SelectComboItem(_fixture.WaitForElement(settingsWindow, pickerId), originalText);
-            CleanupToMainPage();
+            _fixture.CloseSettings();
         }
         catch (Exception ex)
         {
@@ -46,216 +44,70 @@ public class Epic6_SettingsTests
         }
     }
 
-    /// <summary>
-    /// Kills and relaunches the app for a clean state.
-    /// </summary>
-    private void ResetApp()
-    {
-        _fixture.CloseApp();
-        Thread.Sleep(3000);
-        _fixture.LaunchApp();
-        _fixture.WaitForElement(_fixture.GetMainWindow(), "SettingsButton", TimeSpan.FromSeconds(10));
-    }
+    /// <summary>Opens Settings and returns what a picker shows.</summary>
+    private string? SelectedIn(string pickerId) =>
+        _fixture.WaitForElement(_fixture.OpenSettings(), pickerId).AsComboBox().SelectedItem?.Text;
 
     /// <summary>
-    /// Ensures the app is on the main page. Falls back to ResetApp if needed.
+    /// Restarts the app after a setting changed. The picker shows the new value a
+    /// moment before the app has written it, and a restart kills the app.
     /// </summary>
-    private void EnsureOnMainPage()
+    private void RelaunchAfterSaving()
     {
-        try
-        {
-            var window = _fixture.GetMainWindow();
-            if (_fixture.FindByAutomationId(window, "SettingsButton") != null)
-                return;
-
-            // Try DoneButton
-            var doneButton = _fixture.FindByAutomationId(window, "DoneButton")
-                          ?? _fixture.FindByName(window, "Done");
-            if (doneButton != null)
-            {
-                doneButton.AsButton().Invoke();
-                Wait.UntilInputIsProcessed(TimeSpan.FromSeconds(1));
-                Thread.Sleep(1000);
-                var mainWindow = _fixture.GetMainWindow();
-                if (_fixture.FindByAutomationId(mainWindow, "SettingsButton") != null)
-                    return;
-            }
-        }
-        catch { /* fall through */ }
-
-        ResetApp();
-    }
-
-    /// <summary>
-    /// Navigates to Settings with retry logic.
-    /// </summary>
-    private Window NavigateToSettings()
-    {
-        EnsureOnMainPage();
-
-        for (int attempt = 0; attempt < 3; attempt++)
-        {
-            var window = _fixture.GetMainWindow();
-            window.SetForeground();
-            Thread.Sleep(500);
-
-            var settingsButton = _fixture.FindByAutomationId(window, "SettingsButton");
-            if (settingsButton == null)
-            {
-                ResetApp();
-                continue;
-            }
-
-            settingsButton.AsButton().Invoke();
-            Wait.UntilInputIsProcessed(TimeSpan.FromSeconds(1));
-            Thread.Sleep(500);
-
-            var settingsWindow = _fixture.GetMainWindow();
-            var picker = _fixture.FindByAutomationId(settingsWindow, AutomationIds.DefaultPrefixPicker);
-            if (picker != null)
-                return settingsWindow;
-
-            // Picker not found: historically blamed on Invoke being "swallowed".
-            // The real cause was GetMainWindow returning a popup (tooltip or open
-            // dropdown) instead of the app window, since fixed in AppTestFixture.
-            // Kept as a harmless fallback: keyboard Focus + Space.
-            window = _fixture.GetMainWindow();
-            settingsButton = _fixture.FindByAutomationId(window, "SettingsButton");
-            if (settingsButton != null)
-            {
-                try
-                {
-                    settingsButton.Focus();
-                    Thread.Sleep(200);
-                    Keyboard.Press(VirtualKeyShort.SPACE);
-                }
-                catch
-                {
-                    // Focus/keyboard failed — try Invoke once more
-                    settingsButton.AsButton().Invoke();
-                }
-                Wait.UntilInputIsProcessed(TimeSpan.FromSeconds(1));
-                Thread.Sleep(1000);
-
-                settingsWindow = _fixture.GetMainWindow();
-                picker = _fixture.FindByAutomationId(settingsWindow, AutomationIds.DefaultPrefixPicker);
-                if (picker != null)
-                    return settingsWindow;
-            }
-
-            ResetApp();
-        }
-
-        // Final attempt
-        var finalWindow = _fixture.GetMainWindow();
-        var btn = _fixture.WaitForElement(finalWindow, "SettingsButton", TimeSpan.FromSeconds(5));
-        btn.AsButton().Invoke();
-        Wait.UntilInputIsProcessed(TimeSpan.FromSeconds(1));
-        Thread.Sleep(1000);
-        finalWindow = _fixture.GetMainWindow();
-        try
-        {
-            _fixture.WaitForElement(finalWindow, AutomationIds.DefaultPrefixPicker, TimeSpan.FromSeconds(5));
-        }
-        catch (TimeoutException)
-        {
-            _fixture.CaptureDiagnostics("epic6-settings-did-not-open");
-            throw;
-        }
-        return finalWindow;
-    }
-
-    /// <summary>
-    /// Navigates back from Settings to Main page.
-    /// </summary>
-    private Window NavigateBackToMain()
-    {
-        var window = _fixture.GetMainWindow();
-        var doneButton = _fixture.WaitForElement(window, "DoneButton", TimeSpan.FromSeconds(5));
-        doneButton.AsButton().Invoke();
-        Wait.UntilInputIsProcessed(TimeSpan.FromSeconds(1));
-        Thread.Sleep(1000);
-        var mainWindow = _fixture.GetMainWindow();
-        _fixture.WaitForElement(mainWindow, AutomationIds.TicketEntry, TimeSpan.FromSeconds(5));
-        return mainWindow;
-    }
-
-    /// <summary>
-    /// Safe cleanup: try NavigateBackToMain, reset app only as last resort.
-    /// </summary>
-    private void CleanupToMainPage()
-    {
-        try { NavigateBackToMain(); }
-        catch { try { ResetApp(); } catch { /* best-effort */ } }
+        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
+        _fixture.RelaunchApp();
     }
 
     [Fact]
     public void SettingsPanel_OpensFromToolbar_SettingsPageVisible() // FR17
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
 
         var defaultPrefixPicker = _fixture.FindByAutomationId(settingsWindow, AutomationIds.DefaultPrefixPicker);
         Assert.NotNull(defaultPrefixPicker);
-
-        CleanupToMainPage();
     }
 
     [Fact]
     public void SettingsPage_HasSettingsTitle() // FR17
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
 
         var settingsTitle = settingsWindow.FindFirstDescendant(
             _fixture.Automation.ConditionFactory.ByName("Settings"));
         Assert.NotNull(settingsTitle);
-
-        CleanupToMainPage();
     }
 
     [Fact]
     public void DefaultPrefixPicker_IsVisibleAndContainsOptions() // FR18
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
 
         var prefixPicker = _fixture.WaitForElement(settingsWindow, AutomationIds.DefaultPrefixPicker);
         Assert.NotNull(prefixPicker);
-
-        CleanupToMainPage();
     }
 
     [Fact]
     public void DefaultPrefixPicker_ChangePersistsAcrossSettingsNavigation() // FR18, FR29
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
         var prefixPicker = _fixture.WaitForElement(settingsWindow, AutomationIds.DefaultPrefixPicker);
         Assert.NotNull(prefixPicker);
 
-        var comboBox = prefixPicker.AsComboBox();
-        var original = comboBox?.SelectedItem?.Text;
+        var original = prefixPicker.AsComboBox().SelectedItem?.Text;
         try
         {
-            if (comboBox is not null && comboBox.Items.Length > 1)
-            {
-                var targetItem = comboBox.Items[1];
-                var selectedValue = targetItem.Text;
-                comboBox.Select(1);
-                Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
+            var selectedValue = _fixture.ReadComboItems(prefixPicker).First(t => t != original);
+            _fixture.SelectComboItem(prefixPicker, selectedValue);
 
-                // Use ResetApp between navigations (avoids Invoke unreliability)
-                ResetApp();
-                settingsWindow = NavigateToSettings();
+            _fixture.CloseSettings();
+            Assert.Equal(selectedValue, SelectedIn(AutomationIds.DefaultPrefixPicker));
 
-                var reopenedPicker = _fixture.WaitForElement(settingsWindow, AutomationIds.DefaultPrefixPicker);
-                var reopenedCombo = reopenedPicker.AsComboBox();
-                Assert.NotNull(reopenedCombo);
-                Assert.Equal(selectedValue, reopenedCombo.SelectedItem?.Text);
-            }
-
-            CleanupToMainPage();
+            RelaunchAfterSaving();
+            Assert.Equal(selectedValue, SelectedIn(AutomationIds.DefaultPrefixPicker));
         }
         finally
         {
@@ -267,22 +119,17 @@ public class Epic6_SettingsTests
     public void TitleFormatPicker_HasExpectedOptions() // FR19
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
 
         var titleFormatPicker = _fixture.WaitForElement(settingsWindow, AutomationIds.TitleFormatPicker);
         Assert.NotNull(titleFormatPicker);
 
-        var comboBox = titleFormatPicker.AsComboBox();
-        Assert.NotNull(comboBox);
-        Assert.True(comboBox.Items.Length >= 3,
+        var itemTexts = _fixture.ReadComboItems(titleFormatPicker).Select(t => t.ToLowerInvariant()).ToArray();
+        Assert.True(itemTexts.Length >= 3,
             "Title format picker should have at least 3 options (kebab-case, snake_case, PascalCase).");
-
-        var itemTexts = comboBox.Items.Select(i => i.Text.ToLowerInvariant()).ToArray();
         Assert.Contains(itemTexts, t => t.Contains("kebab"));
         Assert.Contains(itemTexts, t => t.Contains("snake"));
         Assert.Contains(itemTexts, t => t.Contains("pascal"));
-
-        CleanupToMainPage();
     }
 
     [Fact]
@@ -290,37 +137,24 @@ public class Epic6_SettingsTests
     {
         _fixture.EnsureRunning();
 
-        // Step 1: Navigate to settings and change the title format
-        var settingsWindow = NavigateToSettings();
+        // Step 1: change the title format in Settings
+        var settingsWindow = _fixture.OpenSettings();
         var titleFormatPicker = _fixture.WaitForElement(settingsWindow, AutomationIds.TitleFormatPicker);
-        var comboBox = titleFormatPicker.AsComboBox();
-
-        if (comboBox is null || comboBox.Items.Length <= 1)
-            return;
-
-        var currentSelected = comboBox.SelectedItem?.Text;
+        var currentSelected = titleFormatPicker.AsComboBox().SelectedItem?.Text;
         try
         {
-            var newIndex = (currentSelected == comboBox.Items[0].Text) ? 1 : 0;
-            comboBox.Select(newIndex);
-            Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
+            _fixture.SelectComboItem(titleFormatPicker, "snake_case");
 
-            // Step 2: ResetApp to return to main page (setting persists, avoids DoneButton Invoke issue)
-            ResetApp();
+            // Step 2: back to the main page, which picks the change up
+            var mainWindow = _fixture.CloseSettings();
 
-            // Step 3: Type text on main page and verify preview is generated
-            var mainWindow = _fixture.GetMainWindow();
-            var ticketEntry = _fixture.WaitForElement(mainWindow, AutomationIds.TicketEntry);
-            var titleEntry = _fixture.WaitForElement(mainWindow, AutomationIds.TitleEntry);
+            // Step 3: a title typed now comes out in the new format
+            _fixture.TypeText(_fixture.WaitForElement(mainWindow, AutomationIds.TicketEntry), "123");
+            _fixture.TypeText(_fixture.WaitForElement(mainWindow, AutomationIds.TitleEntry), "my test title");
 
-            _fixture.TypeText(ticketEntry, "123");
-            _fixture.TypeText(titleEntry, "my test title");
-            Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
-
-            var previewLabel = _fixture.FindByAutomationId(mainWindow, AutomationIds.PreviewLabel);
-            Assert.NotNull(previewLabel);
-            var updatedPreview = previewLabel.Properties.Name.ValueOrDefault;
-            Assert.NotNull(updatedPreview);
+            const string expected = "feature/123_my_test_title";
+            var preview = _fixture.WaitForElement(mainWindow, AutomationIds.PreviewLabel);
+            Assert.Equal(expected, AppTestFixture.WaitForText(preview, t => t == expected));
         }
         finally
         {
@@ -332,93 +166,66 @@ public class Epic6_SettingsTests
     public void PrefixSeparatorPicker_IsPresent() // FR20
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
 
         var separatorPicker = _fixture.WaitForElement(settingsWindow, AutomationIds.PrefixSeparatorPicker);
         Assert.NotNull(separatorPicker);
-
-        CleanupToMainPage();
     }
 
     [Fact]
     public void TicketSeparatorPicker_IsPresent() // FR21
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
 
         var separatorPicker = _fixture.WaitForElement(settingsWindow, AutomationIds.TicketSeparatorPicker);
         Assert.NotNull(separatorPicker);
-
-        CleanupToMainPage();
     }
 
     [Fact]
     public void AutoCloseDelayPicker_IsPresent() // FR22
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
 
         var delayPicker = _fixture.WaitForElement(settingsWindow, AutomationIds.AutoCloseDelayPicker);
         Assert.NotNull(delayPicker);
-
-        CleanupToMainPage();
     }
 
     [Fact]
     public void StartWithWindowsSwitch_IsPresent() // FR23
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
 
         var startSwitch = _fixture.WaitForElement(settingsWindow, AutomationIds.StartWithWindowsSwitch);
         Assert.NotNull(startSwitch);
-
-        CleanupToMainPage();
     }
 
     [Fact]
     public void StartMinimizedSwitch_IsPresent() // FR23
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
 
         var minimizedSwitch = _fixture.WaitForElement(settingsWindow, AutomationIds.StartMinimizedSwitch);
         Assert.NotNull(minimizedSwitch);
-
-        CleanupToMainPage();
     }
 
     [Fact]
     public void SettingsPersistence_AcrossAppRestart_SettingPreserved() // FR29
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
         var titleFormatPicker = _fixture.WaitForElement(settingsWindow, AutomationIds.TitleFormatPicker);
-        var comboBox = titleFormatPicker.AsComboBox();
-        var original = comboBox?.SelectedItem?.Text;
+        var original = titleFormatPicker.AsComboBox().SelectedItem?.Text;
         try
         {
-            string? selectedValue = null;
-            if (comboBox is not null && comboBox.Items.Length > 1)
-            {
-                comboBox.Select(1);
-                Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
-                selectedValue = comboBox.SelectedItem?.Text;
-            }
+            var selectedValue = _fixture.ReadComboItems(titleFormatPicker).First(t => t != original);
+            _fixture.SelectComboItem(titleFormatPicker, selectedValue);
 
-            if (selectedValue is null)
-                return;
-
-            // Close and relaunch
-            ResetApp();
-            settingsWindow = NavigateToSettings();
-
-            var reopenedPicker = _fixture.WaitForElement(settingsWindow, AutomationIds.TitleFormatPicker);
-            var reopenedCombo = reopenedPicker.AsComboBox();
-            Assert.NotNull(reopenedCombo);
-            Assert.Equal(selectedValue, reopenedCombo.SelectedItem?.Text);
-
-            CleanupToMainPage();
+            RelaunchAfterSaving();
+            Assert.Equal(selectedValue, SelectedIn(AutomationIds.TitleFormatPicker));
         }
         finally
         {
@@ -430,9 +237,9 @@ public class Epic6_SettingsTests
     public void DoneButton_ReturnsToMainPage() // FR17
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
 
-        var mainWindow = NavigateBackToMain();
+        var mainWindow = _fixture.CloseSettings();
 
         var ticketEntry = _fixture.WaitForElement(mainWindow, AutomationIds.TicketEntry, TimeSpan.FromSeconds(3));
         Assert.NotNull(ticketEntry);
@@ -445,17 +252,17 @@ public class Epic6_SettingsTests
     public void LanguagePicker_Ukrainian_AppliesAfterRestart() // interface languages
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
         var picker = _fixture.WaitForElement(settingsWindow, AutomationIds.LanguagePicker);
         Assert.Null(_fixture.FindByAutomationId(settingsWindow, AutomationIds.LanguageRestartNote));
         try
         {
             _fixture.SelectComboItem(picker, "Українська");
             Assert.Equal("Українська", picker.AsComboBox().SelectedItem?.Text);
-            Assert.NotNull(_fixture.WaitForElementInRawView(settingsWindow, AutomationIds.LanguageRestartNote, TimeSpan.FromSeconds(3)));
+            Assert.NotNull(_fixture.WaitForElement(settingsWindow, AutomationIds.LanguageRestartNote, TimeSpan.FromSeconds(3)));
 
-            ResetApp();
-            settingsWindow = NavigateToSettings();
+            RelaunchAfterSaving();
+            settingsWindow = _fixture.OpenSettings();
             Assert.NotNull(_fixture.WaitForElementByName(settingsWindow, "Налаштування", TimeSpan.FromSeconds(3)));
             Assert.Null(_fixture.FindByName(settingsWindow, "Settings"));
         }
@@ -465,10 +272,9 @@ public class Epic6_SettingsTests
             // test looks for English texts. The first item is the system default.
             try
             {
-                var window = NavigateToSettings();
+                var window = _fixture.OpenSettings();
                 _fixture.WaitForElement(window, AutomationIds.LanguagePicker).AsComboBox().Select(0);
-                Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
-                ResetApp();
+                RelaunchAfterSaving();
             }
             catch (Exception ex)
             {
@@ -481,21 +287,16 @@ public class Epic6_SettingsTests
     public void ThemePicker_HasLightDarkSystemOptions() // FR24
     {
         _fixture.EnsureRunning();
-        var settingsWindow = NavigateToSettings();
+        var settingsWindow = _fixture.OpenSettings();
 
         var themePicker = _fixture.WaitForElement(settingsWindow, AutomationIds.ThemePicker);
         Assert.NotNull(themePicker);
 
-        var comboBox = themePicker.AsComboBox();
-        Assert.NotNull(comboBox);
-        Assert.True(comboBox.Items.Length >= 3,
+        var itemTexts = _fixture.ReadComboItems(themePicker).Select(t => t.ToLowerInvariant()).ToArray();
+        Assert.True(itemTexts.Length >= 3,
             "Theme picker should have at least 3 options (Light, Dark, System).");
-
-        var itemTexts = comboBox.Items.Select(i => i.Text.ToLowerInvariant()).ToArray();
         Assert.Contains(itemTexts, t => t.Contains("light"));
         Assert.Contains(itemTexts, t => t.Contains("dark"));
         Assert.Contains(itemTexts, t => t.Contains("system"));
-
-        CleanupToMainPage();
     }
 }

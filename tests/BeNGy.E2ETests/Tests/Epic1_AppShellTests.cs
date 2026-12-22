@@ -119,9 +119,10 @@ public class Epic1_AppShellTests
         // the window on Window.Created and MAUI activates (shows) it right after,
         // which made every launch open the palette, including at sign-in.
         // The very first launch opens the palette on purpose (see the next test):
-        // have that one behind us. The wait lets it record itself.
+        // have that one behind us, once it has recorded itself.
         _fixture.LaunchApp(summon: false);
-        Thread.Sleep(3000);
+        Assert.True(_fixture.WaitForSavedSetting("first_launch_done", TimeSpan.FromSeconds(10)),
+            "The first launch should record itself.");
         var app = _fixture.LaunchApp(summon: false);
         try
         {
@@ -146,7 +147,7 @@ public class Epic1_AppShellTests
         _fixture.LaunchApp(summon: false, freshSettings: true);
         try
         {
-            var shown = Retry.WhileFalse(_fixture.HasVisibleMainWindow, TimeSpan.FromSeconds(5), TimeSpan.FromMilliseconds(100));
+            var shown = Retry.WhileFalse(_fixture.HasVisibleMainWindow, TimeSpan.FromSeconds(5), TimeSpan.FromMilliseconds(50));
             Assert.True(shown.Result, "The first launch should open the palette.");
         }
         finally
@@ -171,16 +172,8 @@ public class Epic1_AppShellTests
         Keyboard.TypeSimultaneously(VirtualKeyShort.ALT, VirtualKeyShort.F4);
         _fixture.WaitForWindowClose(TimeSpan.FromSeconds(5));
 
-        var notifyIcon = _fixture.FindTrayIcon();
-        if (notifyIcon is null)
-            Assert.Fail("Could not locate the BeNGy tray icon, even in the overflow flyout.");
-
-        notifyIcon.RightClick();
-        Wait.UntilInputIsProcessed(TimeSpan.FromSeconds(1));
-
+        var openItem = _fixture.OpenTrayMenu("Open");
         var desktop = _fixture.Automation.GetDesktop();
-        var openItem = desktop.FindFirstDescendant(
-            _fixture.Automation.ConditionFactory.ByName("Open"));
         var settingsItem = desktop.FindFirstDescendant(
             _fixture.Automation.ConditionFactory.ByName("Settings"));
         var exitItem = desktop.FindFirstDescendant(
@@ -192,7 +185,7 @@ public class Epic1_AppShellTests
 
         // Click Open to restore window for subsequent tests
         openItem.Click();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
+        Assert.True(AppTestFixture.WaitUntil(_fixture.HasVisibleMainWindow), "Tray 'Open' should show the window.");
     }
 
     [Fact]
@@ -209,20 +202,10 @@ public class Epic1_AppShellTests
 
         try
         {
-            var notifyIcon = _fixture.FindTrayIcon();
-            if (notifyIcon is null)
-                Assert.Fail("Could not locate the BeNGy tray icon, even in the overflow flyout.");
-
-            notifyIcon.RightClick();
-            Wait.UntilInputIsProcessed(TimeSpan.FromSeconds(1));
-
-            var exitItem = _fixture.Automation.GetDesktop().FindFirstDescendant(
-                _fixture.Automation.ConditionFactory.ByName("Exit"));
-            Assert.NotNull(exitItem);
-            exitItem.Click();
+            _fixture.OpenTrayMenu("Exit").Click();
 
             // Process should terminate
-            var exited = Retry.WhileFalse(() => app.HasExited, TimeSpan.FromSeconds(5), TimeSpan.FromMilliseconds(250));
+            var exited = Retry.WhileFalse(() => app.HasExited, TimeSpan.FromSeconds(5), TimeSpan.FromMilliseconds(50));
             Assert.True(exited.Result, "Process should have terminated after Exit.");
         }
         finally

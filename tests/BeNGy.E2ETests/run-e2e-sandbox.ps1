@@ -14,13 +14,12 @@
       - clipboard redirection is disabled, so the host clipboard is untouched,
       - the app's preferences live in the sandbox's throwaway profile, so the
         suite's known settings mutations never reach your real settings,
+      - the app is copied to the sandbox's own disk, where it starts faster,
       - results are written to a writable mount and copied to
         TestResults\sandbox.trx when the run finishes.
 
-    Verified baseline: the sandbox produces bit-for-bit the same pass/fail set
-    as a host run (checked 2026-08-05), so it is a faithful environment. Since
-    2026-09-27 the expected result is ALL tests passing (65/65); any failure is
-    a regression. A busy host (CPU pegged, or a Moonlight stream) poisons runs
+    The expected result is ALL tests passing; any failure is a regression. A
+    full run takes about 2 minutes, plus half a minute for the sandbox to start. A busy host (CPU pegged, or a Moonlight stream) poisons runs
     with app-launch timeouts: rerun on a quiet machine before believing one.
 
 .NOTES
@@ -127,7 +126,12 @@ $env:DOTNET_ROOT = "$desk\dotnet"
 $env:PATH = "$desk\dotnet;" + $env:PATH
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE = '1'
-$env:BENGY_EXE_PATH = "$desk\{REPO}\{APPEXE}"
+# The app runs from the guest's own disk: the suite starts it about 20 times,
+# and starting from the mapped folder is slower every time.
+$copy = [Diagnostics.Stopwatch]::StartNew()
+robocopy (Split-Path "$desk\{REPO}\{APPEXE}") C:\BeNGy /E /MT:16 /NFL /NDL /NJH /NJS /NP | Out-Null
+"App copied in $([int]$copy.Elapsed.TotalSeconds) s"
+$env:BENGY_EXE_PATH = "C:\BeNGy\$(Split-Path '{APPEXE}' -Leaf)"
 # Guest-LOCAL path on purpose: the app appends to this file from inside a
 # window procedure, and a stall on the mapped-folder share would freeze the
 # app's UI thread. Copied to the mapped work dir after the run.
@@ -216,8 +220,16 @@ Start-Process $wsbPath
 
 $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
 $doneFile = Join-Path $work 'DONE.txt'
+$sessionCheck = (Get-Date).AddSeconds(60)   # the session takes a while to be listed
 while ((Get-Date) -lt $deadline -and -not (Test-Path $doneFile)) {
-    Start-Sleep -Seconds 15
+    Start-Sleep -Seconds 2
+    if ((Get-Date) -gt $sessionCheck) {
+        # Closed by hand or crashed: no result will come, don't wait it out.
+        if (-not (Test-SandboxSessionActive) -and -not (Test-Path $doneFile)) {
+            throw "The sandbox closed before the tests finished. Transcript: $work\transcript.txt"
+        }
+        $sessionCheck = (Get-Date).AddSeconds(10)
+    }
 }
 
 if (-not (Test-Path $doneFile)) {
@@ -242,6 +254,8 @@ if (Test-Path $trx) {
     [xml]$x = Get-Content $trx
     $c = $x.TestRun.ResultSummary.Counters
     Write-Host ("Result: {0} total, {1} passed, {2} failed  (TRX copied to {3})" -f $c.total, $c.passed, $c.failed, (Join-Path $dest 'sandbox.trx'))
+    $t = $x.TestRun.Times
+    Write-Host ("Test time: {0:N0} s" -f ([datetimeoffset]$t.finish - [datetimeoffset]$t.start).TotalSeconds)
 } else {
     Write-Warning "Run finished but no TRX was produced. See $work\test-output.txt"
 }

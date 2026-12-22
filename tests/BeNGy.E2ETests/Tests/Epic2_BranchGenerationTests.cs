@@ -23,19 +23,36 @@ public class Epic2_BranchGenerationTests
         return _fixture.GetMainWindow();
     }
 
+    /// <summary>
+    /// Opens the dropdown and picks an item with the mouse. WinUI ignores a click
+    /// while the dropdown is still sliding open, although the item already reports
+    /// its final place, so a click that did nothing is repeated.
+    /// </summary>
+    private static void ClickComboItem(ComboBox comboBox, string text)
+    {
+        for (var attempt = 0; attempt < 3; attempt++)
+        {
+            comboBox.Expand();
+            ComboBoxItem? item = null;
+            AppTestFixture.WaitUntil(() =>
+                (item = comboBox.Items.FirstOrDefault(i => i.Text.Equals(text, StringComparison.OrdinalIgnoreCase))) is not null);
+            Assert.NotNull(item);
+            AppTestFixture.WaitForStableBounds(item);
+            item.Click();
+            if (AppTestFixture.WaitUntil(() => comboBox.SelectedItem?.Text == text, TimeSpan.FromSeconds(1)))
+                return;
+        }
+    }
+
     [Fact]
     public void PrefixPicker_Loaded_ContainsExpectedPrefixes() // FR7
     {
         // Arrange
         var window = GetWindow();
         var picker = _fixture.WaitForElement(window, AutomationIds.PrefixPicker);
-        var comboBox = picker.AsComboBox();
 
         // Act
-        comboBox.Expand();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
-        var items = comboBox.Items.Select(i => i.Text.ToLowerInvariant()).ToList();
-        comboBox.Collapse();
+        var items = _fixture.ReadComboItems(picker).Select(i => i.ToLowerInvariant()).ToList();
 
         // Assert
         Assert.Contains("feature", items);
@@ -67,13 +84,7 @@ public class Epic2_BranchGenerationTests
         var comboBox = picker.AsComboBox();
 
         // Act — select "bugfix"
-        comboBox.Expand();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
-        var bugfixItem = comboBox.Items.FirstOrDefault(
-            i => i.Text.Equals("bugfix", StringComparison.OrdinalIgnoreCase));
-        Assert.NotNull(bugfixItem);
-        bugfixItem.Click();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
+        ClickComboItem(comboBox, "bugfix");
 
         // Assert
         Assert.Equal("bugfix", comboBox.SelectedItem?.Text?.ToLowerInvariant());
@@ -88,10 +99,10 @@ public class Epic2_BranchGenerationTests
 
         // Act
         _fixture.TypeText(ticketEntry, "PROJ-123");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
 
         // Assert
         var textBox = ticketEntry.AsTextBox();
+        AppTestFixture.WaitUntil(() => textBox.Text == "PROJ-123");
         Assert.Equal("PROJ-123", textBox.Text);
     }
 
@@ -104,10 +115,10 @@ public class Epic2_BranchGenerationTests
 
         // Act
         _fixture.TypeText(titleEntry, "Add user login");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
 
         // Assert
         var textBox = titleEntry.AsTextBox();
+        AppTestFixture.WaitUntil(() => textBox.Text == "Add user login");
         Assert.Equal("Add user login", textBox.Text);
     }
 
@@ -121,10 +132,9 @@ public class Epic2_BranchGenerationTests
 
         // Act
         _fixture.TypeText(ticketEntry, "PROJ-456");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert — preview should contain the ticket text
-        var previewText = previewLabel.AsLabel().Text;
+        var previewText = AppTestFixture.WaitForText(previewLabel, t => t.Contains("PROJ-456"));
         Assert.Contains("PROJ-456", previewText);
     }
 
@@ -138,10 +148,9 @@ public class Epic2_BranchGenerationTests
 
         // Act
         _fixture.TypeText(titleEntry, "Add user login");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert — title should be kebab-cased in preview
-        var previewText = previewLabel.AsLabel().Text;
+        var previewText = AppTestFixture.WaitForText(previewLabel, t => t.Contains("add-user-login"));
         Assert.Contains("add-user-login", previewText);
     }
 
@@ -157,12 +166,10 @@ public class Epic2_BranchGenerationTests
 
         // Act
         _fixture.TypeText(ticketEntry, "PROJ-123");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
         _fixture.TypeText(titleEntry, "Add user login");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert — full format: prefix/ticket_kebab-title
-        var previewText = previewLabel.AsLabel().Text;
+        var previewText = AppTestFixture.WaitForText(previewLabel, t => t == "feature/PROJ-123_add-user-login");
         Assert.Equal("feature/PROJ-123_add-user-login", previewText);
     }
 
@@ -177,22 +184,15 @@ public class Epic2_BranchGenerationTests
         var previewLabel = _fixture.WaitForElement(window, AutomationIds.PreviewLabel);
 
         _fixture.TypeText(ticketEntry, "PROJ-123");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
         _fixture.TypeText(titleEntry, "Fix bug");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
+        AppTestFixture.WaitForText(previewLabel, t => t.EndsWith("_fix-bug"));
 
         // Act — change prefix to hotfix
         var comboBox = prefixPicker.AsComboBox();
-        comboBox.Expand();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
-        var hotfixItem = comboBox.Items.FirstOrDefault(
-            i => i.Text.Equals("hotfix", StringComparison.OrdinalIgnoreCase));
-        Assert.NotNull(hotfixItem);
-        hotfixItem.Click();
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
+        ClickComboItem(comboBox, "hotfix");
 
         // Assert — preview should now start with "hotfix/"
-        var previewText = previewLabel.AsLabel().Text;
+        var previewText = AppTestFixture.WaitForText(previewLabel, t => t.StartsWith("hotfix/"));
         Assert.StartsWith("hotfix/", previewText);
     }
 
@@ -206,9 +206,9 @@ public class Epic2_BranchGenerationTests
         var window = _fixture.GetMainWindow();
         _fixture.WaitForElement(window, AutomationIds.TicketEntry);
 
-        // Assert — ticket field should have focus on window open
-        // Give the app a moment to set initial focus
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
+        // Assert — ticket field gets the focus once the window is open
+        AppTestFixture.WaitUntil(() =>
+            _fixture.Automation.FocusedElement()?.AutomationId == AutomationIds.TicketEntry);
 
         var focusedElement = _fixture.Automation.FocusedElement();
         Assert.NotNull(focusedElement);

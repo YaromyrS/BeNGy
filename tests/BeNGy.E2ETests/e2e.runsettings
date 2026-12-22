@@ -20,14 +20,14 @@
   Applied automatically: the csproj points RunSettingsFilePath here, so a plain
   `dotnet test` is guarded without passing the settings flag by hand.
 
-  Reference points for the budgets: the slowest legitimate test is ~25s
-  (ThemeChange_UIReflectsChange_WindowRemainsUsable) and a full green run is
-  roughly 4 minutes.
+  Reference points for the budgets: the slowest test is ~10s
+  (LanguagePicker_Ukrainian_AppliesAfterRestart, three launches) and a full green
+  run is roughly 2 minutes.
 -->
 <RunSettings>
 
   <RunConfiguration>
-    <!-- Hard ceiling for the entire session: 15 minutes. A full run takes ~4. -->
+    <!-- Hard ceiling for the entire session: 15 minutes. A full run takes ~2. -->
     <TestSessionTimeout>900000</TestSessionTimeout>
 
     <!-- The UI suite is serialised through a single app instance anyway. -->
@@ -38,8 +38,8 @@
     <DataCollectors>
       <!--
         Aborts the run if any single test makes no progress for 2 minutes and
-        writes a process dump. The slowest real test is ~25s, so 2 minutes is
-        roughly 5x headroom and still fails fast enough to leave unattended.
+        writes a process dump. The slowest real test is ~10s, but the first
+        launch in a new sandbox may take up to a minute, and 2 minutes still fails fast enough to leave unattended.
       -->
       <DataCollector friendlyName="blame" enabled="True">
         <Configuration>

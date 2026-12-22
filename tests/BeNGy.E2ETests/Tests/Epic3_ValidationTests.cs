@@ -25,6 +25,14 @@ public class Epic3_ValidationTests
         return _fixture.GetMainWindow();
     }
 
+    /// <summary>
+    /// The branch name and the verdict change together, so once the preview shows
+    /// the new name, "no warning" is about this input and not the previous one.
+    /// </summary>
+    private void WaitForPreview(Window window, string expected) =>
+        Assert.Equal(expected, AppTestFixture.WaitForText(
+            _fixture.WaitForElement(window, AutomationIds.PreviewLabel), t => t == expected));
+
     [Fact]
     public void Validation_ValidInput_ShowsNoWarning() // FR12
     {
@@ -38,9 +46,8 @@ public class Epic3_ValidationTests
 
         // Act — enter valid input
         _fixture.TypeText(ticketEntry, "PROJ-123");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(300));
         _fixture.TypeText(titleEntry, "valid-title");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
+        WaitForPreview(window, "feature/PROJ-123_valid-title");
 
         // Assert — no warning UI. The InfoBar container itself has no UIA peer
         // (WinUI Border/panels don't), so anchor on the message label inside it.
@@ -58,11 +65,10 @@ public class Epic3_ValidationTests
 
         // Act — enter title with invalid character
         _fixture.TypeText(titleEntry, "bad?title");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert — the warning InfoBar should be visible. Anchor on the message
         // label inside it: the container itself has no UIA peer.
-        var warningMessage = _fixture.WaitForElement(window, AutomationIds.ValidationMessageLabel);
+        var warningMessage = _fixture.WaitForVisibleElement(window, AutomationIds.ValidationMessageLabel);
         Assert.NotNull(warningMessage);
         Assert.False(warningMessage.IsOffscreen,
             "Warning InfoBar should be visible for invalid input.");
@@ -77,10 +83,9 @@ public class Epic3_ValidationTests
 
         // Act — enter title with a question mark
         _fixture.TypeText(titleEntry, "bad?title");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert — the warning message names the "?" character
-        var messageLabel = _fixture.WaitForElement(window, AutomationIds.ValidationMessageLabel);
+        var messageLabel = _fixture.WaitForVisibleElement(window, AutomationIds.ValidationMessageLabel);
         var labelText = messageLabel.AsLabel().Text;
         Assert.Contains("?", labelText);
     }
@@ -94,10 +99,9 @@ public class Epic3_ValidationTests
 
         // Act — enter ticket with a space
         _fixture.TypeText(ticketEntry, "PROJ 123");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert — the warning message spells out "space"
-        var messageLabel = _fixture.WaitForElement(window, AutomationIds.ValidationMessageLabel);
+        var messageLabel = _fixture.WaitForVisibleElement(window, AutomationIds.ValidationMessageLabel);
         var labelText = messageLabel.AsLabel().Text;
         Assert.Contains("space", labelText, StringComparison.OrdinalIgnoreCase);
     }
@@ -111,10 +115,9 @@ public class Epic3_ValidationTests
 
         // Act — enter title with multiple invalid characters
         _fixture.TypeText(titleEntry, "bad?ti~tle");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert — both invalid chars are named in the warning message
-        var messageLabel = _fixture.WaitForElement(window, AutomationIds.ValidationMessageLabel);
+        var messageLabel = _fixture.WaitForVisibleElement(window, AutomationIds.ValidationMessageLabel);
         var labelText = messageLabel.AsLabel().Text;
         Assert.Contains("?", labelText);
         Assert.Contains("~", labelText);
@@ -128,15 +131,16 @@ public class Epic3_ValidationTests
         var titleEntry = _fixture.WaitForElement(window, AutomationIds.TitleEntry);
 
         _fixture.TypeText(titleEntry, "bad?title");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Verify warning is showing (via the message label; the container has no UIA peer)
-        var warningMessage = _fixture.WaitForElement(window, AutomationIds.ValidationMessageLabel);
+        var warningMessage = _fixture.WaitForVisibleElement(window, AutomationIds.ValidationMessageLabel);
         Assert.False(warningMessage.IsOffscreen);
 
         // Act — fix the input
         _fixture.TypeText(titleEntry, "good-title");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
+        WaitForPreview(window, "feature/good-title");
+        AppTestFixture.WaitUntil(() =>
+            _fixture.FindByAutomationId(window, AutomationIds.ValidationMessageLabel) is null or { IsOffscreen: true });
 
         // Assert — the warning disappears; valid input shows no verdict UI
         var warningAfter = _fixture.FindByAutomationId(window, AutomationIds.ValidationMessageLabel);
@@ -153,11 +157,9 @@ public class Epic3_ValidationTests
 
         // Act — enter invalid input
         _fixture.TypeText(titleEntry, "bad?title");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
         // Assert — validation message should be present and NOT contain "ERROR"
-        var validationMessage = _fixture.FindByAutomationId(window, AutomationIds.ValidationMessageLabel);
-        Assert.NotNull(validationMessage);
+        var validationMessage = _fixture.WaitForVisibleElement(window, AutomationIds.ValidationMessageLabel);
         var messageText = validationMessage.AsLabel().Text;
         Assert.False(string.IsNullOrWhiteSpace(messageText),
             "Validation message should not be empty.");
@@ -173,7 +175,8 @@ public class Epic3_ValidationTests
 
         // Act — enter invalid input
         _fixture.TypeText(titleEntry, "bad?title");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
+        // The button is disabled on an empty form too: wait for the verdict.
+        _fixture.WaitForVisibleElement(window, AutomationIds.ValidationMessageLabel);
 
         // Assert — copy button should be disabled
         var copyButton = _fixture.WaitForElement(window, AutomationIds.CopyButton);

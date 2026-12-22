@@ -77,13 +77,14 @@ public class LayoutFitTests
 
         var titleEntry = _fixture.WaitForElement(window, AutomationIds.TitleEntry);
         _fixture.TypeText(titleEntry, "bad?title");
-        Wait.UntilInputIsProcessed(TimeSpan.FromMilliseconds(500));
 
-        var windowBounds = window.BoundingRectangle;
+        // The window grows for the warning: measure once both have settled.
+        AppTestFixture.WaitForStableBounds(_fixture.WaitForVisibleElement(window, AutomationIds.ValidationMessageLabel));
+        var windowBounds = AppTestFixture.WaitForStableBounds(window);
         var copyButton = _fixture.WaitForElement(window, AutomationIds.CopyButton);
         // Bottom-most element of the invalid state is the warning message inside
         // the InfoBar (its only text since the duplicate characters row went).
-        var warning = _fixture.WaitForElement(window, AutomationIds.ValidationMessageLabel);
+        var warning = _fixture.WaitForVisibleElement(window, AutomationIds.ValidationMessageLabel);
 
         _output.WriteLine($"window:     {windowBounds}");
         _output.WriteLine($"copyButton: {copyButton.BoundingRectangle}");
