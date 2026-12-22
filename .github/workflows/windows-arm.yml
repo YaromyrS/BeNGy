@@ -94,6 +94,13 @@ jobs:
         if: failure()
         run: Get-ChildItem artifacts/e2e/diag -Filter *.txt -ErrorAction Ignore | ForEach-Object { "=== $($_.Name)"; Get-Content $_ -TotalCount 60 }
 
+      - name: Crashes Windows recorded
+        if: failure()
+        run: |
+          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'Application Error', '.NET Runtime', 'Application Hang', 'Windows Error Reporting' } -ErrorAction Ignore |
+            Where-Object Message -like '*BeNGy*' | Sort-Object TimeCreated |
+            ForEach-Object { "=== $($_.TimeCreated.ToString('HH:mm:ss')) $($_.ProviderName) $($_.Id)"; $_.Message }
+
       - name: Uninstall the MSI
         run: |
           Get-Process BeNGy -ErrorAction Ignore | Stop-Process -Force

@@ -96,8 +96,12 @@ public class TaskbarTests
     {
         var taskbar = FindWindow("Shell_TrayWnd", null);
         if (taskbar == IntPtr.Zero) return;
+        GetWindowThreadProcessId(taskbar, out var explorerId);
+        using var explorer = Process.GetProcessById((int)explorerId);
         PostMessage(taskbar, WM_EXIT_EXPLORER, IntPtr.Zero, IntPtr.Zero);
-        AppTestFixture.WaitUntil(() => FindWindow("Shell_TrayWnd", null) == IntPtr.Zero, TimeSpan.FromSeconds(15));
+        // The window goes first and the process a little later. An explorer.exe started
+        // in between leaves the taskbar to the old one, so there would be none.
+        Assert.True(explorer.WaitForExit(TimeSpan.FromSeconds(15)), "Explorer did not exit.");
         Assert.Equal(IntPtr.Zero, FindWindow("Shell_TrayWnd", null));
     }
 
@@ -114,6 +118,9 @@ public class TaskbarTests
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern IntPtr FindWindow(string className, string? windowName);
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
 
     [DllImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
