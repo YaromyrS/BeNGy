@@ -33,8 +33,12 @@ case $package in
         fi
         bin=/usr/bin ;;
     *.tar.gz)
-        apt-get update -q >/dev/null
-        apt-get install -yq --no-install-recommends libgtk-4-1 libadwaita-1-0 libicu74 >/dev/null
+        if command -v pacman >/dev/null; then
+            pacman -Syu --noconfirm --needed gtk4 libadwaita icu >/dev/null
+        else
+            apt-get update -q >/dev/null
+            apt-get install -yq --no-install-recommends libgtk-4-1 libadwaita-1-0 libicu74 >/dev/null
+        fi
         mkdir /tmp/download && tar -xzf "$package" -C /tmp/download
         sh /tmp/download/bengy/install.sh
         bin=$HOME/.local/bin; remove() { sh /tmp/download/bengy/install.sh --uninstall; } ;;
@@ -48,6 +52,9 @@ if command -v apt-get >/dev/null; then
 elif command -v dnf >/dev/null; then
     dnf install -yq --setopt=install_weak_deps=False git-core xorg-x11-server-Xvfb xdpyinfo xdotool xclip ImageMagick dbus-daemon \
         dejavu-sans-fonts adwaita-icon-theme desktop-file-utils appstream procps-ng librsvg2-tools >/dev/null
+elif command -v pacman >/dev/null; then
+    pacman -S --noconfirm --needed git xorg-server-xvfb xorg-xdpyinfo xdotool xclip imagemagick dbus \
+        ttf-dejavu adwaita-icon-theme desktop-file-utils appstream procps-ng librsvg >/dev/null
 else
     zypper -q --non-interactive install --no-recommends git-core xorg-x11-server-Xvfb xdpyinfo xdotool xclip ImageMagick dbus-1 dbus-1-daemon \
         dejavu-fonts adwaita-icon-theme desktop-file-utils AppStream findutils rsvg-convert >/dev/null

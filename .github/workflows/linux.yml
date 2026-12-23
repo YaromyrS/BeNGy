@@ -103,6 +103,7 @@ jobs:
           - { arch: x64, file: BeNGy-x64.rpm, system: 'fedora:latest' }
           - { arch: x64, file: BeNGy-x64.rpm, system: 'opensuse/tumbleweed' }
           - { arch: x64, file: BeNGy-linux-x64.tar.gz, system: 'ubuntu:24.04' }
+          - { arch: x64, file: BeNGy-linux-x64.tar.gz, system: 'archlinux:latest' }
           - { arch: arm64, file: BeNGy-arm64.deb, system: 'debian:13' }
           - { arch: arm64, file: BeNGy-arm64.rpm, system: 'fedora:latest' }
           - { arch: arm64, file: BeNGy-linux-arm64.tar.gz, system: 'ubuntu:24.04' }
