@@ -43,9 +43,22 @@ function Send([string]$keys) { [System.Windows.Forms.SendKeys]::SendWait($keys);
 
 $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -format json | ConvertFrom-Json
 Write-Host "$($vs.displayName) $($vs.installationVersion)"
-$install = Start-Process "$($vs.installationPath)\Common7\IDE\VSIXInstaller.exe" "/quiet /logFile:bengy-vsix.log /instanceIds:$($vs.instanceId) `"$((Resolve-Path $Vsix).Path)`"" -Wait -PassThru
-Check 'The package installs' ($install.ExitCode -eq 0) "exit code $($install.ExitCode)"
-if ($install.ExitCode -ne 0) { Get-Content "$env:TEMP\bengy-vsix.log" -Tail 60 -ErrorAction Ignore; exit $script:failed }
+# VSIXInstaller hands an extension of this kind over to Visual Studio Installer, ends
+# with exit code 1 and leaves it running.
+Start-Process "$($vs.installationPath)\Common7\IDE\VSIXInstaller.exe" "/quiet /logFile:bengy-vsix.log /instanceIds:$($vs.instanceId) `"$((Resolve-Path $Vsix).Path)`"" -Wait
+$sw = [Diagnostics.Stopwatch]::StartNew(); $quiet = 0
+while ($sw.Elapsed.TotalSeconds -lt 300 -and $quiet -lt 5) {
+    Start-Sleep -Seconds 2
+    if (Get-Process setup, vs_installer*, VSIXInstaller -ErrorAction Ignore) { $quiet = 0 } else { $quiet++ }
+}
+$places = "$env:LOCALAPPDATA\Microsoft\VisualStudio", "$($vs.installationPath)\Common7\IDE\Extensions", "$($vs.installationPath)\Common7\IDE\VSExtensions", "$env:ProgramData\Microsoft\VisualStudio"
+$installed = Get-ChildItem $places -Recurse -Filter BeNGy.VisualStudio.dll -ErrorAction Ignore | Select-Object -First 1
+Check 'The package installs' ($null -ne $installed) "$($installed.DirectoryName) after $([int]$sw.Elapsed.TotalSeconds) s"
+if (-not $installed) {
+    Get-ChildItem $env:TEMP -Filter *.log | Where-Object LastWriteTime -gt (Get-Date).AddMinutes(-10) | Sort-Object LastWriteTime | ForEach-Object {
+        "=== $($_.Name)"; Get-Content $_.FullName -Tail 25 | ForEach-Object { $_.Substring(0, [Math]::Min(300, $_.Length)) } }
+    exit $script:failed
+}
 
 $demo = Join-Path $env:RUNNER_TEMP 'demo'
 dotnet new console -o "$demo\app" | Out-Null
