@@ -53,8 +53,9 @@ public class GitValidator : IGitValidator
             }
         }
 
-        // Check for leading/trailing dots
-        if (branchName.StartsWith('.') || branchName.EndsWith('.'))
+        // Check for leading/trailing dots. Git wants no leading one in any part
+        // between slashes: ".NET upgrade" would make "feature/.net-upgrade".
+        if (branchName.StartsWith('.') || branchName.Contains("/.") || branchName.EndsWith('.'))
         {
             errors.Add(Strings.Validation_DotEdge);
         }
@@ -71,8 +72,8 @@ public class GitValidator : IGitValidator
             errors.Add(Strings.Validation_ConsecutiveSlashes);
         }
 
-        // Check for .lock suffix
-        if (branchName.EndsWith(".lock"))
+        // Check for .lock suffix, again in every part
+        if (branchName.EndsWith(".lock") || branchName.Contains(".lock/"))
         {
             errors.Add(Strings.Validation_LockSuffix);
         }

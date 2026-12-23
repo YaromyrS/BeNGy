@@ -1,0 +1,48 @@
+[
+  { "ticket": "PROJ-123", "title": "Add user login", "name": "feature/PROJ-123_add-user-login" },
+  { "ticket": "", "title": "Add user login", "name": "feature/add-user-login" },
+  { "ticket": "PROJ-123", "title": "", "name": "feature/PROJ-123" },
+  { "ticket": "", "title": "", "name": "", "problems": ["Branch name cannot be empty"] },
+  { "ticket": "  ", "title": " \t ", "name": "", "problems": ["Branch name cannot be empty"] },
+  { "prefix": "bugfix", "ticket": "PROJ-9", "title": "Crash", "name": "bugfix/PROJ-9_crash" },
+  { "prefix": "", "ticket": "PROJ-9", "title": "Crash", "name": "/PROJ-9_crash", "problems": ["Cannot start or end with a slash"] },
+
+  { "ticket": "T-1", "title": "  spaced  out  ", "name": "feature/T-1_spaced-out" },
+  { "ticket": "T-1", "title": "under_score_case", "name": "feature/T-1_under-score-case" },
+  { "ticket": "T-1", "title": "camelCaseInput", "name": "feature/T-1_camel-case-input" },
+  { "ticket": "T-1", "title": "ALLCAPS", "name": "feature/T-1_allcaps" },
+  { "ticket": "T-1", "title": "a - b", "name": "feature/T-1_a---b" },
+  { "ticket": "T-1", "title": "no\u00a0break\u3000wide\u0085next", "name": "feature/T-1_no-break-wide-next" },
+  { "ticket": "T-1", "title": "zero\ufeffwidth", "name": "feature/T-1_zero\ufeffwidth" },
+
+  { "format": "snake_case", "ticket": "T-1", "title": "Add user login", "name": "feature/T-1_add_user_login" },
+  { "format": "snake_case", "ticket": "T-1", "title": "kebab-case-input", "name": "feature/T-1_kebab_case_input" },
+  { "format": "snake_case", "ticket": "T-1", "title": "camelCaseInput", "name": "feature/T-1_camel_case_input" },
+  { "format": "PascalCase", "ticket": "T-1", "title": "add user login", "name": "feature/T-1_AddUserLogin" },
+  { "format": "PascalCase", "ticket": "T-1", "title": "kebab-case under_score", "name": "feature/T-1_KebabCaseUnderScore" },
+  { "format": "PascalCase", "ticket": "T-1", "title": "fix HTTP bug", "name": "feature/T-1_FixHttpBug" },
+  { "format": "something else", "ticket": "T-1", "title": "Add user login", "name": "feature/T-1_add-user-login" },
+
+  { "prefixTicketSeparator": "-", "ticket": "", "title": "Add user login", "name": "feature-add-user-login" },
+  { "prefixTicketSeparator": "-", "ticketTitleSeparator": "-", "ticket": "T-1", "title": "My title", "name": "feature-T-1-my-title" },
+  { "format": "snake_case", "prefixTicketSeparator": "_", "ticketTitleSeparator": "/", "ticket": "PROJ-123", "title": "Add user login", "name": "feature_PROJ-123/add_user_login" },
+
+  { "ticket": "ЗАДАЧА-7", "title": "Додати вхід", "name": "feature/ЗАДАЧА-7_додати-вхід" },
+  { "ticket": "T-1", "title": "ΟΔΟΣ ΑΘΗΝΑΣ", "name": "feature/T-1_οδοσ-αθηνασ" },
+  { "ticket": "T-1", "title": "İstanbul IŞIK", "name": "feature/T-1_İstanbul-işik" },
+  { "format": "PascalCase", "ticket": "T-1", "title": "ılık straße ßa", "name": "feature/T-1_ılıkStraßeßa" },
+  { "ticket": "T-1", "title": "修复 登录", "name": "feature/T-1_修复-登录" },
+  { "ticket": "T-1", "title": "𐐀𐐁 deseret", "name": "feature/T-1_𐐨𐐩-deseret" },
+
+  { "ticket": "T-1", "title": "Fix login bug? [draft]", "name": "feature/T-1_fix-login-bug?-[draft]", "problems": ["Invalid characters: '?', '['"] },
+  { "ticket": "T 1", "title": "a~b^c:d*e\\f", "name": "feature/T 1_a~b^c:d*e\\f", "problems": ["Invalid characters: space, '~', '^', ':', '*', '\\'"] },
+  { "ticket": "T-1", "title": "wait...", "name": "feature/T-1_wait...", "problems": ["Cannot contain consecutive dots (..)", "Cannot start or end with a dot"] },
+  { "ticket": "T-1", "title": "user@{0}", "name": "feature/T-1_user@{0}", "problems": ["Cannot contain @{ sequence"] },
+  { "ticket": "T-1", "title": "user@mail", "name": "feature/T-1_user@mail" },
+  { "ticket": "T-1", "title": "a//b/", "name": "feature/T-1_a//b/", "problems": ["Cannot start or end with a slash", "Cannot contain consecutive slashes"] },
+  { "ticket": "T-1", "title": "package.lock", "name": "feature/T-1_package.lock", "problems": ["Cannot end with .lock"] },
+  { "prefix": ".wip", "ticket": "T-1", "title": "", "name": ".wip/T-1", "problems": ["Cannot start or end with a dot"] },
+  { "ticket": "", "title": ".NET 8 upgrade", "name": "feature/.net-8-upgrade", "problems": ["Cannot start or end with a dot"] },
+  { "ticket": "T-1", "title": ".NET 8 upgrade", "name": "feature/T-1_.net-8-upgrade" },
+  { "ticketTitleSeparator": "/", "ticket": "yarn.lock", "title": "Update", "name": "feature/yarn.lock/update", "problems": ["Cannot end with .lock"] }
+]

@@ -32,6 +32,10 @@
     <ProjectReference Include="..\..\src\BeNGy.Core\BeNGy.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="..\naming-examples.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <!-- App-only source that is still unit-tested: the app project targets a Windows-only TFM -->
   <ItemGroup>
     <Compile Include="..\..\src\BeNGy\Helpers\LegacySettingsMigration.cs" Link="Shared\LegacySettingsMigration.cs" />
