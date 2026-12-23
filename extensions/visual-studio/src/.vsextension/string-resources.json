@@ -1,0 +1,16 @@
+{
+  "NewBranch.DisplayName": "New Branch with BeNGy...",
+  "NewBranch.Tooltip": "Create a branch named after a ticket and a title",
+  "Settings.Category": "BeNGy",
+  "Settings.Description": "How branch names are made. What you leave empty comes from the BeNGy app if it is installed, or is BeNGy's default.",
+  "Settings.Prefixes": "Prefixes",
+  "Settings.Prefixes.Description": "Separated by commas, for example: feature, bugfix, hotfix",
+  "Settings.DefaultPrefix": "Default prefix",
+  "Settings.TitleFormat": "Title format",
+  "Settings.TitleFormat.App": "As in the BeNGy app",
+  "Settings.TitleFormat.Kebab": "kebab-case",
+  "Settings.TitleFormat.Snake": "snake_case",
+  "Settings.TitleFormat.Pascal": "PascalCase",
+  "Settings.PrefixTicketSeparator": "Between prefix and ticket",
+  "Settings.TicketTitleSeparator": "Between ticket and title"
+}

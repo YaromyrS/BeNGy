@@ -63,8 +63,8 @@ and title straight off the ticket page.
 | Where | Idea | Status |
 |---|---|---|
 | VS Code Marketplace + Open VSX (VSCodium, Cursor, Windsurf, code-server, Gitpod, Theia) | "BeNGy: New Branch..." command: prefix, ticket and title in a quick input, then the branch is created and checked out through VS Code's Git API (`extensions/vscode`). Not published yet: needs a Marketplace and an Open VSX account | In progress |
-| JetBrains Marketplace (IntelliJ IDEA, Rider, WebStorm, PyCharm, GoLand, PhpStorm, CLion, Android Studio) | The same inside the IDE's Git "New Branch" flow (Kotlin) | Candidate |
-| Visual Studio Marketplace (Visual Studio 2022 and later) | C#: can reference BeNGy.Core directly | Candidate |
+| JetBrains Marketplace (IntelliJ IDEA, Rider, WebStorm, PyCharm, GoLand, PhpStorm, CLion, Android Studio) | "New Branch with BeNGy..." in the Git menu and the branches popup, in Kotlin; the IDE creates the branch (`extensions/jetbrains`). Not published yet: needs a vendor account with a public email address | In progress |
+| Visual Studio Marketplace (Visual Studio 2022 17.14 and later) | "New Branch with BeNGy..." in the Extensions menu, on BeNGy.Core (`extensions/visual-studio`). Not published yet: needs a Marketplace account | In progress |
 | Neovim, Vim, Emacs (Magit) | A small plugin or a call to the `bengy` CLI | Candidate, niche |
 
 ### Git clients
@@ -102,13 +102,12 @@ and title straight off the ticket page.
 | Web app / PWA on getbengy.vercel.app | Works with nothing installed: ChromeOS, a locked-down work PC, an iPad | Candidate |
 | Phones | No git work happens there | Not planned |
 
-## Suggested order
+## Order
 
-1. macOS and Linux apps (in progress).
-2. Windows on Arm: a second build of what exists.
-3. The `bengy` CLI: unlocks every git client, git itself and the launchers.
-4. VS Code extension, published to both the Marketplace and Open VSX.
-5. Browser extension that reads the ticket from the page.
-6. Raycast and PowerToys Command Palette.
-7. JetBrains plugin.
-8. Package managers: the winget installer manifest, Scoop, Homebrew, Flathub, AUR.
+1. macOS and Linux apps, Windows on Arm, the `bengy` command and the VS Code
+   extension: written, waiting for the next release or a store account.
+2. The browser extension that reads the ticket from the page.
+3. Package managers: the winget installer manifest and Scoop.
+4. Raycast and PowerToys Command Palette.
+5. JetBrains plugin and Visual Studio extension.
+6. A ready macOS app, once an Apple Developer account pays off.

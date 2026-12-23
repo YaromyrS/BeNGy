@@ -1,0 +1,51 @@
+name: JetBrains plugin
+
+# extensions/jetbrains: the naming rules against the examples the app is tested with,
+# the window in the IDE's own test environment, the plugin's zip, and JetBrains'
+# compatibility check against the newest IDEs.
+
+on:
+  push:
+    branches: [main, next]
+    paths: &paths
+      - extensions/jetbrains/**
+      - tests/naming-examples.json
+      - .github/workflows/jetbrains.yml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tasks: check buildPlugin
+            zip: true
+          - tasks: verifyPlugin
+    defaults:
+      run:
+        working-directory: extensions/jetbrains
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          gradle-version: 9.9.4
+      - run: xvfb-run --auto-servernum gradle ${{ matrix.tasks }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: jetbrains-${{ matrix.zip && 'plugin' || 'verifier' }}
+          path: |
+            extensions/jetbrains/build/distributions/*.zip
+            extensions/jetbrains/build/reports/

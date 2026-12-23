@@ -1,0 +1,34 @@
+<idea-plugin>
+    <id>io.github.yaromyrs.bengy</id>
+    <name>BeNGy: Git Branch Names</name>
+    <vendor url="https://getbengy.vercel.app">YaromyrS</vendor>
+
+    <description><![CDATA[
+        <p>Turns a ticket and a title into a Git branch name in your team's format, checks it against Git's rules
+        while you type, then creates the branch and switches to it.</p>
+        <p><code>PROJ-123</code> + <code>Add user login</code> &rarr; <code>feature/PROJ-123_add-user-login</code></p>
+        <ul>
+            <li><b>Git | New Branch with BeNGy</b>, also in the branches popup</li>
+            <li>Prefixes, title format and separators in <b>Settings | Version Control | BeNGy</b></li>
+            <li>Uses the settings of the <a href="https://getbengy.vercel.app">BeNGy app</a> if it is installed;
+            the app isn't needed</li>
+        </ul>
+        <p>Free and open source: <a href="https://github.com/YaromyrS/BeNGy">github.com/YaromyrS/BeNGy</a></p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable parentId="project.propVCSSupport.Mappings" id="io.github.yaromyrs.bengy.settings"
+                                 displayName="BeNGy" instance="io.github.yaromyrs.bengy.PluginConfigurable"/>
+    </extensions>
+
+    <actions>
+        <action id="BeNGy.NewBranch" class="io.github.yaromyrs.bengy.NewBranchAction" icon="AllIcons.Vcs.Branch"
+                text="New Branch with BeNGy..." description="Create a branch named after a ticket and a title">
+            <add-to-group group-id="Git.MainMenu" anchor="after" relative-to-action="Git.CreateNewBranch"/>
+            <add-to-group group-id="Git.Branches.List" anchor="after" relative-to-action="Git.CreateNewBranch"/>
+        </action>
+    </actions>
+</idea-plugin>

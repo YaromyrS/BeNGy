@@ -1,0 +1,47 @@
+name: Visual Studio extension
+
+# extensions/visual-studio: its tests, its package (.vsix), and a branch created with it
+# in the Visual Studio of the runner.
+
+on:
+  push:
+    branches: [main, next]
+    paths: &paths
+      - extensions/visual-studio/**
+      - src/BeNGy.Core/**
+      - tools/packaging/test-visual-studio.ps1
+      - .github/workflows/visual-studio.yml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extension:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: extensions/visual-studio
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+          global-json-file: extensions/visual-studio/global.json
+      - run: dotnet test tests -c Release
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-studio
+          path: extensions/visual-studio/src/bin/Release/**/*.vsix
+          if-no-files-found: error
+      - name: Try it in Visual Studio
+        shell: powershell
+        run: ..\..\tools\packaging\test-visual-studio.ps1 -Vsix (Get-ChildItem src\bin\Release -Recurse -Filter *.vsix).FullName
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: visual-studio-screens
+          path: artifacts/visual-studio/

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- BeNGy in Visual Studio 2022 (17.14) and later. Runs outside Visual Studio's own
+       process, on .NET, so the names come from BeNGy.Core itself. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows8.0</TargetFramework>
+    <Version>0.1.0</Version>
+    <RootNamespace>BeNGy.VisualStudio</RootNamespace>
+    <AssemblyName>BeNGy.VisualStudio</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <NeutralLanguage>en-US</NeutralLanguage>
+    <!-- Settings are a preview in the SDK for 17.14 and final from 18 on. The text and
+         enum settings used here are not among the breaking changes in between. -->
+    <NoWarn>$(NoWarn);VSEXTPREVIEW_SETTINGS</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Extensibility.Sdk" Version="17.14.40608" />
+    <PackageReference Include="Microsoft.VisualStudio.Extensibility.Build" Version="17.14.40608" />
+    <ProjectReference Include="..\..\..\src\BeNGy.Core\BeNGy.Core.csproj" />
+    <EmbeddedResource Include="BranchControl.xaml" />
+    <Page Remove="BranchControl.xaml" />
+    <Content Include="icon.png;LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <InternalsVisibleTo Include="BeNGy.VisualStudio.Tests" />
+  </ItemGroup>
+
+</Project>
