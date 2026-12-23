@@ -39,6 +39,14 @@ function Find-Element($from, [string]$name, [int]$seconds) {
         Start-Sleep -Milliseconds 500
     } while ($sw.Elapsed.TotalSeconds -lt $seconds)
 }
+# The labels have the same names as their fields.
+function Set-Field($dialog, [string]$name, [string]$keys) {
+    $field = New-Object System.Windows.Automation.AndCondition(
+        (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $name)),
+        (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)))
+    $dialog.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $field).SetFocus()
+    Send $keys
+}
 function Send([string]$keys) { [System.Windows.Forms.SendKeys]::SendWait($keys); Start-Sleep -Milliseconds 700 }
 
 $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -format json | ConvertFrom-Json
@@ -92,24 +100,21 @@ if ($command) {
     Check 'The window opens' ($null -ne $dialog)
     if ($dialog) {
         Start-Sleep -Seconds 2
-        (Find-Element $dialog 'Ticket' 5).SetFocus(); Send 'PROJ-1{TAB}Why{?}'
-        Save-Screen '3-refused.png'
+        Save-Screen '3-window.png'
+        Set-Field $dialog 'Ticket' 'PROJ-1{TAB}Why{?}'
+        Save-Screen '4-refused.png'
         Send '{ENTER}'; Start-Sleep -Seconds 3
-        Save-Screen '4-again.png'
+        Save-Screen '5-again.png'
         $dialog = Find-Element ([System.Windows.Automation.AutomationElement]::RootElement) 'New Branch with BeNGy' 5
         Check 'A name git refuses is not created and the window is back' ($null -ne $dialog -and "$(git -C $demo branch --show-current)" -eq 'main')
-        $title = New-Object System.Windows.Automation.AndCondition(
-            (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, 'Title')),
-            (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)))
-        $dialog.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $title).SetFocus()
-        Send '{END}{BACKSPACE}'
-        Save-Screen '5-name.png'
+        Set-Field $dialog 'Title' '{END}{BACKSPACE}'
+        Save-Screen '6-name.png'
         Send '{ENTER}'
         $sw.Restart(); $branch = ''
         while ($sw.Elapsed.TotalSeconds -lt 20 -and $branch -notlike 'feature*') { Start-Sleep -Milliseconds 500; $branch = "$(git -C $demo branch --show-current)" }
         Check 'The branch is created and checked out' ($branch -ceq 'feature/PROJ-1_why') $branch
         Start-Sleep -Seconds 5
-        Save-Screen '6-created.png'
+        Save-Screen '7-created.png'
     }
 }
 Stop-Process -Id $devenv.Id -Force
