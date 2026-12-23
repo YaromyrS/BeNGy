@@ -2,8 +2,8 @@
 
 Both apps are native to their platform and share everything else with the
 Windows app through `src/BeNGy.Core`: branch naming, git validation, settings
-and the ten interface languages. There are no downloads yet; build them from
-source as below. See [platforms.md](platforms.md) for what comes next.
+and the 39 interface languages. Linux has ready downloads from the release after
+1.1.4 on; the macOS app has to be built from source for now. See [platforms.md](platforms.md) for what comes next.
 
 ## macOS
 
@@ -57,6 +57,26 @@ Wayland.
   which starts BeNGy hidden (`bengy --background`).
 - Settings are in `~/.config/bengy/settings.json` (`$XDG_CONFIG_HOME` is respected).
 
+### Install
+
+From [the latest release](https://github.com/YaromyrS/BeNGy/releases/latest), for
+x64 and ARM64 (ARM computers: `arm64` in place of `x64`):
+
+| System | File | Install | Remove |
+|---|---|---|---|
+| Ubuntu 24.04, Debian 13 and newer | `BeNGy-x64.deb` | `sudo apt install ./BeNGy-x64.deb` | `sudo apt remove bengy` |
+| Fedora | `BeNGy-x64.rpm` | `sudo dnf install ./BeNGy-x64.rpm` | `sudo dnf remove bengy` |
+| openSUSE Tumbleweed | `BeNGy-x64.rpm` | `sudo zypper install --allow-unsigned-rpm ./BeNGy-x64.rpm` | `sudo zypper remove bengy` |
+| Arch and others | `BeNGy-linux-x64.tar.gz` | unpack it, then `./bengy/install.sh` (no root needed) | `./bengy/install.sh --uninstall` |
+
+BeNGy is then in the applications menu, and `bengy` with a ticket and a title is
+the command: `bengy PROJ-123 "Add user login"`. The last file needs GTK 4,
+libadwaita and ICU from your distribution (on Arch:
+`sudo pacman -S gtk4 libadwaita icu`).
+
+There is no package repository yet: for an update, install the new file over the
+old one. `SHA256SUMS-linux.txt` has the checksums.
+
 ### The hotkey
 
 Wayland doesn't let apps grab keys for themselves, so the desktop does it:
@@ -69,17 +89,17 @@ Wayland doesn't let apps grab keys for themselves, so the desktop does it:
 
 Use the full path if `bengy` isn't on your `PATH`.
 
-### Build and install
+### Build
 
 With the .NET 8 SDK and GTK 4 and libadwaita installed:
 
 ```
-dotnet publish src/BeNGy.Linux -c Release -r linux-x64 --self-contained -o ~/.local/share/bengy
-ln -s ~/.local/share/bengy/bengy ~/.local/bin/bengy
-bengy
+dotnet publish src/BeNGy.Linux -c Release -r linux-x64 --self-contained -o artifacts/linux-x64
+artifacts/linux-x64/bengy
 ```
 
-For ARM64, use `-r linux-arm64`.
+For ARM64, use `linux-arm64`. `installer/linux/build-packages.sh` makes the
+downloads from it.
 
 ## Testing
 
@@ -89,5 +109,7 @@ For ARM64, use `-r linux-arm64`.
   virtual screen): it types a branch, checks the clipboard, the second
   `bengy`, `bengy --background` and Settings, and keeps screenshots in
   `artifacts/linux-smoke`.
-- GitHub Actions builds and smoke-tests both on every change
+- `installer/linux/test-package.sh` installs a download on a clean system in a
+  container, uses it and removes it.
+- GitHub Actions does all this for both apps on every change
   (`.github/workflows/linux.yml`, `.github/workflows/macos.yml`).

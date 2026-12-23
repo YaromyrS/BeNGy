@@ -6,7 +6,7 @@ A lightweight Windows desktop utility that helps developers generate consistentl
 
 **Download:** get it from the [Microsoft Store](https://apps.microsoft.com/detail/9p6d3v6frlrb), from [getbengy.vercel.app](https://getbengy.vercel.app), or grab `BeNGy-Setup-x64.exe`, the MSI, or the portable zip from [the latest release](https://github.com/YaromyrS/BeNGy/releases/latest). It runs on Windows 10 (version 2004 or later) and Windows 11, x64, and needs nothing else installed.
 
-**macOS and Linux:** previews you build from source; see [docs/macos-and-linux.md](docs/macos-and-linux.md).
+**Linux:** `.deb`, `.rpm` and `.tar.gz` for x64 and ARM64, from the release after 1.1.4 on. **macOS:** a preview you build from source. Both are in [docs/macos-and-linux.md](docs/macos-and-linux.md).
 
 ## Features
 
