@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Copiere nume ramură în clipboard</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Nume de ramură Git dintr-un tichet și un titlu</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Copiere</value>
   </data>

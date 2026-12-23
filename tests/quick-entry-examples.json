@@ -1,0 +1,17 @@
+[
+  { "line": "PROJ-123 Add user login", "ticket": "PROJ-123", "title": "Add user login" },
+  { "line": "  PROJ-123   Add user login ", "ticket": "PROJ-123", "title": "Add user login" },
+  { "line": "PROJ-123", "ticket": "PROJ-123", "title": "" },
+  { "line": "proj-7 crash", "ticket": "proj-7", "title": "crash" },
+  { "line": "AB_2-15 New page", "ticket": "AB_2-15", "title": "New page" },
+  { "line": "ПРО-5 Новий екран", "ticket": "ПРО-5", "title": "Новий екран" },
+  { "line": "123 Fix crash", "ticket": "123", "title": "Fix crash" },
+  { "line": "Fix crash 123", "ticket": "", "title": "Fix crash 123" },
+  { "line": "#123 Fix crash", "ticket": "", "title": "#123 Fix crash" },
+  { "line": "PROJ-123: Add login", "ticket": "", "title": "PROJ-123: Add login" },
+  { "line": "3D view", "ticket": "", "title": "3D view" },
+  { "line": "UTF-8x names", "ticket": "", "title": "UTF-8x names" },
+  { "line": "Add login", "ticket": "", "title": "Add login" },
+  { "line": "   ", "ticket": "", "title": "" },
+  { "line": "", "ticket": "", "title": "" }
+]

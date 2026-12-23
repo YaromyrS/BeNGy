@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Copier le nom de branche dans le presse-papiers</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Nom de branche Git à partir d’un ticket et d’un titre</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Copier</value>
   </data>

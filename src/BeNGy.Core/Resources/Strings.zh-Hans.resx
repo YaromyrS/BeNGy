@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>将分支名复制到剪贴板</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>由工单和标题生成的 Git 分支名</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>复制</value>
   </data>

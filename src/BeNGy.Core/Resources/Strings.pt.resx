@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Copiar o nome da branch para a área de transferência</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Nome de branch do Git a partir de um ticket e um título</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Copiar</value>
   </data>

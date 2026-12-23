@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Ágnév másolása a vágólapra</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Git-ág neve jegyből és címből</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Másolás</value>
   </data>

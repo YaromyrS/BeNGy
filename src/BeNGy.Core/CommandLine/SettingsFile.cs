@@ -51,7 +51,10 @@ public static class SettingsFile
                 Get(PreferenceKeys.TitleFormat, defaults.TitleFormat),
                 Get(PreferenceKeys.PrefixTicketSeparator, defaults.PrefixTicketSeparator),
                 Get(PreferenceKeys.TicketTitleSeparator, defaults.TicketTitleSeparator),
-                Get(PreferenceKeys.Language, defaults.Language));
+                Get(PreferenceKeys.Language, defaults.Language))
+            {
+                Prefixes = Get(PreferenceKeys.BranchPrefixes, defaults.Prefixes),
+            };
         }
         catch (Exception ex) when (ex is JsonException or IOException or UnauthorizedAccessException)
         {

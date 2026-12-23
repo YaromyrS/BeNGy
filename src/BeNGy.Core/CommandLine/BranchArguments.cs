@@ -1,9 +1,7 @@
-using System.Text.RegularExpressions;
-
 namespace BeNGy.CommandLine;
 
 /// <summary>The arguments of the <c>bengy</c> command, taken apart.</summary>
-internal sealed partial class BranchArguments
+internal sealed class BranchArguments
 {
     /// <summary>Null: the prefix from the settings.</summary>
     public string? Prefix { get; private set; }
@@ -75,17 +73,10 @@ internal sealed partial class BranchArguments
 
         if (parsed.Help || parsed.Version) return true;
 
-        var text = string.Join(' ', words).Trim();
-        if (ticket is null)
-        {
-            // From the joined text, so that a line pasted as one argument
-            // ("PROJ-123 Add user login") works like separate words.
-            var match = LeadingTicket().Match(text);
-            ticket = match.Value;
-            text = text[match.Length..];
-        }
-        parsed.Ticket = ticket.Trim();
-        parsed.Title = text.Trim();
+        // From the joined text, so that a line pasted as one argument
+        // ("PROJ-123 Add user login") works like separate words.
+        var text = string.Join(' ', words);
+        (parsed.Ticket, parsed.Title) = ticket is null ? QuickEntry.Split(text) : (ticket.Trim(), text.Trim());
 
         if (parsed.Ticket.Length == 0 && parsed.Title.Length == 0)
         {
@@ -118,8 +109,4 @@ internal sealed partial class BranchArguments
             yield return ($"-{arg[i]}", null);
         }
     }
-
-    /// <summary>A project key, a hyphen and a number (PROJ-123), or only a number.</summary>
-    [GeneratedRegex(@"^(\p{L}[\p{L}\p{N}_]*-\d+|\d+)(?!\S)")]
-    private static partial Regex LeadingTicket();
 }

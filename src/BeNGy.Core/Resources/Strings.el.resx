@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Αντιγραφή του ονόματος κλάδου στο πρόχειρο</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Όνομα κλάδου Git από ticket και τίτλο</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Αντιγραφή</value>
   </data>

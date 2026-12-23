@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Kopiraj naziv grane u međuspremnik</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Naziv Git grane iz tiketa i naslova</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Kopiraj</value>
   </data>

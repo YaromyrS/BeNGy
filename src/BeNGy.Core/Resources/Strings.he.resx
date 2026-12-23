@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>העתקת שם הענף ללוח</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>שם ענף Git מתוך כרטיס וכותרת</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>העתקה</value>
   </data>

@@ -10,11 +10,13 @@ namespace BeNGy.Services;
 /// </summary>
 public static class PrefixCatalog
 {
-    public static List<string> Load(IPreferencesService? preferences)
-    {
-        var raw = preferences?.Get(PreferenceKeys.BranchPrefixes, PreferenceKeys.BranchPrefixesDefault)
-                  ?? PreferenceKeys.BranchPrefixesDefault;
+    public static List<string> Load(IPreferencesService? preferences) =>
+        Parse(preferences?.Get(PreferenceKeys.BranchPrefixes, PreferenceKeys.BranchPrefixesDefault)
+              ?? PreferenceKeys.BranchPrefixesDefault);
 
+    /// <summary>The default prefixes when the stored text has none.</summary>
+    public static List<string> Parse(string raw)
+    {
         var list = raw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                       .Distinct()
                       .ToList();

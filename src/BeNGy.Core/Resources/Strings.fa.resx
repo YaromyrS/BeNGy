@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>کپی نام شاخه در کلیپ‌بورد</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>نام شاخهٔ Git از روی تیکت و عنوان</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>کپی</value>
   </data>

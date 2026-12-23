@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Kopijuoti šakos pavadinimą į mainų sritį</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>„Git“ šakos pavadinimas iš užduoties numerio ir pavadinimo</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Kopijuoti</value>
   </data>

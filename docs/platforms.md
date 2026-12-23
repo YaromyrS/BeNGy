@@ -79,9 +79,9 @@ and title straight off the ticket page.
 
 | Where | Platform | Notes | Status |
 |---|---|---|---|
-| PowerToys Command Palette (and the older PowerToys Run) | Windows | C# extensions: BeNGy.Core directly | Candidate |
+| PowerToys Command Palette (and the older PowerToys Run) | Windows | `extensions/command-palette`, on BeNGy.Core. A second product in the Microsoft Store | In progress |
 | Flow Launcher, Wox | Windows | C# plugins | Candidate |
-| Raycast | macOS (Windows in beta) | TypeScript extension, Raycast Store | Candidate |
+| Raycast | macOS and Windows | `extensions/raycast`, TypeScript. The Raycast Store needs an account there | In progress |
 | Alfred | macOS | Workflow around the CLI | Candidate |
 | KRunner, Ulauncher, Albert, GNOME Shell search provider | Linux | Plugins around the CLI or Core | Candidate |
 

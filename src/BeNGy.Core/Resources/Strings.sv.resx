@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Kopiera grennamnet till Urklipp</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Git-grennamn från ett ärende och en titel</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Kopiera</value>
   </data>

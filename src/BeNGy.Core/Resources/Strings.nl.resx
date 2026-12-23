@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Branchnaam naar klembord kopiëren</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Git-branchnaam uit een ticket en een titel</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Kopiëren</value>
   </data>

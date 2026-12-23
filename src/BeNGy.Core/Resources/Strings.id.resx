@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Salin nama branch ke papan klip</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Nama branch Git dari tiket dan judul</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Salin</value>
   </data>

@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Sao chép tên nhánh vào bảng nhớ tạm</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Tên nhánh Git từ ticket và tiêu đề</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Sao chép</value>
   </data>

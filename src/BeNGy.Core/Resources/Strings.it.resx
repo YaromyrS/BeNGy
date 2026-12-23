@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Copia il nome del branch negli Appunti</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Nome del branch Git da un ticket e un titolo</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Copia</value>
   </data>

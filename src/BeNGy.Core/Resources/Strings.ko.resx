@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>브랜치 이름을 클립보드에 복사</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>티켓과 제목으로 만드는 Git 브랜치 이름</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>복사</value>
   </data>

@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Salin nama cawangan ke papan keratan</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Nama cawangan Git daripada tiket dan tajuk</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Salin</value>
   </data>

@@ -44,6 +44,9 @@
     <value>Copy branch name to clipboard</value>
     <comment>Accessible name of the copy button.</comment>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Git branch name from a ticket and a title</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Copy</value>
     <comment>Copy button text.</comment>

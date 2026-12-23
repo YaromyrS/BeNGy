@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>نسخ اسم الفرع إلى الحافظة</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>اسم فرع Git من تذكرة وعنوان</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>نسخ</value>
   </data>

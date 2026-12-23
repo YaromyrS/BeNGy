@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Копиране на името на клона в клипборда</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Име на клон в Git от тикет и заглавие</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Копиране</value>
   </data>

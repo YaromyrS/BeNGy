@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>ब्रांच नाम क्लिपबोर्ड पर कॉपी करें</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>टिकट और शीर्षक से Git ब्रांच का नाम</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>कॉपी करें</value>
   </data>

@@ -1,0 +1,40 @@
+name: Raycast extension
+
+# extensions/raycast: the rules against the examples the app is tested with, then
+# Raycast's own build. "ray lint" is left out: it asks Raycast about the author, who
+# has no account there yet; its ESLint and Prettier rules run here.
+
+on:
+  push:
+    branches: [main, next]
+    paths: &paths
+      - extensions/raycast/**
+      - extensions/vscode/src/**
+      - tests/quick-entry-examples.json
+      - .github/workflows/raycast.yml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: extensions/raycast
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run check
+      - run: npx eslint src test scripts
+      - run: npx prettier --check src test scripts
+      - run: npm run build

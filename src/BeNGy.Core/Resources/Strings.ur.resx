@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>برانچ کا نام کلپ بورڈ پر کاپی کریں</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>ٹکٹ اور عنوان سے Git برانچ کا نام</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>کاپی</value>
   </data>

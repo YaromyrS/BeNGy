@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Dal adını panoya kopyala</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Ticket ve başlıktan Git dal adı</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Kopyala</value>
   </data>

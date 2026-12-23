@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Zkopírovat název větve do schránky</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Název větve Gitu z tiketu a názvu</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Kopírovat</value>
   </data>

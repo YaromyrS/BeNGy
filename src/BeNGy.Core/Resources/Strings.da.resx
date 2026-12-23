@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Kopiér branchnavnet til Udklipsholder</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Git-branchnavn ud fra en sag og en titel</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Kopiér</value>
   </data>

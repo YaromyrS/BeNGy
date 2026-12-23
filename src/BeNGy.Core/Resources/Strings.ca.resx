@@ -36,6 +36,9 @@
   <data name="Palette_CopyToClipboard" xml:space="preserve">
     <value>Copia el nom de la branca al porta-retalls</value>
   </data>
+  <data name="Launcher_Description" xml:space="preserve">
+    <value>Nom de branca de Git a partir d’un tiquet i un títol</value>
+  </data>
   <data name="Copy_Copy" xml:space="preserve">
     <value>Copia</value>
   </data>

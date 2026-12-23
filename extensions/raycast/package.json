@@ -1,0 +1,112 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "bengy",
+  "title": "BeNGy - Git Branch Names",
+  "description": "Turn a ticket number and a title into a Git branch name in your team's format, check it against Git's rules and copy it.",
+  "icon": "icon.png",
+  "author": "YaromyrS",
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
+  "categories": [
+    "Developer Tools",
+    "Productivity"
+  ],
+  "keywords": [
+    "git",
+    "branch",
+    "ticket",
+    "jira",
+    "naming"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "create-branch-name",
+      "title": "Create Branch Name",
+      "description": "Type a ticket and a title, pick a prefix and copy the branch name.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "prefixes",
+      "type": "textfield",
+      "required": false,
+      "title": "Prefixes",
+      "placeholder": "feature, bugfix, hotfix, release, task",
+      "description": "Separated by commas. Like every setting here: while it is empty, the BeNGy app's own setting is used if the app is installed."
+    },
+    {
+      "name": "defaultPrefix",
+      "type": "textfield",
+      "required": false,
+      "title": "Default Prefix",
+      "placeholder": "feature",
+      "description": "The prefix offered first."
+    },
+    {
+      "name": "titleFormat",
+      "type": "dropdown",
+      "required": false,
+      "title": "Title Format",
+      "description": "How the title is written in the branch name.",
+      "default": "",
+      "data": [
+        {
+          "title": "From the BeNGy app, or kebab-case",
+          "value": ""
+        },
+        {
+          "title": "kebab-case",
+          "value": "kebab-case"
+        },
+        {
+          "title": "snake_case",
+          "value": "snake_case"
+        },
+        {
+          "title": "PascalCase",
+          "value": "PascalCase"
+        }
+      ]
+    },
+    {
+      "name": "prefixTicketSeparator",
+      "type": "textfield",
+      "required": false,
+      "title": "Between Prefix and Ticket",
+      "placeholder": "/",
+      "description": "What stands between the prefix and the ticket."
+    },
+    {
+      "name": "ticketTitleSeparator",
+      "type": "textfield",
+      "required": false,
+      "title": "Between Ticket and Title",
+      "placeholder": "_",
+      "description": "What stands between the ticket and the title."
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "2.18.1"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "2.2.0",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "check": "tsc -p .",
+    "test": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+    "build": "ray build -e dist -o dist",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}

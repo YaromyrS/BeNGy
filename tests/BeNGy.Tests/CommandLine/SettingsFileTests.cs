@@ -23,6 +23,15 @@ public sealed class SettingsFileTests : IDisposable
     }
 
     [Fact]
+    public void ReadsThePrefixes()
+    {
+        File.WriteAllText(_path, """{ "branch_prefixes": "feature,spike" }""");
+
+        Assert.Equal("feature,spike", SettingsFile.Read(_path).Prefixes);
+        Assert.Equal("feature,bugfix,hotfix,release,task", BranchSettings.Default.Prefixes);
+    }
+
+    [Fact]
     public void ReadsTheWindowsFile()
     {
         // MAUI keeps every value as text, under the name of the preference store.
