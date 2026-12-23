@@ -43,8 +43,9 @@ function Send([string]$keys) { [System.Windows.Forms.SendKeys]::SendWait($keys);
 
 $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -format json | ConvertFrom-Json
 Write-Host "$($vs.displayName) $($vs.installationVersion)"
-$install = Start-Process "$($vs.installationPath)\Common7\IDE\VSIXInstaller.exe" "/quiet /instanceIds:$($vs.instanceId) `"$((Resolve-Path $Vsix).Path)`"" -Wait -PassThru
+$install = Start-Process "$($vs.installationPath)\Common7\IDE\VSIXInstaller.exe" "/quiet /logFile:bengy-vsix.log /instanceIds:$($vs.instanceId) `"$((Resolve-Path $Vsix).Path)`"" -Wait -PassThru
 Check 'The package installs' ($install.ExitCode -eq 0) "exit code $($install.ExitCode)"
+if ($install.ExitCode -ne 0) { Get-Content "$env:TEMP\bengy-vsix.log" -Tail 60 -ErrorAction Ignore; exit $script:failed }
 
 $demo = Join-Path $env:RUNNER_TEMP 'demo'
 dotnet new console -o "$demo\app" | Out-Null
