@@ -11,6 +11,7 @@ on:
       - extensions/raycast/**
       - extensions/vscode/src/**
       - tests/quick-entry-examples.json
+      - .gitattributes
       - .github/workflows/raycast.yml
   pull_request:
     paths: *paths

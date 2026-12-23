@@ -1,3 +1,6 @@
 # Shell scripts run on Linux and macOS (CI, containers): LF even in a
 # Windows checkout.
 *.sh text eol=lf
+
+# Raycast's own checks ask for LF, and they run on Windows too.
+extensions/raycast/** text=auto eol=lf
