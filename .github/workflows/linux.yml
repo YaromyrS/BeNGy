@@ -7,7 +7,7 @@ name: Linux
 
 on:
   push:
-    branches: [main, linux-packages]
+    branches: [main, next]
     paths: &paths
       - src/BeNGy.Core/**
       - src/BeNGy.Linux/**

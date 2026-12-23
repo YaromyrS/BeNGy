@@ -7,7 +7,7 @@ name: Windows on Arm
 
 on:
   push:
-    branches: [main, windows-arm]
+    branches: [main, next]
     paths: &paths
       - src/BeNGy/**
       - src/BeNGy.Core/**

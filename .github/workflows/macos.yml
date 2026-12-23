@@ -6,7 +6,7 @@ name: macOS
 
 on:
   push:
-    branches: [main]
+    branches: [main, next]
     paths: &paths
       - src/BeNGy.Core/**
       - src/BeNGy.Mac/**
