@@ -55,7 +55,7 @@ and title straight off the ticket page.
 
 | Where | Idea | Status |
 |---|---|---|
-| Chrome Web Store, Edge Add-ons, Firefox Add-ons, Safari | A button on the ticket page of Jira, Linear, GitHub Issues, GitLab, Azure Boards, YouTrack, ClickUp, Asana, Trello, Shortcut and Notion. It reads the ticket key and title from the page and copies the branch name: nothing to type | Candidate, high value |
+| Chrome Web Store, Edge Add-ons, Firefox Add-ons, Safari | A button on the ticket page of Jira, Linear, GitHub Issues, GitLab, Azure Boards, YouTrack, ClickUp, Asana, Trello, Shortcut and Notion. It reads the ticket key and title from the page and copies the branch name: nothing to type (`extensions/browser`, one package for all but Safari). Not published yet: each store needs an account; Safari needs Apple's | In progress |
 
 ### Editors and IDEs
 

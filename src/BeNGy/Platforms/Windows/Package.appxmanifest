@@ -2,9 +2,10 @@
 <Package
 	xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
 	xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+	xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
 	xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
 	xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-	IgnorableNamespaces="uap uap5 rescap">
+	IgnorableNamespaces="uap uap3 uap5 rescap">
 
 	<!-- Used only for MSIX (Microsoft Store) builds; the installer, MSI and zip
 	     are unpackaged. Name, Publisher and PublisherDisplayName are the Store's
@@ -91,6 +92,13 @@
 				<uap5:Extension Category="windows.startupTask" Executable="BeNGy.exe" EntryPoint="Windows.FullTrustApplication">
 					<uap5:StartupTask TaskId="BeNGyStartup" Enabled="false" DisplayName="BeNGy" />
 				</uap5:Extension>
+				<!-- bengy: links from the browser extension (AppLink). Parameters: the
+				     link comes as an argument, like in the installer builds. -->
+				<uap3:Extension Category="windows.protocol">
+					<uap3:Protocol Name="bengy" Parameters="&quot;%1&quot;">
+						<uap:DisplayName>BeNGy</uap:DisplayName>
+					</uap3:Protocol>
+				</uap3:Extension>
 			</Extensions>
 		</Application>
 	</Applications>

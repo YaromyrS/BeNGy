@@ -34,6 +34,7 @@
 
   <ItemGroup>
     <None Include="..\naming-examples.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\page-title-examples.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- App-only source that is still unit-tested: the app project targets a Windows-only TFM -->

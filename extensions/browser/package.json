@@ -1,0 +1,20 @@
+{
+  "name": "bengy-browser",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tsc -p .",
+    "test:unit": "node --experimental-strip-types --no-warnings --test test/*.test.ts",
+    "test:browser": "npm run build && node --experimental-strip-types --no-warnings --test test/browser/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}

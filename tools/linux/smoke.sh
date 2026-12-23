@@ -81,6 +81,20 @@ for lang in "${languages[@]}"; do
     sleep 1
     [ -z "$(palette)" ] && pass "--background leaves the running copy hidden" || fail "--background opened the palette"
 
+    # A link from the browser extension, to the running copy.
+    "$app" 'bengy:new?ticket=PROJ-9&title=From%20a%20link&prefix=bugfix' || fail "bengy with a link failed"
+    if win=$(wait_palette); then
+        xdotool windowfocus --sync "$win" 2>/dev/null || true
+        sleep 1
+        xdotool key Return
+        sleep 0.5
+        copied=$(xclip -o -selection clipboard 2>/dev/null || true)
+        [ "$copied" = 'bugfix/PROJ-9_from-a-link' ] && pass "a link fills the palette in" || fail "after a link the clipboard has '$copied'"
+        wait_hidden || fail "the palette stayed open after a link"
+    else
+        fail "a link opened nothing"
+    fi
+
     "$app" || fail "a second bengy failed"
     if win=$(wait_palette); then
         pass "running bengy again opens the palette"

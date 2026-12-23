@@ -1,0 +1,69 @@
+/* The palette's look in the app: Colors.xaml of src/BeNGy. */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f3f3f3, #202020);
+  --input: light-dark(#ffffff, #2d2d2d);
+  --stroke: light-dark(#d1d1d1, #454545);
+  --text: light-dark(#1b1b1b, #ffffff);
+  --secondary: light-dark(#5d5d5d, #c5c5c5);
+  --accent: light-dark(#0067c0, #4cc2ff);
+  --accent-hover: light-dark(#1975c5, #48b2e9);
+  --on-accent: light-dark(#ffffff, #000000);
+  --warning: light-dark(#9d5d00, #fce100);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 14px;
+  background: var(--background);
+  color: var(--text);
+  font: 14px/1.4 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+body.popup { width: 380px; }
+body.options { max-width: 520px; }
+
+form { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; gap: 10px; align-items: end; }
+.field { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+.field.prefix { flex: 0 0 130px; }
+.field span { color: var(--secondary); font-size: 12px; }
+
+input, select, textarea, button {
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--stroke);
+  border-radius: 4px;
+  background: var(--input);
+  color: inherit;
+  font: inherit;
+}
+
+textarea { resize: vertical; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.name {
+  display: block;
+  min-height: 40px;
+  padding: 9px 10px;
+  border-radius: 4px;
+  background: light-dark(#e9e9e9, #2a2a2a);
+  font: 13px/1.6 "Cascadia Mono", ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+  text-align: left;
+  user-select: all;
+}
+
+.message { margin: 0; color: var(--warning); font-size: 12px; }
+.message:empty { display: none; }
+
+.buttons { align-items: stretch; }
+button { width: auto; flex: 1; cursor: pointer; }
+button:hover { border-color: var(--secondary); }
+button:disabled { cursor: default; opacity: .5; }
+button.primary { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+button.primary:hover:enabled { background: var(--accent-hover); }
+button.icon { display: grid; flex: 0 0 34px; place-items: center; padding: 0; }

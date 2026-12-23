@@ -21,11 +21,15 @@ internal sealed class BeNGyApplication
     /// <summary>Start without opening the palette (start at sign-in).</summary>
     public const string BackgroundOption = "--background";
 
+    private const string LinkAction = "open-link";
+
     private readonly IPreferencesService _preferences;
     private readonly Adw.Application _app;
     private AdwThemeService? _theme;
     private PaletteWindow? _palette;
+    private MainViewModel? _viewModel;
     private bool _startHidden;
+    private AppLink? _link;
 
     public BeNGyApplication(IPreferencesService preferences)
     {
@@ -43,8 +47,20 @@ internal sealed class BeNGyApplication
         if (_startHidden && IsAlreadyRunning())
             return 0;
 
+        if (args.FirstOrDefault(AppLink.IsLink) is { } link && AppLink.Parse(link) is not null)
+            HandOver(link);
+
         // Our options aren't GApplication's: it gets no arguments.
         return _app.RunWithSynchronizationContext(null);
+    }
+
+    /// <summary>To the running copy, or to this one when there is none.</summary>
+    private void HandOver(string link)
+    {
+        if (IsAlreadyRunning())
+            _app.ActivateAction(LinkAction, GLib.Variant.NewString(link));
+        else
+            _link = AppLink.Parse(link);
     }
 
     private bool IsAlreadyRunning()
@@ -67,13 +83,14 @@ internal sealed class BeNGyApplication
         _theme = new AdwThemeService(_preferences);
 
         var windowService = new GtkWindowService();
-        var viewModel = new MainViewModel(
+        _viewModel = new MainViewModel(
             new BranchNameGenerator(), new GitValidator(), new GtkClipboardService(), windowService, _preferences);
-        _palette = new PaletteWindow(_app, viewModel);
+        _palette = new PaletteWindow(_app, _viewModel);
         windowService.Attach(_palette.Window);
 
         AddAction("settings", OpenSettings, "<Control>comma");
         AddAction("quit", _app.Quit, "<Control>q");
+        AddLinkAction();
 
         // Hidden is the normal state: keep running without a visible window.
         _app.Hold();
@@ -86,6 +103,11 @@ internal sealed class BeNGyApplication
             _startHidden = false;
             return;
         }
+        if (_link is not null)
+        {
+            _viewModel!.Fill(_link);
+            _link = null;
+        }
         _palette!.Show();
     }
 
@@ -94,6 +116,14 @@ internal sealed class BeNGyApplication
         _palette!.Show();
         var viewModel = new SettingsViewModel(_preferences, _theme!, hotkeyService: null, new AutostartService());
         SettingsWindow.Present(_palette.Window, viewModel, onClosed: _palette.Refresh);
+    }
+
+    /// <summary>Other copies call it over D-Bus; they activate this one right after.</summary>
+    private void AddLinkAction()
+    {
+        var action = Gio.SimpleAction.New(LinkAction, GLib.VariantType.New("s"));
+        action.OnActivate += (_, e) => _link = AppLink.Parse(e.Parameter?.GetString(out nuint _));
+        _app.AddAction(action);
     }
 
     private void AddAction(string name, Action activate, string accelerator)

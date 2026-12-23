@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "BeNGy: Git Branch Names",
+  "short_name": "BeNGy",
+  "description": "__MSG_description__",
+  "version": "0.1.0",
+  "default_locale": "en",
+  "homepage_url": "https://getbengy.vercel.app",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "BeNGy",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+B" } } },
+  "options_ui": { "page": "options.html" },
+  "permissions": ["activeTab", "scripting", "storage", "clipboardWrite"],
+  "minimum_chrome_version": "120",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bengy@yaromyrs.github.io",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

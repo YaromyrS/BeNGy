@@ -79,7 +79,11 @@ public partial class App : Application
 		InitializeTheme();
 
 		// Story 6.6: Start minimized check
-		if (ShouldStartMinimized())
+		if (AppLink.Parse(LaunchLink) is { } link)
+		{
+			_ = OpenLinkAsync(link);
+		}
+		else if (ShouldStartMinimized())
 		{
 			_windowService?.HideWindow();
 		}
@@ -184,6 +188,12 @@ public partial class App : Application
 	}
 
 	/// <summary>
+	/// The bengy: link this process was started with, if any. The Store build gets it
+	/// as an argument too (uap3:Protocol Parameters in Package.appxmanifest).
+	/// </summary>
+	internal static string? LaunchLink => Environment.GetCommandLineArgs().Skip(1).FirstOrDefault(AppLink.IsLink);
+
+	/// <summary>
 	/// True when Windows started BeNGy at sign-in ("Start with Windows").
 	/// </summary>
 	internal static bool IsAutoStartLaunch()
@@ -258,9 +268,26 @@ public partial class App : Application
 		});
 	}
 
-	private void OnActivationRequested(object? sender, EventArgs e)
+	private void OnActivationRequested(object? sender, string message)
 	{
 		_logger?.LogDebug("Activation requested from second instance");
+		if (AppLink.Parse(message) is { } link)
+			_ = OpenLinkAsync(link);
+		else
+			_windowService?.ShowWindow();
+	}
+
+	/// <summary>
+	/// Shows the palette with the link's ticket and title, from Settings as well.
+	/// </summary>
+	private async Task OpenLinkAsync(AppLink link)
+	{
+		if (_mainWindow?.Page is not NavigationPage { RootPage: MainPage { BindingContext: MainViewModel viewModel } } root)
+			return;
+
+		if (root.CurrentPage != root.RootPage)
+			await root.PopToRootAsync(animated: false);
+		viewModel.Fill(link);
 		_windowService?.ShowWindow();
 	}
 

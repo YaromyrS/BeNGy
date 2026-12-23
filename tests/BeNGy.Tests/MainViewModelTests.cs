@@ -1,3 +1,4 @@
+using BeNGy.Helpers;
 using BeNGy.Models;
 using BeNGy.Services;
 using BeNGy.Services.Interfaces;
@@ -29,6 +30,30 @@ public class MainViewModelTests
         _clipboard.CopyToClipboardAsync(Arg.Any<string>()).Returns(true);
 
         _viewModel = new MainViewModel(_generator, _validator, _clipboard, _windowService);
+    }
+
+    // ── A bengy: link ────────────────────────────────────────────
+
+    [Fact]
+    public void Fill_TakesTicketTitleAndPrefix()
+    {
+        _viewModel.Title = "What was typed before";
+
+        _viewModel.Fill(new AppLink("PROJ-1", "Add user login", "bugfix"));
+
+        Assert.Equal("bugfix/PROJ-1_add-user-login", _viewModel.GeneratedBranchName);
+        _clipboard.DidNotReceiveWithAnyArgs().CopyToClipboardAsync(default!);
+    }
+
+    [Theory]
+    [InlineData("rm -rf")]
+    [InlineData("")]
+    [InlineData(null)]
+    public void Fill_LeavesThePrefixWhenItIsNotOneOfTheUsers(string? prefix)
+    {
+        _viewModel.Fill(new AppLink("1", "", prefix));
+
+        Assert.Equal("feature/1", _viewModel.GeneratedBranchName);
     }
 
     // ── PrefixOptions ────────────────────────────────────────────

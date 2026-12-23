@@ -7,6 +7,7 @@ public class LaunchModeTests
     [InlineData("--background")]
     [InlineData("--gapplication-service")]
     [InlineData("--background", "--gapplication-replace")]
+    [InlineData("bengy:new?ticket=1")]
     public void NoArgumentsOrTheAppsOwn_OpenTheApp(params string[] args) =>
         Assert.False(LaunchMode.IsCommand(args));
 

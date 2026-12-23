@@ -1,0 +1,45 @@
+name: Browser extension
+
+# The extension in extensions/browser: its rules against the examples the app is
+# tested with, the popup in a real Chromium, Mozilla's checks for Firefox, and the
+# package for the stores.
+
+on:
+  push:
+    branches: [main, next]
+    paths: &paths
+      - extensions/browser/**
+      - extensions/vscode/src/naming.ts
+      - extensions/vscode/src/settings.ts
+      - src/BeNGy.Core/Resources/**
+      - tests/page-title-examples.json
+      - .github/workflows/browser.yml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: extensions/browser
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm run test:unit
+      - run: npx playwright-core install --with-deps chromium
+      - run: npm run test:browser
+      - name: Mozilla's checks
+        run: npx --yes web-ext@10.10.0 lint --source-dir dist --warnings-as-errors
+      - run: cd dist && zip -qr ../bengy-browser.zip .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bengy-browser
+          path: extensions/browser/bengy-browser.zip
+          if-no-files-found: error

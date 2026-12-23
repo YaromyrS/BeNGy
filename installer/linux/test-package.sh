@@ -59,7 +59,8 @@ check 'git bengy' 'bugfix/PROJ-9_crash' "$(git bengy -p bugfix PROJ-9 Crash 2>&1
 share=$(dirname "$bin")/share
 entry=$share/applications/io.github.yaromyrs.BeNGy.desktop
 check 'the menu entry is valid' '' "$(desktop-file-validate "$entry" 2>&1)"
-check 'the menu entry starts BeNGy' "Exec=\"$bin/bengy\"" "$(grep ^Exec= "$entry")"
+check 'the menu entry starts BeNGy' "Exec=\"$bin/bengy\" %u" "$(grep ^Exec= "$entry")"
+check 'bengy: links open BeNGy' "x-scheme-handler/bengy=io.github.yaromyrs.BeNGy.desktop;" "$(grep ^x-scheme-handler/bengy= "$share/applications/mimeinfo.cache")"
 appstreamcli validate --no-net "$share/metainfo/io.github.yaromyrs.BeNGy.metainfo.xml" || check 'the metadata is valid' yes no
 # Drawn by the library GTK itself draws icons with.
 icon=$share/icons/hicolor/scalable/apps/io.github.yaromyrs.BeNGy.svg

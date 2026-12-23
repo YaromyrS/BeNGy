@@ -1,4 +1,5 @@
-﻿using BeNGy.Models;
+﻿using BeNGy.Helpers;
+using BeNGy.Models;
 using BeNGy.Resources;
 using BeNGy.Services.Interfaces;
 
@@ -195,6 +196,16 @@ public partial class MainViewModel : BaseViewModel
     }
 
     // ── Form management ─────────────────────────────────────────────
+
+    /// <summary>
+    /// Fills the form from a bengy: link. Nothing more: a web page can open one.
+    /// </summary>
+    public void Fill(AppLink link)
+    {
+        if (link.Prefix is not null && PrefixOptions.Contains(link.Prefix)) Prefix = link.Prefix;
+        TicketNumber = link.Ticket;
+        Title = link.Title;
+    }
 
     /// <summary>
     /// Resets ticket and title but keeps prefix (user preference).

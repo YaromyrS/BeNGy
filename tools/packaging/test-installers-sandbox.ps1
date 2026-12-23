@@ -74,6 +74,8 @@ using System; using System.Runtime.InteropServices; using System.Text;
 public static class G {
     [DllImport("user32.dll")] public static extern bool SetProcessDpiAwarenessContext(IntPtr v);
     [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+    public struct Rect { public int Left, Top, Right, Bottom; }
+    [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out Rect r);
     public delegate bool EnumProc(IntPtr h, IntPtr l);
     [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb, IntPtr l);
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
@@ -94,6 +96,23 @@ function Save-Screen([string]$path) {
     $bmp.Save($path); $bmp.Dispose()
 }
 Add-Type -AssemblyName System.Windows.Forms
+
+# Visible is not yet drawn: an empty window has one colour, text and buttons have many.
+function Wait-Drawn([IntPtr]$hwnd, [int]$seconds = 20) {
+    $r = New-Object G+Rect; [void][G]::GetWindowRect($hwnd, [ref]$r)
+    $bmp = New-Object System.Drawing.Bitmap(($r.Right - $r.Left), ($r.Bottom - $r.Top))
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    $sw = [Diagnostics.Stopwatch]::StartNew(); $colors = 0
+    while ($sw.Elapsed.TotalSeconds -lt $seconds -and ($colors -lt 20 -or $colors -gt 1000)) {
+        Start-Sleep -Milliseconds 250
+        $g.CopyFromScreen($r.Left, $r.Top, 0, 0, $bmp.Size)
+        $seen = @{}
+        for ($x = 10; $x -lt $bmp.Width - 10; $x += 8) { for ($y = 10; $y -lt $bmp.Height - 10; $y += 8) { $seen[$bmp.GetPixel($x, $y).ToArgb()] = 1 } }
+        $colors = $seen.Count
+    }
+    $g.Dispose(); $bmp.Dispose()
+    [pscustomobject]@{ Drawn = ($colors -ge 20 -and $colors -le 1000); Detail = '{0:N1} s, {1} colours' -f $sw.Elapsed.TotalSeconds, $colors }
+}
 
 function Start-App([string]$exe) {
     $p = Start-Process $exe -PassThru
@@ -167,7 +186,22 @@ function Check-Installed([string]$label, [string]$kind) {
     $added = @(Get-PathEntries ([Environment]::GetEnvironmentVariable('PATH', 'User')) | Where-Object { $_ -notin (Get-PathEntries $pathBefore) })
     Check "$label - its folder is on the user's PATH" ($added.Count -eq 1 -and $added[0].TrimEnd('\') -eq $cliDir) ($added -join '; ')
 }
+# A bengy: link, opened the way a browser does: Windows looks its program up.
+function Check-Link([string]$label) {
+    Start-Process 'bengy:new?ticket=PROJ-1&title=Add%20login'
+    $sw = [Diagnostics.Stopwatch]::StartNew(); $shown = $false; $p = $null
+    while ($sw.Elapsed.TotalSeconds -lt 60 -and -not $shown) {
+        Start-Sleep -Milliseconds 500
+        $p = Get-Process BeNGy -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $installed } | Select-Object -First 1
+        if ($p) { $hwnd = [G]::FindTop($p.Id); $shown = $hwnd -ne [IntPtr]::Zero -and [G]::IsWindowVisible($hwnd) }
+    }
+    Check "$label - a bengy: link opens the palette" $shown $(if (-not $p) { 'BeNGy did not start' } else { '' })
+    if ($shown) { $d = Wait-Drawn $hwnd; Check "$label - and it is drawn" $d.Drawn $d.Detail }
+    Save-Screen "$work\$($label -replace '[^A-Za-z0-9]', '-')-link.png"
+    if ($p) { Stop-Process -Id $p.Id -Force; Start-Sleep -Seconds 2 }
+}
 function Check-Removed([string]$label, [string]$kind) {
+    Check "$label - Windows no longer knows bengy: links" (-not (Test-Path 'HKCU:\Software\Classes\bengy'))
     Check "$label - install folder removed entirely" (-not (Test-Path $installDir)) $(if (Test-Path $installDir) { "$(@(Get-ChildItem $installDir -Recurse).Count) items left" } else { '' })
     Check "$label - shortcut removed" (-not (Test-Path $lnk))
     Check "$label - Apps & features entry removed" (@(Get-Registration $kind).Count -eq 0)
@@ -180,7 +214,7 @@ $setup = "$art\BeNGy-Setup-x64.exe"
 $p = Start-Process $setup -ArgumentList '/quiet', '/norestart', '/log', "$work\setup-install.log" -Wait -PassThru
 Check 'Setup.exe - silent install' ($p.ExitCode -eq 0) "exit code $($p.ExitCode)"
 Check-Installed 'Setup.exe' 'bundle'
-if (Test-Path $installed) { Test-Launch $installed 'Setup.exe' }
+if (Test-Path $installed) { Test-Launch $installed 'Setup.exe'; Check-Link 'Setup.exe' }
 $p = Start-Process $setup -ArgumentList '/uninstall', '/quiet', '/norestart', '/log', "$work\setup-uninstall.log" -Wait -PassThru
 Check 'Setup.exe - silent uninstall' ($p.ExitCode -eq 0) "exit code $($p.ExitCode)"
 Check-Removed 'Setup.exe' 'bundle'
@@ -190,7 +224,7 @@ $msi = "$art\BeNGy-x64.msi"
 $p = Start-Process msiexec.exe -ArgumentList '/i', "`"$msi`"", '/qn', '/norestart', '/l*v', "`"$work\msi-install.log`"" -Wait -PassThru
 Check 'MSI - silent install' ($p.ExitCode -eq 0) "exit code $($p.ExitCode)"
 Check-Installed 'MSI' 'msi'
-if (Test-Path $installed) { Test-Launch $installed 'MSI' }
+if (Test-Path $installed) { Test-Launch $installed 'MSI'; Check-Link 'MSI' }
 $p = Start-Process msiexec.exe -ArgumentList '/x', "`"$msi`"", '/qn', '/norestart', '/l*v', "`"$work\msi-uninstall.log`"" -Wait -PassThru
 Check 'MSI - silent uninstall' ($p.ExitCode -eq 0) "exit code $($p.ExitCode)"
 Check-Removed 'MSI' 'msi'

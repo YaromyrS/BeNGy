@@ -56,7 +56,7 @@ install -m 644 "$here/LICENSE" "$license"
 # The full path: ~/.local/bin is not on every desktop's PATH.
 while IFS= read -r line; do
     case $line in
-        Exec=*) printf 'Exec="%s/bin/bengy"\n' "$prefix" ;;
+        Exec=*) printf 'Exec="%s/bin/bengy" %%u\n' "$prefix" ;;
         *) printf '%s\n' "$line" ;;
     esac
 done < "$here/share/$id.desktop" > "$desktop"

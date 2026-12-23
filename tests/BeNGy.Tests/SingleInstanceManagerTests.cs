@@ -92,6 +92,39 @@ public class SingleInstanceManagerTests : IDisposable
         Assert.True(fired, "ActivationRequested should fire when second instance connects");
     }
 
+    [Theory]
+    [InlineData("bengy:new?ticket=1&title=вхід")]
+    [InlineData("")]
+    public async Task SecondInstance_HandsItsMessageOver(string message)
+    {
+        var received = new TaskCompletionSource<string>();
+        var first = CreateManager();
+        first.TryAcquire();
+        first.ActivationRequested += (_, text) => received.TrySetResult(text);
+
+        CreateManager().TryAcquire(message: message);
+
+        Assert.Equal(message, await received.Task.WaitAsync(TimeSpan.FromSeconds(3)));
+    }
+
+    [Fact]
+    public async Task EndlessMessage_IsCutAndTheNextOneStillArrives()
+    {
+        var received = new System.Collections.Concurrent.BlockingCollection<string>();
+        var first = CreateManager();
+        first.TryAcquire();
+        first.ActivationRequested += (_, text) => received.Add(text);
+
+        CreateManager().TryAcquire(message: new string('a', 1_000_000));
+        CreateManager().TryAcquire(message: "next");
+
+        var texts = await Task.Run(() => new[] { Take(), Take() });
+        Assert.InRange(texts[0].Length, 0, 10_000);
+        Assert.Equal("next", texts[1]);
+
+        string Take() => received.TryTake(out var text, TimeSpan.FromSeconds(5)) ? text : "nothing arrived";
+    }
+
     [Fact]
     public async Task TryAcquire_WithoutSignal_LeavesFirstInstanceAlone()
     {

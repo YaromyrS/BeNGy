@@ -273,6 +273,14 @@ Check 'Second launch hands over and exits (one process)' ($procs.Count -eq 1 -an
 Check 'Close button hides to the tray' ((Invoke-Id $w.Hwnd 'CloseButton') -and (Wait-Visible $w.Hwnd $false 5))
 [G]::Chord([byte[]](0x11, 0x10, 0x42))   # Ctrl+Shift+B
 Check 'Global hotkey Ctrl+Shift+B shows the palette' (Wait-Visible $w.Hwnd $true 5)
+
+# A bengy: link, opened the way a browser does. The package passes it on as an
+# argument (uap3:Protocol), so the running copy gets it and fills the palette in.
+[void](Invoke-Id $w.Hwnd 'CloseButton'); [void](Wait-Visible $w.Hwnd $false 5)
+Start-Process 'bengy:new?ticket=PROJ-1&title=Add%20login'
+Check 'A bengy: link shows the palette' (Wait-Visible $w.Hwnd $true 15)
+$preview = Find-ById $w.Hwnd 'PreviewLabel'
+Check 'The link fills the palette in' ("$($preview.Current.Name)" -like '*feature/PROJ-1_add-login*') "$($preview.Current.Name)"
 Start-Sleep -Seconds 1
 Save-Screen 'palette.png'
 

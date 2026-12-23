@@ -15,6 +15,18 @@
 	<true/>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<!-- bengy: links from the browser extension (AppLink). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>BeNGy</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>bengy</string>
+			</array>
+		</dict>
+	</array>
 	<!-- The interface languages, so AppKit's own texts match ours. -->
 	<key>CFBundleLocalizations</key>
 	<array>

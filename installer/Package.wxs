@@ -65,6 +65,17 @@
         <RegistryValue Root="HKCU" Key="Software\BeNGy\Installer" Name="CommandOnPath"
                        Type="integer" Value="1" KeyPath="yes" />
       </Component>
+
+      <!-- bengy: links open BeNGy with the ticket and the title filled in
+           (AppLink in src/BeNGy.Core); the browser extension makes them. -->
+      <Component Id="BengyLinks" Guid="E8749AF3-E56F-45F0-B336-C62D8E27A336">
+        <RegistryKey Root="HKCU" Key="Software\Classes\bengy" ForceDeleteOnUninstall="yes">
+          <RegistryValue Type="string" Value="URL:BeNGy" KeyPath="yes" />
+          <RegistryValue Name="URL Protocol" Type="string" Value="" />
+          <RegistryValue Key="DefaultIcon" Type="string" Value="[INSTALLFOLDER]BeNGy.exe" />
+          <RegistryValue Key="shell\open\command" Type="string" Value="&quot;[INSTALLFOLDER]BeNGy.exe&quot; &quot;%1&quot;" />
+        </RegistryKey>
+      </Component>
     </DirectoryRef>
 
     <Feature Id="Main" Title="BeNGy">
@@ -72,6 +83,7 @@
       <ComponentRef Id="StartMenuShortcut" />
       <ComponentRef Id="InstallFolderCleanup" />
       <ComponentRef Id="CommandOnPath" />
+      <ComponentRef Id="BengyLinks" />
     </Feature>
   </Package>
 

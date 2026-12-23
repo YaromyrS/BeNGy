@@ -188,7 +188,8 @@ public class AppTestFixture : IDisposable
     /// <param name="freshSettings">
     /// Delete the saved settings first, which makes this launch a first launch.
     /// </param>
-    public Application LaunchApp(bool summon = true, bool freshSettings = false)
+    /// <param name="link">A bengy: link to start it with.</param>
+    public Application LaunchApp(bool summon = true, bool freshSettings = false, string? link = null)
     {
         // Returns once they have exited, and Windows closes a process's handles
         // (the single-instance mutex among them) before it reports the exit.
@@ -197,7 +198,7 @@ public class AppTestFixture : IDisposable
         if (freshSettings && File.Exists(SettingsFile))
             File.Delete(SettingsFile);
 
-        StartExe().Dispose();   // releases the handle only; the app keeps running
+        StartExe(link).Dispose();   // releases the handle only; the app keeps running
 
         // Wait for a BeNGy process whose main window exists. Looked up by window
         // class, not Process.MainWindowHandle: that one only sees visible windows,
@@ -265,10 +266,12 @@ public class AppTestFixture : IDisposable
             throw new TimeoutException("A second launch did not show the BeNGy window within 10s.");
     }
 
-    private Process StartExe() =>
-        Process.Start(new ProcessStartInfo
+    /// <summary>What Windows does with a bengy: link: starts the app with it.</summary>
+    public void OpenLink(string link) => StartExe(link).Dispose();
+
+    private Process StartExe(string? link = null) =>
+        Process.Start(new ProcessStartInfo(ExePath, link is null ? [] : [link])
         {
-            FileName = ExePath,
             WorkingDirectory = Path.GetDirectoryName(ExePath)!,
             UseShellExecute = false
         }) ?? throw new InvalidOperationException($"Failed to start process: {ExePath}");

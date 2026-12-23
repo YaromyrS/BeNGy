@@ -1,4 +1,5 @@
 using AppKit;
+using BeNGy.Helpers;
 using BeNGy.Mac.Services;
 using BeNGy.Models;
 using BeNGy.Resources;
@@ -70,6 +71,15 @@ internal sealed class AppDelegate : NSApplicationDelegate
     {
         ShowPalette();
         return false;
+    }
+
+    /// <summary>A bengy: link (CFBundleURLTypes in Info.plist), at launch as well.</summary>
+    public override void OpenUrls(NSApplication application, NSUrl[] urls)
+    {
+        if (urls.Select(url => AppLink.Parse(url.AbsoluteString)).FirstOrDefault(link => link is not null) is not { } link)
+            return;
+        _viewModel!.Fill(link);
+        ShowPalette();
     }
 
     public override void WillTerminate(NSNotification notification) => _hotkey?.Dispose();

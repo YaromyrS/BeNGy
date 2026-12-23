@@ -19,7 +19,7 @@ public static class MauiProgram
 		// Started at sign-in while another copy runs (the Store and the installer
 		// version both set to start with Windows): leave that copy in the tray
 		// instead of opening its palette.
-		if (!singleInstance.TryAcquire(signalExisting: !App.IsAutoStartLaunch()))
+		if (!singleInstance.TryAcquire(signalExisting: !App.IsAutoStartLaunch(), message: App.LaunchLink ?? string.Empty))
 		{
 			// Another instance is already running.
 			Environment.Exit(0);
