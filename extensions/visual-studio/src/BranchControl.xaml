@@ -21,17 +21,18 @@
             <RowDefinition Height="Auto" MinHeight="36" />
         </Grid.RowDefinitions>
 
+        <!-- A label gives its field the access key, but not a name for screen readers. -->
         <Label Grid.Row="0" Content="_Prefix" Target="{Binding ElementName=PrefixBox}" />
-        <ComboBox x:Name="PrefixBox" Grid.Row="0" Grid.Column="1" Margin="0,3" ItemsSource="{Binding Prefixes}" SelectedItem="{Binding Prefix, Mode=TwoWay}" />
+        <ComboBox x:Name="PrefixBox" AutomationProperties.Name="Prefix" Grid.Row="0" Grid.Column="1" Margin="0,3" ItemsSource="{Binding Prefixes}" SelectedItem="{Binding Prefix, Mode=TwoWay}" />
 
         <Label Grid.Row="1" Content="_Ticket" Target="{Binding ElementName=TicketBox}" />
-        <TextBox x:Name="TicketBox" Grid.Row="1" Grid.Column="1" Margin="0,3" Text="{Binding Ticket, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBox x:Name="TicketBox" AutomationProperties.Name="Ticket" Grid.Row="1" Grid.Column="1" Margin="0,3" Text="{Binding Ticket, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
         <Label Grid.Row="2" Content="T_itle" Target="{Binding ElementName=TitleBox}" />
-        <TextBox x:Name="TitleBox" Grid.Row="2" Grid.Column="1" Margin="0,3" Text="{Binding Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBox x:Name="TitleBox" AutomationProperties.Name="Title" Grid.Row="2" Grid.Column="1" Margin="0,3" Text="{Binding Title, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
 
         <Label Grid.Row="3" Content="Branch" Target="{Binding ElementName=NameBox}" />
-        <TextBox x:Name="NameBox" Grid.Row="3" Grid.Column="1" Margin="0,3" IsReadOnly="True" FontFamily="Consolas" Text="{Binding Name, Mode=OneWay}" />
+        <TextBox x:Name="NameBox" AutomationProperties.Name="Branch" Grid.Row="3" Grid.Column="1" Margin="0,3" IsReadOnly="True" FontFamily="Consolas" Text="{Binding Name, Mode=OneWay}" />
 
         <TextBlock Grid.Row="4" Grid.Column="1" Margin="0,3" TextWrapping="Wrap" Text="{Binding Problem}"
                    Foreground="{DynamicResource {x:Static colors:EnvironmentColors.ToolWindowValidationErrorTextBrushKey}}" />
