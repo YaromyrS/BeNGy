@@ -10,6 +10,7 @@ on:
     branches: [main, next]
     paths: &paths
       - src/BeNGy.Core/**
+      - src/BeNGy/BeNGy.csproj # the version
       - src/BeNGy.Linux/**
       - src/Version.props
       - tests/BeNGy.Tests/**
