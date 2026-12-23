@@ -1,0 +1,62 @@
+name: Package managers
+
+# After a release: writes its winget and Scoop manifests and installs BeNGy with
+# both on a clean Windows. The manifests are the run's artifact; putting them into
+# microsoft/winget-pkgs and packaging/scoop stays a person's decision.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: A published version, 1.1.5 or later
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      TAG: ${{ github.event.release.tag_name || format('v{0}', inputs.version) }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Write the manifests
+        run: |
+          $version = $env:TAG.TrimStart('v')
+          powershell -NoProfile -File tools/packaging/package-managers.ps1 -Version $version
+          if ($LASTEXITCODE) { exit 1 }
+          "VERSION=$version" >> $env:GITHUB_ENV
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-manager-manifests
+          path: |
+            artifacts/*/winget
+            packaging/scoop
+          if-no-files-found: error
+      - name: Scoop
+        run: |
+          Invoke-RestMethod https://get.scoop.sh -OutFile "$env:RUNNER_TEMP\scoop.ps1"
+          & "$env:RUNNER_TEMP\scoop.ps1" -RunAsAdmin
+          $scoop = "$HOME\scoop\shims\scoop.ps1"
+          & $scoop install "$PWD\packaging\scoop\bengy.json"
+          $name = & "$HOME\scoop\shims\bengy.exe" PROJ-1 Add login
+          if ($name -cne 'feature/PROJ-1_add-login') { throw "bengy printed '$name'" }
+          & $scoop uninstall bengy
+          if (Test-Path "$HOME\scoop\apps\bengy") { throw 'Scoop left BeNGy behind' }
+      - name: winget
+        run: |
+          winget settings --enable LocalManifestFiles
+          winget install --manifest "artifacts\$env:VERSION\winget\manifests\y\YaromyrS\BeNGy\$env:VERSION" --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
+          if ($LASTEXITCODE) { throw "winget install: exit code $LASTEXITCODE" }
+          $name = & "$env:LOCALAPPDATA\Programs\BeNGy\cli\bengy.exe" PROJ-1 Add login
+          if ($name -cne 'feature/PROJ-1_add-login') { throw "bengy printed '$name'" }
+          winget uninstall --name BeNGy --silent --accept-source-agreements --disable-interactivity
+          if ($LASTEXITCODE) { throw "winget uninstall: exit code $LASTEXITCODE" }
+          if (Test-Path "$env:LOCALAPPDATA\Programs\BeNGy\BeNGy.exe") { throw 'winget left BeNGy behind' }

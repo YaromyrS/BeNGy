@@ -35,12 +35,13 @@ the long list, with what each one would take and what is already done.
 | GitHub Releases | Windows | Setup.exe, MSI, portable zip | Shipped |
 | Microsoft Store | Windows | Store ID 9P6D3V6FRLRB | Shipped |
 | winget (`msstore` source) | Windows | Comes with the Store listing | Shipped |
-| winget (`winget-pkgs` manifest for the installer) | Windows | A pull request per release; can be automated | Candidate |
-| Scoop, Chocolatey | Windows | Manifest pointing at the portable zip / MSI | Candidate |
+| winget (`winget-pkgs` manifest for the installer) | Windows | A pull request per release; `tools/packaging/package-managers.ps1` writes the manifest, `package-managers.yml` tries it | In progress |
+| Scoop | Windows | The manifest is written by the same script and installed from its address in this repository. Scoop's main bucket wants 500 stars | In progress |
+| Chocolatey | Windows | A package pointing at the MSI | Candidate |
 | Homebrew cask | macOS | Wants a signed, notarized app | Candidate |
 | Mac App Store | macOS | Sandboxed: Carbon hotkeys and the clipboard are allowed; start at login through `SMAppService` | Candidate |
 | Direct download (DMG) | macOS | Notarization needs the Apple Developer Program ($99/year); without it Gatekeeper blocks the app | Candidate |
-| Flathub (Flatpak) | Linux | The broadest reach across distributions | Candidate |
+| Flathub (Flatpak) | Linux | The broadest reach across distributions. Its rules allow neither an AI-assisted manifest nor a submission by an AI tool, so a person has to write and send it | On hold |
 | Snap Store | Linux | Ubuntu | Candidate |
 | AppImage, .deb, .rpm | Linux | Direct downloads | Candidate |
 | AUR, Nixpkgs, Fedora COPR | Linux | Community packaging | Candidate |
