@@ -43,13 +43,15 @@ function Send([string]$keys) { [System.Windows.Forms.SendKeys]::SendWait($keys);
 
 $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -format json | ConvertFrom-Json
 Write-Host "$($vs.displayName) $($vs.installationVersion)"
-# VSIXInstaller hands an extension of this kind over to Visual Studio Installer, ends
-# with exit code 1 and leaves it running.
-Start-Process "$($vs.installationPath)\Common7\IDE\VSIXInstaller.exe" "/quiet /logFile:bengy-vsix.log /instanceIds:$($vs.instanceId) `"$((Resolve-Path $Vsix).Path)`"" -Wait
+# Visual Studio Installer installs extensions of this kind (VSIXInstaller only hands them
+# over to it), and in quiet mode it refuses unsigned ones unless told otherwise.
+$setup = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\setup.exe"
+$install = Start-Process $setup "modify --installPath `"$($vs.installationPath)`" --vsix `"$((Resolve-Path $Vsix).Path)`" --quiet --norestart --allowUnsignedExtensions" -Wait -PassThru
+"Visual Studio Installer: exit code $($install.ExitCode)"
 $sw = [Diagnostics.Stopwatch]::StartNew(); $quiet = 0
 while ($sw.Elapsed.TotalSeconds -lt 300 -and $quiet -lt 5) {
     Start-Sleep -Seconds 2
-    if (Get-Process setup, vs_installer*, VSIXInstaller -ErrorAction Ignore) { $quiet = 0 } else { $quiet++ }
+    if (Get-Process setup, vs_installer* -ErrorAction Ignore) { $quiet = 0 } else { $quiet++ }
 }
 $places = "$env:LOCALAPPDATA\Microsoft\VisualStudio", "$($vs.installationPath)\Common7\IDE\Extensions", "$($vs.installationPath)\Common7\IDE\VSExtensions", "$env:ProgramData\Microsoft\VisualStudio"
 $installed = Get-ChildItem $places -Recurse -Filter BeNGy.VisualStudio.dll -ErrorAction Ignore | Select-Object -First 1
