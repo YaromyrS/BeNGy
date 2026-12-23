@@ -345,8 +345,10 @@ public class AppTestFixture : IDisposable
     /// </summary>
     public static string WaitForText(AutomationElement label, Func<string, bool> expected, TimeSpan? timeout = null)
     {
-        WaitUntil(() => expected(label.AsLabel().Text), timeout);
-        return label.AsLabel().Text;
+        // An empty label has no Name at all.
+        string Text() => label.Properties.Name.ValueOrDefault ?? string.Empty;
+        WaitUntil(() => expected(Text()), timeout);
+        return Text();
     }
 
     /// <summary>

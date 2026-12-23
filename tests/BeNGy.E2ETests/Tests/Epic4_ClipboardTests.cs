@@ -54,6 +54,7 @@ public class Epic4_ClipboardTests
         var clipboardText = WaitForClipboardText();
         Assert.Contains("feature/PROJ-123", clipboardText);
         Assert.Contains("add-user-login", clipboardText);
+        WaitForCopyToFinish();
     }
 
     [Fact]
@@ -88,6 +89,7 @@ public class Epic4_ClipboardTests
         var clipboardText = WaitForClipboardText();
         Assert.Contains("feature/PROJ-123", clipboardText);
         Assert.Contains("add-user-login", clipboardText);
+        WaitForCopyToFinish();
     }
 
     [Fact]
@@ -236,6 +238,13 @@ public class Epic4_ClipboardTests
         Keyboard.Type(VirtualKeyShort.ESCAPE);
         Assert.True(_fixture.WaitForWindowClose(), "Escape should hide the palette.");
     }
+
+    /// <summary>
+    /// The name is in the clipboard before the form is cleared and the window hides.
+    /// Without this wait the next test typed into a form that was cleared under it.
+    /// </summary>
+    private void WaitForCopyToFinish() =>
+        Assert.True(_fixture.WaitForWindowClose(TimeSpan.FromSeconds(5)), "Window should auto-close after a copy.");
 
     private string WaitForClipboardText()
     {
