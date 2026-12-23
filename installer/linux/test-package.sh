@@ -33,11 +33,13 @@ case $package in
         fi
         bin=/usr/bin ;;
     *.tar.gz)
+        # The libraries it asks for, and desktop-file-utils: every desktop has it (the file
+        # manager needs it), and without it nothing learns about bengy: links.
         if command -v pacman >/dev/null; then
-            pacman -Syu --noconfirm --needed gtk4 libadwaita icu >/dev/null
+            pacman -Syu --noconfirm --needed gtk4 libadwaita icu desktop-file-utils >/dev/null
         else
             apt-get update -q >/dev/null
-            apt-get install -yq --no-install-recommends libgtk-4-1 libadwaita-1-0 libicu74 >/dev/null
+            apt-get install -yq --no-install-recommends libgtk-4-1 libadwaita-1-0 libicu74 desktop-file-utils >/dev/null
         fi
         mkdir /tmp/download && tar -xzf "$package" -C /tmp/download
         sh /tmp/download/bengy/install.sh
