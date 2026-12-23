@@ -24,7 +24,7 @@
 		<!-- Versions -->
 		<!-- MSIX package version = ApplicationDisplayVersion.ApplicationVersion;
 		     the Store rejects a non-zero fourth part, so ApplicationVersion is 0. -->
-		<ApplicationDisplayVersion>1.1.4</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>1.1.5</ApplicationDisplayVersion>
 		<ApplicationVersion>0</ApplicationVersion>
 		<!-- The assembly and file versions follow ApplicationDisplayVersion, so a
 		     release changes one number. -->
