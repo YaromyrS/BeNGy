@@ -61,7 +61,7 @@ and title straight off the ticket page.
 
 | Where | Idea | Status |
 |---|---|---|
-| VS Code Marketplace + Open VSX (VSCodium, Cursor, Windsurf, code-server, Gitpod, Theia) | "BeNGy: New branch" command: ticket and title in a quick input, then create and check out the branch through VS Code's Git API | Candidate, high value |
+| VS Code Marketplace + Open VSX (VSCodium, Cursor, Windsurf, code-server, Gitpod, Theia) | "BeNGy: New Branch..." command: prefix, ticket and title in a quick input, then the branch is created and checked out through VS Code's Git API (`extensions/vscode`). Not published yet: needs a Marketplace and an Open VSX account | In progress |
 | JetBrains Marketplace (IntelliJ IDEA, Rider, WebStorm, PyCharm, GoLand, PhpStorm, CLion, Android Studio) | The same inside the IDE's Git "New Branch" flow (Kotlin) | Candidate |
 | Visual Studio Marketplace (Visual Studio 2022 and later) | C#: can reference BeNGy.Core directly | Candidate |
 | Neovim, Vim, Emacs (Magit) | A small plugin or a call to the `bengy` CLI | Candidate, niche |

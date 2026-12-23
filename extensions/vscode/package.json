@@ -1,0 +1,87 @@
+{
+  "name": "bengy",
+  "displayName": "BeNGy: Git Branch Names",
+  "description": "Turns a ticket and a title into a branch name in your team's format, checks it against git's rules and creates the branch.",
+  "version": "0.1.0",
+  "publisher": "YaromyrS",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#0A4E8F", "theme": "dark" },
+  "homepage": "https://getbengy.vercel.app",
+  "repository": { "type": "git", "url": "https://github.com/YaromyrS/BeNGy.git", "directory": "extensions/vscode" },
+  "bugs": { "url": "https://github.com/YaromyrS/BeNGy/issues" },
+  "categories": ["SCM Providers", "Other"],
+  "keywords": ["git", "branch", "ticket", "jira", "naming"],
+  "engines": { "vscode": "^1.90.0" },
+  "extensionKind": ["workspace"],
+  "extensionDependencies": ["vscode.git"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false },
+    "virtualWorkspaces": false
+  },
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "bengy.newBranch", "title": "New Branch...", "category": "BeNGy", "icon": "$(git-branch)" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "bengy.newBranch", "when": "config.git.enabled && !git.missing" }
+      ],
+      "scm/title": [
+        { "command": "bengy.newBranch", "group": "2_main@9", "when": "config.git.enabled && !git.missing && scmProvider == git" }
+      ]
+    },
+    "configuration": {
+      "title": "BeNGy",
+      "properties": {
+        "bengy.prefixes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["feature", "bugfix", "hotfix", "release", "task"],
+          "order": 1,
+          "markdownDescription": "The prefixes to choose from. Like every setting here: until you change it, the BeNGy app's own setting is used if the app is installed."
+        },
+        "bengy.defaultPrefix": {
+          "type": "string",
+          "default": "feature",
+          "order": 2,
+          "description": "The prefix offered first."
+        },
+        "bengy.titleFormat": {
+          "type": "string",
+          "enum": ["kebab-case", "snake_case", "PascalCase"],
+          "default": "kebab-case",
+          "order": 3,
+          "description": "How the title is written in the branch name."
+        },
+        "bengy.prefixTicketSeparator": {
+          "type": "string",
+          "default": "/",
+          "order": 4,
+          "description": "What stands after the prefix."
+        },
+        "bengy.ticketTitleSeparator": {
+          "type": "string",
+          "default": "_",
+          "order": 5,
+          "description": "What stands between the ticket and the title."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "test:unit": "npm run compile && node --test out/test/naming.test.js out/test/settings.test.js",
+    "test:vscode": "npm run compile && node out/test/vscode/run.js",
+    "package": "vsce package --no-dependencies -o bengy.vsix",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/vscode": "1.90.0",
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "4.1.1",
+    "typescript": "5.9.3"
+  }
+}
