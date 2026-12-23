@@ -45,6 +45,23 @@ public class BranchFormTests
         Assert.True(form.CanCreate);
     }
 
+    /// <summary>Visual Studio stops listening to a form once its window has closed.</summary>
+    [Fact]
+    public void Again_IsANewFormWithEverythingTheOldOneHad()
+    {
+        var form = new BranchForm(BranchSettings.Default) { Prefix = "bugfix", Ticket = "PROJ-1", Title = "Add login" };
+        form.Refused("fatal: a branch named 'bugfix/PROJ-1_add-login' already exists");
+
+        var again = form.Again();
+
+        Assert.NotSame(form, again);
+        Assert.Equal(("bugfix", "PROJ-1", "Add login"), (again.Prefix, again.Ticket, again.Title));
+        Assert.Equal(form.Name, again.Name);
+        Assert.Equal(form.Problem, again.Problem);
+        again.Title = "Add login page";
+        Assert.True(again.CanCreate);
+    }
+
     [Fact]
     public void GitsAnswer_StaysUntilTheNameChanges()
     {

@@ -32,12 +32,14 @@ internal sealed class NewBranchCommand : Command
         // The window can't keep its OK button from being pressed: it opens again until the name is good.
         while (await AskAsync(form, cancellationToken))
         {
-            if (!form.CanCreate) continue;
-
-            using var answer = new StringWriter();
-            var name = form.Name;
-            if (await Task.Run(() => new ProcessGit(folder).CreateBranch(name, answer), cancellationToken) == 0) return;
-            form.Refused(answer.ToString());
+            if (form.CanCreate)
+            {
+                using var answer = new StringWriter();
+                var name = form.Name;
+                if (await Task.Run(() => new ProcessGit(folder).CreateBranch(name, answer), cancellationToken) == 0) return;
+                form.Refused(answer.ToString());
+            }
+            form = form.Again();
         }
     }
 

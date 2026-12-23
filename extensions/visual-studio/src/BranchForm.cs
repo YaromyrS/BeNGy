@@ -52,6 +52,12 @@ internal sealed class BranchForm(BranchSettings settings) : NotifyPropertyChange
 
     public void Refused(string answer) => Problem = answer.Trim();
 
+    /// <summary>
+    /// The same form for the next window: Visual Studio stops listening to a form once
+    /// its window has closed, so in a second one the name would no longer follow the typing.
+    /// </summary>
+    public BranchForm Again() => new(settings) { Prefix = Prefix, Ticket = Ticket, Title = Title, Problem = Problem };
+
     private void Update()
     {
         Name = new BranchNameGenerator().Generate(new BranchInput
