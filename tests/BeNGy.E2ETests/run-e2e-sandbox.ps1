@@ -41,7 +41,16 @@ param(
 
     # Optional dotnet test --filter expression for a targeted run, e.g.
     # "FullyQualifiedName~LayoutFitTests".
-    [string]$Filter = ''
+    [string]$Filter = '',
+
+    # The app to test, inside the repo. The Debug build by default; the one people
+    # get is worth a run before a release:
+    # artifacts\<version>\publish\win-x64\BeNGy.exe
+    [string]$App = 'src\BeNGy\bin\Debug\net8.0-windows10.0.19041.0\win-x64\BeNGy.exe',
+
+    # Without the graphics card, as in most virtual machines and on GitHub's: frames
+    # come later there, which has brought out bugs the default run doesn't show.
+    [switch]$NoGpu
 )
 
 $ErrorActionPreference = 'Stop'
@@ -51,7 +60,7 @@ $testDir = $PSScriptRoot
 $repo = (Resolve-Path (Join-Path $testDir '..\..')).Path
 $repoLeaf = Split-Path $repo -Leaf
 
-$appExeRel = 'src\BeNGy\bin\Debug\net8.0-windows10.0.19041.0\win-x64\BeNGy.exe'
+$appExeRel = $App
 $testDllRel = 'tests\BeNGy.E2ETests\bin\Debug\net8.0-windows10.0.19041.0\win-x64\BeNGy.E2ETests.dll'
 $dotnetDir = 'C:\Program Files\dotnet'
 
@@ -190,7 +199,7 @@ Set-Content -Path (Join-Path $work 'run-e2e.ps1') -Value $guestScript -Encoding 
 # ── Sandbox configuration ────────────────────────────────────────────────────
 $wsb = @"
 <Configuration>
-  <vGPU>Enable</vGPU>
+  <vGPU>$(if ($NoGpu) { 'Disable' } else { 'Enable' })</vGPU>
   <Networking>Disable</Networking>
   <ClipboardRedirection>Disable</ClipboardRedirection>
   <MemoryInMB>6144</MemoryInMB>

@@ -194,7 +194,7 @@ public class AppTestFixture : IDisposable
         // (the single-instance mutex among them) before it reports the exit.
         KillExistingInstances();
 
-        if (freshSettings)
+        if (freshSettings && File.Exists(SettingsFile))
             File.Delete(SettingsFile);
 
         StartExe().Dispose();   // releases the handle only; the app keeps running
@@ -689,7 +689,7 @@ public class AppTestFixture : IDisposable
             Directory.CreateDirectory(dir);
             if (_app is null || _app.HasExited)
             {
-                lines.Add("app not running");
+                lines.Add(_app is null ? "app not running" : "the app ended by itself");
                 return;
             }
 

@@ -11,6 +11,7 @@ All notable changes to BeNGy will be documented in this file.
 
 ### Fixed
 
+- **BeNGy no longer closes by itself when you leave Settings**: Opening and closing Settings quickly could end the app without a message.
 - **Escape and Ctrl+C work right after BeNGy starts**: Until Settings had been opened once, Escape didn't close the window and Ctrl+C didn't copy the branch name.
 - **BeNGy starts without a taskbar**: When Windows couldn't add the tray icon, for example because BeNGy started before the taskbar did or while Windows showed its "finish setting up your device" page, BeNGy closed right away. It now runs, and adds the icon as soon as Windows lets it.
 - **The tray icon comes back after Explorer restarts**: It used to stay away until BeNGy was started again.

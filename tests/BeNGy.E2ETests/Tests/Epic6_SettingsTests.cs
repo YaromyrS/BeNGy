@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using BeNGy.E2ETests.Helpers;
 using FlaUI.Core.Input;
 using Xunit.Abstractions;
@@ -230,6 +231,24 @@ public class Epic6_SettingsTests
         finally
         {
             RestorePicker(AutomationIds.TitleFormatPicker, original);
+        }
+    }
+
+    /// <summary>
+    /// The page switch used to fail now and then, about two seconds after launch,
+    /// and took the whole app with it (exit code 0xC000027B, no message).
+    /// </summary>
+    [Fact]
+    public void SettingsOpenedAndClosedQuickly_RightAfterLaunch_AppSurvives()
+    {
+        for (var launch = 0; launch < 3; launch++)
+        {
+            _fixture.RelaunchApp();
+            for (var elapsed = Stopwatch.StartNew(); elapsed.Elapsed < TimeSpan.FromSeconds(5);)
+            {
+                _fixture.OpenSettings();
+                _fixture.CloseSettings();
+            }
         }
     }
 
