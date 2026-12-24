@@ -141,7 +141,10 @@ $scoop = [ordered]@{
 # Windows PowerShell writes ' and & as codes and indents by the column.
 $json = $scoop | ConvertTo-Json -Depth 6 -Compress | ForEach-Object { [regex]::Replace($_, '\\u0027', "'") }
 $file = Join-Path $repo 'packaging\scoop\bengy.json'
-$node = Get-Command node -ErrorAction SilentlyContinue
-if ($node) { $json = ($json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.stringify(JSON.parse(s),null,4)))") -join "`n" }
 Write-Text $file $json
+if (Get-Command node -ErrorAction SilentlyContinue) {
+    # Through the file: what a pipe puts in front of the text depends on the console.
+    node -e "const fs=require('fs'),f=process.argv[1];fs.writeFileSync(f,JSON.stringify(JSON.parse(fs.readFileSync(f,'utf8')),null,4)+'\n')" $file
+    if ($LASTEXITCODE) { throw "The Scoop manifest is not valid JSON (exit code $LASTEXITCODE)." }
+}
 Write-Host "Scoop:  $file"
