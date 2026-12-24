@@ -41,6 +41,7 @@ jobs:
             packaging/scoop
           if-no-files-found: error
       - name: Scoop
+        timeout-minutes: 5
         run: |
           Invoke-RestMethod https://get.scoop.sh -OutFile "$env:RUNNER_TEMP\scoop.ps1"
           & "$env:RUNNER_TEMP\scoop.ps1" -RunAsAdmin
@@ -51,7 +52,12 @@ jobs:
           & $scoop uninstall bengy
           if (Test-Path "$HOME\scoop\apps\bengy") { throw 'Scoop left BeNGy behind' }
       - name: winget
+        timeout-minutes: 5
         run: |
+          # winget trusts what its own catalog lists. A manifest from a file leaves the
+          # installer marked "from the internet", and SmartScreen waits for a click.
+          $zones = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\Domains\github.com'
+          New-Item $zones -Force | New-ItemProperty -Name https -Value 2 -PropertyType DWord | Out-Null
           winget settings --enable LocalManifestFiles
           winget install --manifest "artifacts\$env:VERSION\winget\manifests\y\YaromyrS\BeNGy\$env:VERSION" --silent --accept-package-agreements --accept-source-agreements --disable-interactivity
           if ($LASTEXITCODE) { throw "winget install: exit code $LASTEXITCODE" }
