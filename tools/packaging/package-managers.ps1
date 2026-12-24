@@ -41,7 +41,7 @@ function Write-Text([string]$path, [string]$text) {
 }
 
 # -- winget ---------------------------------------------------------------------
-$schema = '1.28.0'
+$schema = '1.12.0'
 $folder = Join-Path $repo "artifacts\$Version\winget\manifests\y\YaromyrS\BeNGy\$Version"
 function Get-Header([string]$type) {
     "# yaml-language-server: `$schema=https://aka.ms/winget-manifest.$type.$schema.schema.json`n"
