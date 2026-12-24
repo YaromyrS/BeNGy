@@ -22,21 +22,21 @@ the long list, with what each one would take and what is already done.
 | Platform | What it takes | Status |
 |---|---|---|
 | Windows 10 2004+ / 11, x64 | WinUI 3 through .NET MAUI (`src/BeNGy`) | Shipped |
-| Windows 11 on Arm (Snapdragon X, Surface Pro, Copilot+ PCs) | A native `win-arm64` build next to x64, tested on GitHub's Arm machines. Until its first release, the x64 build runs under emulation | In progress |
+| Windows 11 on Arm (Snapdragon X, Surface Pro, Copilot+ PCs) | A native `win-arm64` build next to x64, tested on GitHub's Arm machines. | Shipped |
 | Windows Server, Azure Virtual Desktop, Windows 365, Dev Box | Developers in cloud desktops: the same build, the MSI for admins | Works today, untested |
 | macOS 13+ (Apple Silicon and Intel) | AppKit through .NET for macOS (`net10.0-macos`): menu bar item (`NSStatusItem`), palette (`NSPanel`), global hotkey through Carbon `RegisterEventHotKey` (no Accessibility permission), start at login through `SMAppService`. Builds need a Mac, so CI runs on GitHub's macOS runners | In progress |
-| Linux (x64, ARM64) | GTK 4 + libadwaita through Gir.Core. Hotkey: the desktop's own custom shortcut running `bengy` (works on every desktop, X11 and Wayland); later the XDG GlobalShortcuts portal (KDE Plasma, GNOME 48+, Hyprland). Tray: StatusNotifierItem (KDE, Ubuntu's AppIndicator) | In progress |
+| Linux (x64, ARM64) | GTK 4 + libadwaita through Gir.Core. Hotkey: the desktop's own custom shortcut running `bengy` (works on every desktop, X11 and Wayland); later the XDG GlobalShortcuts portal (KDE Plasma, GNOME 48+, Hyprland). Tray: StatusNotifierItem (KDE, Ubuntu's AppIndicator) | Shipped |
 | ChromeOS | The Linux build in Crostini, or the web app | Candidate |
 
 ## Stores and package managers
 
 | Where | Platform | Notes | Status |
 |---|---|---|---|
-| GitHub Releases | Windows | Setup.exe, MSI, portable zip | Shipped |
+| GitHub Releases | Windows, Linux | Setup.exe, MSI, portable zip; .deb, .rpm, .tar.gz | Shipped |
 | Microsoft Store | Windows | Store ID 9P6D3V6FRLRB | Shipped |
 | winget (`msstore` source) | Windows | Comes with the Store listing | Shipped |
 | winget (`winget-pkgs` manifest for the installer) | Windows | A pull request per release; `tools/packaging/package-managers.ps1` writes the manifest, `package-managers.yml` tries it | In progress |
-| Scoop | Windows | The manifest is written by the same script and installed from its address in this repository. Scoop's main bucket wants 500 stars | In progress |
+| Scoop | Windows | The manifest is written by the same script and installed from its address in this repository. Scoop's main bucket wants 500 stars | Shipped |
 | Chocolatey | Windows | A package pointing at the MSI | Candidate |
 | Homebrew cask | macOS | Wants a signed, notarized app | Candidate |
 | Mac App Store | macOS | Sandboxed: Carbon hotkeys and the clipboard are allowed; start at login through `SMAppService` | Candidate |
@@ -72,7 +72,7 @@ and title straight off the ticket page.
 | Where | Idea | Status |
 |---|---|---|
 | Fork, Tower, Sourcetree, GitKraken, SmartGit, Sublime Merge, lazygit | Their custom commands or actions call the `bengy` CLI; documented recipes, no plugin needed | Candidate |
-| `git` itself | `git bengy PROJ-123 "Add user login"` as a git subcommand (the CLI on the PATH) | In progress |
+| `git` itself | `git bengy PROJ-123 "Add user login"` as a git subcommand (the CLI on the PATH) | Shipped |
 | GitHub Desktop | No plugin API | Not possible |
 
 ### Launchers and command palettes
@@ -98,14 +98,14 @@ and title straight off the ticket page.
 
 | Where | Idea | Status |
 |---|---|---|
-| `bengy` command line tool (`src/BeNGy.Cli`) | Prints or creates the branch; the base for the git client recipes and scripts. In the Windows installers and the Linux app; a native file for each system from the "Command" workflow. Later: `dotnet tool`, Homebrew formula, npm | In progress |
+| `bengy` command line tool (`src/BeNGy.Cli`) | Prints or creates the branch; the base for the git client recipes and scripts. In the Windows installers and the Linux app; a native file for each system from the "Command" workflow. Later: `dotnet tool`, Homebrew formula, npm | Shipped |
 | Web app / PWA on getbengy.vercel.app | Works with nothing installed: ChromeOS, a locked-down work PC, an iPad | Candidate |
 | Phones | No git work happens there | Not planned |
 
 ## Order
 
-1. macOS and Linux apps, Windows on Arm, the `bengy` command and the VS Code
-   extension: written, waiting for the next release or a store account.
+1. Linux, Windows on Arm and the `bengy` command: out with 1.1.5. The macOS app
+   and the VS Code extension: written, waiting for a store account.
 2. The browser extension that reads the ticket from the page.
 3. Package managers: the winget installer manifest and Scoop.
 4. Raycast and PowerToys Command Palette.

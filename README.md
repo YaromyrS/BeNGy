@@ -6,6 +6,8 @@ A lightweight Windows desktop utility that helps developers generate consistentl
 
 **Download:** get it from the [Microsoft Store](https://apps.microsoft.com/detail/9p6d3v6frlrb), from [getbengy.vercel.app](https://getbengy.vercel.app), or grab the installer, the MSI, or the portable zip from [the latest release](https://github.com/YaromyrS/BeNGy/releases/latest): `x64` for most PCs, `arm64` for Windows on Arm. It runs on Windows 10 (version 2004 or later) and Windows 11, and needs nothing else installed.
 
+With [Scoop](https://scoop.sh): `scoop install https://raw.githubusercontent.com/YaromyrS/BeNGy/main/packaging/scoop/bengy.json`
+
 **Linux:** `.deb`, `.rpm` and `.tar.gz` for x64 and ARM64, from the same release page. **macOS:** a preview you build from source. Both are in [docs/macos-and-linux.md](docs/macos-and-linux.md).
 
 ## Features

@@ -1,0 +1,42 @@
+{
+    "version": "1.1.5",
+    "description": "Turns a ticket and a title into a Git branch name in your team's format.",
+    "homepage": "https://getbengy.vercel.app",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/YaromyrS/BeNGy/releases/download/v1.1.5/BeNGy-x64-portable.zip",
+            "hash": "3891242def5924660c1554b8ecbc3180637da517113546b2a040b5248bca229a"
+        },
+        "arm64": {
+            "url": "https://github.com/YaromyrS/BeNGy/releases/download/v1.1.5/BeNGy-arm64-portable.zip",
+            "hash": "581d272ee91af5e01f1d612f27455977228525f270bfc937c359db68651e51d3"
+        }
+    },
+    "bin": [
+        "cli\\bengy.exe",
+        "cli\\git-bengy.exe"
+    ],
+    "shortcuts": [
+        [
+            "BeNGy.exe",
+            "BeNGy"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/YaromyrS/BeNGy"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/YaromyrS/BeNGy/releases/download/v$version/BeNGy-x64-portable.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/YaromyrS/BeNGy/releases/download/v$version/BeNGy-arm64-portable.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
