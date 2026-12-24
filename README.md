@@ -4,9 +4,9 @@ A lightweight Windows desktop utility that helps developers generate consistentl
 
 <a href="https://apps.microsoft.com/detail/9p6d3v6frlrb?mode=direct"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft"></a>
 
-**Download:** get it from the [Microsoft Store](https://apps.microsoft.com/detail/9p6d3v6frlrb), from [getbengy.vercel.app](https://getbengy.vercel.app), or grab `BeNGy-Setup-x64.exe`, the MSI, or the portable zip from [the latest release](https://github.com/YaromyrS/BeNGy/releases/latest). It runs on Windows 10 (version 2004 or later) and Windows 11, x64, and needs nothing else installed.
+**Download:** get it from the [Microsoft Store](https://apps.microsoft.com/detail/9p6d3v6frlrb), from [getbengy.vercel.app](https://getbengy.vercel.app), or grab the installer, the MSI, or the portable zip from [the latest release](https://github.com/YaromyrS/BeNGy/releases/latest): `x64` for most PCs, `arm64` for Windows on Arm. It runs on Windows 10 (version 2004 or later) and Windows 11, and needs nothing else installed.
 
-**Linux:** `.deb`, `.rpm` and `.tar.gz` for x64 and ARM64, from the release after 1.1.4 on. **macOS:** a preview you build from source. Both are in [docs/macos-and-linux.md](docs/macos-and-linux.md).
+**Linux:** `.deb`, `.rpm` and `.tar.gz` for x64 and ARM64, from the same release page. **macOS:** a preview you build from source. Both are in [docs/macos-and-linux.md](docs/macos-and-linux.md).
 
 ## Features
 
@@ -23,8 +23,7 @@ A lightweight Windows desktop utility that helps developers generate consistentl
 
 ## The `bengy` command
 
-The same branch names in a terminal or a script (not in 1.1.4 yet, comes with the
-next release):
+The same branch names in a terminal or a script:
 
 ```
 bengy PROJ-123 "Add user login"      feature/PROJ-123_add-user-login

@@ -2,8 +2,8 @@
 
 Both apps are native to their platform and share everything else with the
 Windows app through `src/BeNGy.Core`: branch naming, git validation, settings
-and the 39 interface languages. Linux has ready downloads from the release after
-1.1.4 on; the macOS app has to be built from source for now. See [platforms.md](platforms.md) for what comes next.
+and the 39 interface languages. Linux has ready downloads; the macOS app has to
+be built from source for now. See [platforms.md](platforms.md) for what comes next.
 
 ## macOS
 

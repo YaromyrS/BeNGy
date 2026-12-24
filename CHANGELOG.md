@@ -4,6 +4,8 @@ All notable changes to BeNGy will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-24
+
 ### Added
 
 - **The `bengy` command**: `bengy PROJ-123 "Add user login"` prints the branch name in a terminal, in the format from your settings. `-b` creates the branch and switches to it, `-c` copies the name, and `git bengy` does the same. The Windows installers put it on your PATH.
