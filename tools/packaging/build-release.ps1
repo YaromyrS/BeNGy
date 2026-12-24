@@ -197,9 +197,10 @@ Write-Host '== Checksums'
 $files = Get-ChildItem $out -File | Where-Object { $_.Extension -in '.exe', '.msi', '.zip', '.msix', '.msixbundle' }
 # SHA256SUMS.txt ships with the GitHub release, so it lists the website
 # downloads only; the unsigned packages go to Partner Center, not to users.
-$files | Where-Object { $_.Extension -notin '.msix', '.msixbundle' } |
-    ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } |
-    Set-Content -Encoding ascii (Join-Path $out 'SHA256SUMS.txt')
+# With LF: "sha256sum -c" takes a CR for a part of the file name.
+$sums = $files | Where-Object { $_.Extension -notin '.msix', '.msixbundle' } |
+    ForEach-Object { "{0}  {1}`n" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name }
+[IO.File]::WriteAllText((Join-Path $out 'SHA256SUMS.txt'), -join $sums)
 
 Write-Host "== Done: $out"
 $files | ForEach-Object { "{0,8:N1} MB  {1}" -f ($_.Length / 1MB), $_.Name }
