@@ -41,7 +41,8 @@ function Write-Text([string]$path, [string]$text) {
 }
 
 # -- winget ---------------------------------------------------------------------
-$schema = '1.12.0'
+# winget warns about a schema newer than itself, and GitHub's Windows has 1.10 or 1.11.
+$schema = '1.10.0'
 $folder = Join-Path $repo "artifacts\$Version\winget\manifests\y\YaromyrS\BeNGy\$Version"
 function Get-Header([string]$type) {
     "# yaml-language-server: `$schema=https://aka.ms/winget-manifest.$type.$schema.schema.json`n"
