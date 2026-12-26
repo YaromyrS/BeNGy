@@ -41,7 +41,11 @@ A BeNGy ingyenes és nyílt forráskódú: https://github.com/YaromyrS/BeNGy
 ```text
 A BeNGy mostantól 39 nyelven beszél. A Windows nyelvét használja. Másik nyelv választásához nyissa meg a Beállítások > Megjelenés > Nyelv lehetőséget, majd indítsa újra a BeNGy-t; a Windows nyelvei a lista elején vannak. Arab, héber, perzsa és urdu nyelven az ablak jobbról balra rendeződik. Az ágnevek minden nyelven ugyanazok maradnak.
 
+A BeNGy mostantól natívan fut az Arm processzoros windowsos gépeken.
+
 Javítva: ha a Microsoft Store-ból és a telepítőből származó verzióban is be volt kapcsolva az „Indítás a Windows-zal”, a BeNGy ablaka minden bejelentkezéskor megnyílt. Ez már nem fordul elő.
+
+Ez is javítva: a BeNGy magától bezárulhatott a Beállítások elhagyásakor, és az ikonja nem tért vissza az értesítési területre, miután a Windows tálcája újraindult.
 ```
 
 ## Product features

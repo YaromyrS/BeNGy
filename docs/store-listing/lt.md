@@ -41,7 +41,11 @@ BeNGy nemokama ir atvirojo kodo: https://github.com/YaromyrS/BeNGy
 ```text
 BeNGy dabar kalba 39 kalbomis. Ji naudoja Windows kalbą. Norėdami pasirinkti kitą, atidarykite Parametrai > Išvaizda > Kalba ir paleiskite BeNGy iš naujo; jūsų Windows kalbos yra sąrašo viršuje. Arabų, hebrajų, persų ir urdu kalbomis langas išdėstomas iš dešinės į kairę. Šakų pavadinimai visomis kalbomis lieka tokie patys.
 
+BeNGy dabar veikia tiesiogiai, be emuliacijos, Windows kompiuteriuose su Arm procesoriumi.
+
 Ištaisyta: jei ir Microsoft Store versijoje, ir diegimo programos versijoje buvo įjungta „Paleisti kartu su Windows“, BeNGy langas atsidarydavo kaskart prisijungus. Dabar taip nebenutinka.
+
+Taip pat ištaisyta: išeinant iš parametrų BeNGy kartais užsidarydavo savaime, o iš naujo paleidus Windows užduočių juostą BeNGy piktograma negrįždavo į pranešimų sritį.
 ```
 
 ## Product features

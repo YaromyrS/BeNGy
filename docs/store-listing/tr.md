@@ -41,7 +41,11 @@ BeNGy ücretsiz ve açık kaynaklıdır: https://github.com/YaromyrS/BeNGy
 ```text
 BeNGy artık 39 dil konuşuyor. Windows’un dilini kullanır. Başka bir dil seçmek için Ayarlar > Görünüm > Dil’i açın ve BeNGy’yi yeniden başlatın; Windows dilleriniz listenin en üstünde yer alır. Arapça, İbranice, Farsça ve Urducada pencere sağdan sola düzenlenir. Dal adları her dilde aynı kalır.
 
+BeNGy artık Arm işlemcili Windows bilgisayarlarda yerel olarak çalışıyor.
+
 Düzeltildi: Microsoft Store sürümü ile yükleyici sürümünün ikisinde de “Windows ile başlat” açıksa BeNGy penceresi her oturum açışta açılıyordu. Artık açılmıyor.
+
+Ayrıca düzeltildi: BeNGy, Ayarlar’dan çıkarken kendiliğinden kapanabiliyordu ve Windows görev çubuğu yeniden başladığında simgesi bildirim alanına geri dönmüyordu.
 ```
 
 ## Product features

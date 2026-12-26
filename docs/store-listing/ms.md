@@ -41,7 +41,11 @@ BeNGy percuma dan sumber terbuka: https://github.com/YaromyrS/BeNGy
 ```text
 BeNGy kini tersedia dalam 39 bahasa. Ia menggunakan bahasa Windows. Untuk memilih bahasa lain, buka Tetapan > Penampilan > Bahasa dan mulakan semula BeNGy; bahasa Windows anda berada di bahagian atas senarai. Dalam bahasa Arab, Ibrani, Parsi dan Urdu, tetingkap disusun dari kanan ke kiri. Nama cawangan kekal sama dalam setiap bahasa.
 
+BeNGy kini berjalan secara natif pada PC Windows dengan pemproses Arm.
+
 Dibaiki: jika versi Microsoft Store dan versi pemasang kedua-duanya ditetapkan kepada “Mulakan bersama Windows”, tetingkap BeNGy dibuka setiap kali anda log masuk. Kini ia tidak lagi berlaku.
+
+Turut dibaiki: BeNGy kadangkala tertutup sendiri apabila anda keluar daripada Tetapan, dan ikonnya tidak kembali ke dulang sistem selepas bar tugas Windows dimulakan semula.
 ```
 
 ## Product features

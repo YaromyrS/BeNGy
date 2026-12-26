@@ -41,7 +41,11 @@ BeNGy je zdarma a s otevřeným zdrojovým kódem: https://github.com/YaromyrS/B
 ```text
 BeNGy teď mluví 39 jazyky. Používá jazyk Windows. Jiný vyberete v Nastavení > Vzhled > Jazyk; potom BeNGy restartujte. Jazyky vašich Windows jsou na začátku seznamu. V arabštině, hebrejštině, perštině a urdštině je okno uspořádané zprava doleva. Názvy větví zůstávají ve všech jazycích stejné.
 
+BeNGy teď běží nativně i na počítačích s Windows a procesorem Arm.
+
 Opraveno: když měla verze z Microsoft Storu i verze z instalátoru zapnuté „Spouštět se systémem Windows“, okno BeNGy se otevíralo při každém přihlášení. To už se neděje.
+
+Opraveno také: samovolné zavření BeNGy při odchodu z Nastavení a ikona, která se po restartu hlavního panelu Windows nevrátila do oznamovací oblasti.
 ```
 
 ## Product features

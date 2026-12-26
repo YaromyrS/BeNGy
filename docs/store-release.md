@@ -96,6 +96,8 @@ The steps below are how it got there.
 1. Build and test as above (`build-release.ps1 -Msix`, `test-msix-sandbox.ps1`,
    `test-wack-sandbox.ps1`).
 2. In Partner Center, open BeNGy and start an **update** submission.
+   If an update is still waiting for "Publish now", "Cancel certification" turns
+   it back into a draft with its listings and screenshots, ready for a newer package.
 3. **Packages:** upload the new `.msixbundle`. Partner Center reads the listing
    languages from the manifest's `<Resources>` (all 39 interface languages).
 4. **Store listings:** one per language. English is in
@@ -104,6 +106,8 @@ The steps below are how it got there.
    [store-screenshots/](store-screenshots/) holds English, and one folder per
    language holds the app in that language.
 5. Update "What's new in this version" in every language.
+   Type it into each language's own page. A CSV import keeps the screenshots but
+   can shuffle their order.
 6. Paste right-to-left texts (Arabic, Hebrew, Persian, Urdu) as they are: the
    branch name in them sits between invisible direction marks (U+2066 and
    U+2069) that keep it readable, and every paragraph starts with a word in

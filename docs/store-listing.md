@@ -65,9 +65,14 @@ reviewed them, and no such review is planned.
 > Urdu the window is laid out right to left. Branch names stay as they are in
 > every language.
 >
+> BeNGy now runs natively on Windows PCs with an Arm processor.
+>
 > Fixed: with both the Microsoft Store version and the installer version set
 > to Start with Windows, the palette opened every time you signed in. It no
 > longer does.
+>
+> Also fixed: BeNGy could close by itself when you left Settings, and its tray
+> icon did not come back after the Windows taskbar restarted.
 
 **Product features** (up to 20, each up to 200 characters):
 

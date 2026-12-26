@@ -41,7 +41,11 @@ BeNGy 免费且开源：https://github.com/YaromyrS/BeNGy
 ```text
 BeNGy 现在支持 39 种语言。它默认使用 Windows 的语言。要选择其他语言，请前往 设置 > 外观 > 语言，然后重启 BeNGy；你的 Windows 语言会排在列表最前面。阿拉伯语、希伯来语、波斯语和乌尔都语界面采用从右到左的布局。分支名在任何语言下都保持不变。
 
+BeNGy 现在可在搭载 Arm 处理器的 Windows 电脑上原生运行。
+
 修复：如果同时安装了 Microsoft Store 版本和安装程序版本，并且两者都开启了“随 Windows 启动”，每次登录时 BeNGy 窗口都会自动打开。现在不会了。
+
+另外修复了两个问题：离开设置时 BeNGy 可能会自行关闭；Windows 任务栏重启后，系统托盘图标不会恢复。
 ```
 
 ## Product features

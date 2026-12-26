@@ -41,7 +41,11 @@ BeNGy on ilmainen ja avointa lähdekoodia: https://github.com/YaromyrS/BeNGy
 ```text
 BeNGy puhuu nyt 39 kieltä. Se käyttää Windowsin kieltä. Jos haluat valita toisen, avaa Asetukset > Ulkoasu > Kieli ja käynnistä BeNGy uudelleen; Windowsisi kielet ovat luettelon alussa. Arabiaksi, hepreaksi, persiaksi ja urduksi ikkuna asettuu oikealta vasemmalle. Haarojen nimet pysyvät samoina kaikilla kielillä.
 
+BeNGy toimii nyt natiivisti Windows-tietokoneissa, joissa on Arm-suoritin.
+
 Korjattu: jos sekä Microsoft Storesta että asennusohjelmalla asennetussa versiossa oli käytössä ”Käynnistä Windowsin mukana”, BeNGy-ikkuna avautui jokaisella kirjautumiskerralla. Näin ei enää käy.
+
+Korjattu myös: BeNGy saattoi sulkeutua itsestään asetuksista poistuttaessa, eikä sen kuvake palannut ilmaisinalueelle, kun Windowsin tehtäväpalkki käynnistyi uudelleen.
 ```
 
 ## Product features

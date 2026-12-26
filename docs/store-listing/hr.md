@@ -41,7 +41,11 @@ BeNGy je besplatan i otvorenog koda: https://github.com/YaromyrS/BeNGy
 ```text
 BeNGy sada govori 39 jezika. Koristi jezik sustava Windows. Da biste odabrali drugi, otvorite Postavke > Izgled > Jezik i ponovno pokrenite BeNGy; jezici vašeg sustava Windows nalaze se na vrhu popisa. Na arapskom, hebrejskom, perzijskom i urdskom prozor je složen zdesna nalijevo. Nazivi grana ostaju isti na svakom jeziku.
 
+BeNGy sada radi izvorno na računalima sa sustavom Windows i procesorom Arm.
+
 Ispravljeno: ako su i verzija iz trgovine Microsoft Store i verzija iz instalacijskog programa imale uključeno „Pokreni sa sustavom Windows“, prozor BeNGy otvarao se pri svakoj prijavi. To se više ne događa.
+
+Ispravljeno je i ovo: BeNGy se pri izlasku iz Postavki mogao sam zatvoriti, a ikona se nakon ponovnog pokretanja programske trake sustava Windows nije vraćala u područje obavijesti.
 ```
 
 ## Product features

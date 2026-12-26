@@ -41,7 +41,11 @@ BeNGy est gratuit et open source : https://github.com/YaromyrS/BeNGy
 ```text
 BeNGy parle désormais 39 langues. Il utilise la langue de Windows. Pour en choisir une autre, ouvrez Paramètres > Apparence > Langue, puis redémarrez BeNGy ; les langues de votre Windows figurent en tête de liste. En arabe, en hébreu, en persan et en ourdou, la fenêtre s’affiche de droite à gauche. Les noms de branches restent les mêmes dans toutes les langues.
 
+BeNGy fonctionne désormais en natif sur les PC Windows à processeur Arm.
+
 Corrigé : si la version du Microsoft Store et celle de l’installateur étaient toutes deux installées avec « Lancer au démarrage de Windows », la fenêtre de BeNGy s’ouvrait à chaque ouverture de session. Ce n’est plus le cas.
+
+Également corrigé : BeNGy pouvait se fermer tout seul lorsque vous quittiez les paramètres, et son icône ne revenait pas dans la zone de notification après un redémarrage de la barre des tâches de Windows.
 ```
 
 ## Product features

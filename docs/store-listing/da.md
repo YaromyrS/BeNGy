@@ -41,7 +41,11 @@ BeNGy er gratis og open source: https://github.com/YaromyrS/BeNGy
 ```text
 BeNGy taler nu 39 sprog. Den bruger Windows' sprog. Vil du vælge et andet, så åbn Indstillinger > Udseende > Sprog, og genstart BeNGy; sprogene i din Windows står øverst på listen. På arabisk, hebraisk, persisk og urdu er vinduet opbygget fra højre mod venstre. Branchnavne er de samme på alle sprog.
 
+BeNGy kører nu direkte på Windows-pc’er med Arm-processor, uden emulering.
+
 Rettet: Hvis både versionen fra Microsoft Store og versionen fra installationsprogrammet havde »Start med Windows« slået til, åbnede BeNGy-vinduet, hver gang du loggede på. Det sker ikke længere.
+
+Også rettet: BeNGy kunne lukke af sig selv, når du forlod Indstillinger, og ikonet kom ikke tilbage i meddelelsesområdet, når proceslinjen i Windows genstartede.
 ```
 
 ## Product features

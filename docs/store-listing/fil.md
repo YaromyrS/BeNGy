@@ -41,7 +41,11 @@ Libre at open source ang BeNGy: https://github.com/YaromyrS/BeNGy
 ```text
 Available na ang BeNGy sa 39 na wika. Ginagamit nito ang wika ng Windows. Para pumili ng iba, pumunta sa Mga Setting > Hitsura > Wika at i-restart ang BeNGy; nasa itaas ng listahan ang mga wika ng Windows mo. Sa Arabic, Hebrew, Persian at Urdu, mula kanan pakaliwa ang ayos ng window. Pareho pa rin ang mga pangalan ng branch sa bawat wika.
 
+Tumatakbo na nang native ang BeNGy sa mga Windows PC na may Arm processor.
+
 Naayos: kapag parehong naka-on ang “Magsimula kasabay ng Windows” sa bersiyon mula sa Microsoft Store at sa bersiyon mula sa installer, bumubukas ang window ng BeNGy tuwing magsa-sign in ka. Hindi na ito nangyayari.
+
+Naayos din: minsan ay kusang nagsasara ang BeNGy kapag umaalis ka sa Mga Setting, at hindi bumabalik ang icon nito sa system tray kapag nag-restart ang taskbar ng Windows.
 ```
 
 ## Product features

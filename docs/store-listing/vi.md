@@ -41,7 +41,11 @@ BeNGy miễn phí và mã nguồn mở: https://github.com/YaromyrS/BeNGy
 ```text
 BeNGy giờ đã có 39 ngôn ngữ. Ứng dụng dùng ngôn ngữ của Windows. Để chọn ngôn ngữ khác, mở Cài đặt > Giao diện > Ngôn ngữ rồi khởi động lại BeNGy; các ngôn ngữ trong Windows của bạn nằm ở đầu danh sách. Với tiếng Ả Rập, tiếng Do Thái, tiếng Ba Tư và tiếng Urdu, cửa sổ được bố trí từ phải sang trái. Tên nhánh giữ nguyên trong mọi ngôn ngữ.
 
+BeNGy giờ chạy trực tiếp trên PC Windows dùng bộ xử lý Arm, không cần giả lập.
+
 Đã sửa: khi cả phiên bản Microsoft Store lẫn phiên bản cài bằng trình cài đặt đều bật “Khởi động cùng Windows”, cửa sổ BeNGy mở ra mỗi lần bạn đăng nhập. Giờ thì không còn nữa.
+
+Cũng đã sửa: BeNGy có thể tự đóng khi bạn thoát khỏi Cài đặt, và biểu tượng không trở lại khay hệ thống sau khi thanh tác vụ của Windows khởi động lại.
 ```
 
 ## Product features
